@@ -26,6 +26,9 @@ window.CK_CONFIG={
     if(m.includes("smk")&&ok(S.v.ftnd)){out.push({label:"尼古丁成癮度（FTND）",value:S.v.ftnd,unit:"/ 10",
       meter:{min:0,max:10,v:S.v.ftnd,zones:[[0,4,"#7cc47f","低"],[4,7,"#f5a24b","中"],[7,10,"#e0605a","高"]]},
       text:ok(p.cig)&&p.cig>0?"每天 "+p.cig+" 支，戒掉一個月可以省下約 <b>"+(Math.round(p.cig/20*30*130/100)*100).toLocaleString()+" 元</b>（以一包 130 元計）。":""});}
+    if(m.includes("op")&&ok(S.v.opT)){const t=S.v.opT;out.push({label:"骨密度 T 值",value:t,
+      meter:{min:-4.5,max:1,v:t,zones:[[-4.5,-3,"#e0605a","很高風險"],[-3,-2.5,"#f5a24b","骨鬆"],[-2.5,-1,"#f2d257","骨質變少"],[-1,1,"#7cc47f","正常"]]},
+      text:t<=-2.5?"骨質疏鬆症：照計畫用藥＋預防跌倒，可以讓骨折少一半以上。":t<-1?"骨質變少：多吃鈣、多運動，定期追蹤。":"骨密度正常。"});}
     return out;
   },
   meds(){
@@ -57,6 +60,13 @@ window.CK_CONFIG={
     [/propranolol/i,"減慢心跳、改善手抖","氣喘的人不能吃；頭暈、心跳太慢要回診。"],
     [/tedalin|ferric|sideral/i,"補鐵","大便會變黑是正常的；和茶、咖啡、鈣片間隔 2 小時。"],
     [/methycobal|mecobalamin/i,"維生素 B12","飯後吃。"],
+    [/fosamax|alendronate/i,"護骨藥（每週一次，含維生素 D）","每週同一天早上空腹，配 200 mL 白開水，坐直 30 分鐘才吃早餐和其他藥。"],
+    [/prolia|denosumab/i,"護骨針（每 6 個月）","不能自己停、不能拖超過 1 個月；停了骨頭流失更快。先約好下一針。"],
+    [/aclasta|zoledron/i,"護骨點滴（每年一次）","打完 1–3 天可能發燒痠痛，吃普拿疼、多喝水。"],
+    [/evenity|romosozumab/i,"長骨頭的針（每月，共 12 個月）","打完一定要接其他護骨藥；胸痛、單邊無力打 119。"],
+    [/forteo|teriparatide/i,"長骨頭的針（每天）","打的時候先坐著；放冰箱；用完要接其他護骨藥。"],
+    [/calwell|calcium citrate/i,"鈣片","飯後吃；和 Fosamax 隔 30 分鐘以上。"],
+    [/liquid|vitamin d3/i,"維生素 D3","滴在湯匙或食物上吃。"],
     [/indapamide|natrilix/i,"降血壓、利尿","早上吃；會多跑廁所；要驗鈉、鉀、尿酸。"],
     [/doxazosin|xadosin/i,"降血壓、放鬆血管","睡前吃；起身慢一點，小心頭暈。"],
     [/leqvio|inclisiran/i,"打針降膽固醇","半年打一次，在診間施打。"],
@@ -129,7 +139,7 @@ window.CK_CONFIG={
   ],
   plate(){
     const S=window.CK_SOAP;if(!S)return null;const m=S.mods.filter(k=>k!=="smk"&&k!=="trk");if(!m.length)return null;
-    const side=[];if(m.includes("htn")||m.includes("ckd"))side.push("salt");if(m.includes("dm")||m.includes("wt"))side.push("boba");if(m.includes("ckd"))side.push("star");
+    const side=[];if(m.includes("op"))side.push("milk");if(m.includes("htn")||m.includes("ckd"))side.push("salt");if(m.includes("dm")||m.includes("wt"))side.push("boba");if(m.includes("ckd"))side.push("star");
     if(side.length<3&&!m.includes("ckd"))side.push("fruit");if(side.length<3)side.push("water");
     const tips=[];
     if(m.includes("htn")||m.includes("ckd"))tips.push("<b>少鹽</b>：湯不要喝完、少沾醬、少加工食品（火腿、泡麵、罐頭）");
@@ -137,6 +147,7 @@ window.CK_CONFIG={
     if(m.includes("lip"))tips.push("<b>少油</b>：少油炸、肥肉、內臟、奶油糕點；多吃魚和豆製品");
     if(m.includes("wt"))tips.push("每餐先吃<b>蛋白質</b>（豆魚蛋肉），一天約體重 ×1.2–1.6 克，減脂不減肌");
     if(m.includes("ckd"))tips.push("<b>不吃楊桃</b>；不吃來路不明的草藥、偏方");
+    if(m.includes("op"))tips.push("<b>存骨本</b>：每天奶類 1.5–2 杯，或板豆腐、豆干、小魚乾、深綠色蔬菜");
     tips.push("口渴喝白開水或無糖茶，不喝手搖飲和含糖飲料");
     return {title:"每餐這樣吃",fr:[.5,.25,.25],frLabel:["半盤","1/4 盤","1/4 盤"],side:side.slice(0,3),tips};
   },
@@ -156,6 +167,8 @@ window.CK_CONFIG={
       items:["<b>不要自己吃止痛藥</b>（NSAID，例如布洛芬、某些感冒藥）","看其他科、買成藥時，說自己腎功能不好","不吃草藥、偏方、楊桃；不用低鈉鹽（鉀高）","吐、拉、吃不下時，先問醫師哪些藥要暫停"]});
     if(m.includes("wt"))out.push({id:"inj",label:"減重針注意事項",icon:"pills",title:"減重針怎麼打、怎麼吃",on:true,
       items:["固定同一天打，肚子、大腿、上臂輪流換位置","噁心：少量多餐、吃慢一點、有飽足感就停、少油","便秘：多喝水（體重 ×30–35 mL）、慢慢加纖維","懷孕或計畫懷孕要先停藥，告訴醫師"]});
+    if(m.includes("op"))out.push({id:"bone",label:"護骨與防跌",icon:"warn",title:"不跌倒，就不會骨折",on:true,
+      items:["晚上開夜燈；浴室裝扶手、止滑墊；地上不放雜物","搬東西蹲下、背打直，不彎腰搬重物","每天牛奶 1.5–2 杯或板豆腐、小魚乾；每天曬太陽 15 分鐘","每半年看牙醫；要拔牙、植牙先告訴醫師在用骨鬆藥"]});
     if(m.includes("smk"))out.push({id:"crave",label:"想抽菸時",icon:"leaf",title:"想抽菸時，5 分鐘就會過去",on:true,
       items:["深呼吸 10 次","喝一大杯水","離開現場，去走一走","手和嘴找事做：嚼口香糖、刷牙","戒菸專線 <b>0800-636363</b>（免費）"]});
     return out;
