@@ -15,6 +15,7 @@ SITE = {
     "https://claude.ai/artifact/3TxLrfTt9gsgi9pV9jN3w9": "dyslipidemia.html",
     "https://claude.ai/artifact/UxrUAtqT3PvfGUiSwTFkWr": "skin.html",
     "https://claude.ai/artifact/SvXSJAjXd4wgZHjBhtin9m": "smoking.html",
+    "https://claude.ai/artifact/LRtnKGsGUk6JT7TNcg2L6u": "osteoporosis.html",
     "https://claude.ai/artifact/XAGh8aTC6b3aEaNrSYWRgx": "../islands/#ldl-c",
     "https://claude.ai/artifact/YFqwB8sBG1N1NjVyNtmLXp": "../islands/#type2-diabetes",
     "https://claude.ai/artifact/AsRZrXcHpEmiWy2jMqytGM": "../islands/#obesity",

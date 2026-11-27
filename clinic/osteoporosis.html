@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>骨質疏鬆門診實務</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Same clinic-handbook layout as the other 門診實務 pages; warm bone-ochre accent for osteoporosis. */
+:root{
+  color-scheme:light;
+  --bg:#f5f4ef; --card:#ffffff; --ink:#22261f; --mute:#5d6258; --line:#dad8cd;
+  --accent:#a0622d; --accent-soft:#f5e9dc;
+  --ok:#2f7d55; --ok-soft:#e1f1e8; --warn:#8f6400; --warn-soft:#fbf0d9; --crit:#b3261e; --crit-soft:#fbe3e0;
+  --display:"LXGW WenKai TC","Noto Sans TC",serif; --body:"Noto Sans TC","PingFang TC",sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{background:var(--ink);color:#f3f1e8;padding:22px 0 18px}
+header.top .crumb{font:13px var(--mono);color:#c2bfa9}
+header.top .crumb a{color:inherit}
+header.top h1{font:700 32px/1.3 var(--display);margin:4px 0 6px;text-wrap:balance}
+header.top p{margin:0;color:#dcd9cb;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 14px var(--body);padding:6px 13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.jump{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0}
+.jump a{font-size:13px;color:var(--mute);text-decoration:none;white-space:nowrap;padding:4px 7px;border-radius:4px}
+.jump a:hover{background:var(--bg);color:var(--ink)}
+.draft{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;margin:18px 0;font-size:14.5px}
+section{padding:26px 0 8px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.no{font:13px var(--mono);color:var(--accent)}
+h2{font:700 25px/1.35 var(--display);margin:2px 0 10px;text-wrap:balance}
+h3{font:700 17px/1.5 var(--body);margin:18px 0 6px}
+p{margin:8px 0;max-width:65ch}
+ul,ol{margin:8px 0;padding-left:1.3em}
+li{margin:3px 0}
+a{color:var(--accent)}
+.tag{display:inline-block;font:500 11.5px/1.5 var(--mono);padding:0 6px;border-radius:3px;background:#ebe9e0;color:var(--mute);vertical-align:1px;white-space:nowrap}
+.tag.tw{background:#dcecf0;color:#1c5a68}.tag.us{background:#e7e4f3;color:#4a3f85}.tag.me{background:#eee7dc;color:#6a5533}.tag.todo{background:var(--warn-soft);color:var(--warn)}.tag.pay{background:#f3e1ec;color:#7c2d5c}
+.case{background:var(--accent-soft);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:15.5px}
+.case b{color:var(--accent)}
+.tool{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:14px 16px;margin:16px 0}
+.tool>h3{margin:0 0 10px;font-size:16px}
+.fields{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+label.num{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px}
+input[type=number],input[type=date]{width:96px;font:500 19px var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:#fff}
+input[type=date]{width:auto;font-size:16px}
+input[type=search]{font:16px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:5px;width:100%}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 14px;margin:6px 0}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:15px;cursor:pointer;line-height:1.5}
+input[type=checkbox]{margin-top:4px;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.grp{font:500 13px var(--mono);color:var(--mute);margin:12px 0 0;border-top:1px dashed var(--line);padding-top:8px}
+.auto{font-size:12px;color:var(--accent);margin-left:4px}
+button.act{font:500 14px var(--body);background:var(--card);border:1px solid var(--ink);border-radius:5px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.out{margin-top:12px;padding:10px 14px;border-radius:5px;background:var(--bg);border-left:4px solid var(--mute)}
+.out.ok{background:var(--ok-soft);border-color:var(--ok)}.out.warn{background:var(--warn-soft);border-color:var(--warn)}.out.crit{background:var(--crit-soft);border-color:var(--crit)}
+.out b.big{font:700 19px var(--display);display:block}
+.out small{color:var(--mute);font-size:13px;display:block;margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--bg)}
+td.n{font:14px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.flag td,tr.flag th{background:var(--crit-soft)}
+tr.hl td,tr.hl th{background:var(--accent-soft)}
+details{margin:12px 0;border:1px solid var(--line);border-radius:5px;background:var(--card)}
+summary{cursor:pointer;padding:8px 12px;font-weight:500;font-size:15px}
+details>div{padding:0 12px 10px}
+.part{margin:34px 0 0;padding:10px 14px;background:var(--ink);color:#f3f1e8;font:700 19px var(--display);border-radius:5px}
+.part span{font:12px var(--mono);color:#c2bfa9;display:block}
+select{font:15px var(--body);padding:8px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);max-width:100%}
+.rx{display:grid;gap:8px;margin-top:8px}
+.rx .item{background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px 11px}
+.rx .item b{font:700 17px var(--body)}
+.rx .item div{font-size:14px;color:var(--mute);line-height:1.6}
+.pill{display:inline-block;font-size:12.5px;padding:0 8px;border-radius:4px;margin-left:4px;vertical-align:2px}
+.pill.g{background:var(--ok-soft);color:var(--ok)}.pill.u{background:#f3e1ec;color:#7c2d5c}.pill.c{background:var(--warn-soft);color:var(--warn)}.pill.t2{background:var(--crit-soft);color:var(--crit)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cols>div{border:1px solid var(--line);border-radius:5px;padding:9px 11px;background:#fff;font-size:14.5px;line-height:1.6}
+.cols h4{margin:0 0 4px;font:500 13px var(--mono);color:var(--mute)}
+.why{font-size:13.5px;color:var(--mute);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.sched{list-style:none;padding:0;margin:8px 0 0}
+.sched li{display:grid;grid-template-columns:7.5em 1fr;gap:8px;border-top:1px solid var(--line);padding:6px 0;font-size:14.5px}
+.sched li b{font:500 13.5px var(--mono);color:var(--accent)}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.next a{display:block;border:1px dashed var(--line);border-radius:6px;padding:10px 12px;font-size:14.5px;color:var(--mute);text-decoration:none}
+.next a b{display:block;color:var(--ink)}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0}
+.ladder div{border-radius:5px;padding:6px 4px;text-align:center;font-size:12.5px;line-height:1.35;background:#efeee8;color:var(--mute)}
+.ladder div b{display:block;font:700 18px var(--mono);color:var(--ink)}
+.ladder div.on{background:var(--accent);color:#fff}.ladder div.on b{color:#fff}
+.meter{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#7cc47f 0%,#f2d257 45%,#f5a24b 70%,#e0605a 100%);margin:22px 0 6px}
+.meter i{position:absolute;top:-6px;width:3px;height:26px;background:var(--ink);border-radius:2px}
+.meter i.t{background:var(--accent)}
+.meter span{position:absolute;top:-22px;transform:translateX(-50%);font:12px var(--mono);white-space:nowrap}
+.flow{display:grid;gap:6px;margin:10px 0}
+.flow div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:5px;padding:7px 11px;font-size:14.5px}
+.flow div b{color:var(--accent)}
+footer{padding:22px 0 44px;font-size:13.5px;color:var(--mute)}
+footer a{color:inherit}
+footer ul{padding-left:1.2em}
+#doseTable{min-width:820px}
+#doseTable th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+#doseTable tr.flag th:first-child{background:var(--crit-soft)}
+#itemTable{min-width:560px}
+body.clinic .learn{display:none}
+body.clinic section{padding-top:12px;border-bottom:0}
+body.clinic h2{font-size:18px}
+body.clinic .tool{margin:8px 0}
+@media (max-width:560px){.cols{grid-template-columns:1fr}header.top h1{font-size:27px}.sched li{grid-template-columns:6em 1fr}.ladder{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.bar{display:none}}
+</style>
+<style>#drugTable{min-width:720px}textarea{color:var(--ink);background:#fff}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="crumb"><a href="../">ycjacademy</a>／門診實務／骨質疏鬆</div>
+  <h1>骨質疏鬆門診實務</h1>
+  <p>誰該測骨密度、DXA 判讀、骨折風險分級、健保 5.6.1／5.6.2／5.6.3 給付判定、照健保規定的處方產生器、追蹤、藥物假期與接續治療。</p>
+</div></header>
+
+<nav class="bar" aria-label="頁面工具"><div class="wrap">
+  <div class="seg" role="group" aria-label="閱讀模式">
+    <button id="mLearn" type="button" aria-pressed="true">學習</button>
+    <button id="mClinic" type="button" aria-pressed="false">門診</button>
+  </div>
+  <div class="jump">
+    <a href="#screen">篩檢</a><a href="#dxa">DXA</a><a href="#risk">風險</a><a href="#second">續發性</a><a href="#nhi">健保</a><a href="#pre">開藥前</a><a href="#life">生活</a><a href="#drugs">藥物</a><a href="#rx">處方</a><a href="#items">品項</a><a href="#special">特殊族群</a><a href="#plan">排程</a><a href="#resp">療效</a><a href="#holiday">假期</a><a href="#ae">副作用</a><a href="#docs">文件</a>
+  </div>
+</div></nav>
+
+<main class="wrap">
+<div class="draft learn"><b>v0.1 草稿，最後核對 2026-11-27。</b>健保規定依健保署藥品給付規定修訂對照表：5.6.1（114/3/1、115/7/1、115/8/1、115/9/1）、5.6.3（115/8/1）原文；5.6.2 teriparatide 只讀到二手整理，標 <span class="tag todo">待核對</span>。DXA 給付依衛福部 115/10/18 新聞稿。品項用院內藥典（聖馬藥典篩選版）。臨床建議依台灣骨質疏鬆症學會指引、AACE 2020、BHOF 2022、ASBMR，個別病人請依臨床判斷。</div>
+
+<div class="learn">
+<div class="case"><b>陳女士，68 歲，停經 17 年（虛構）。</b>糖尿病打胰島素。去年在市場滑倒撐地，左手腕遠端橈骨骨折，骨科打石膏後就沒再追。這次 DXA：腰椎 T −2.8、股骨頸 T −2.3、全髖 T −2.1。Cr 1.0、體重 52 kg。她問：「骨鬆藥健保有給付嗎？要吃還是要打針？」</div>
+<h3>這次門診要做的五件事</h3>
+<ol>
+  <li>看 DXA：取腰椎、股骨頸、全髖裡最低的 T 值，確認腰椎沒有被退化或壓迫骨折墊高。</li>
+  <li>問清楚骨折史：哪個部位、幾處、什麼時候、是不是新診斷；再加上危險因子，分出骨折風險等級。</li>
+  <li>抽續發性原因：Ca、P、ALP、Cr、25(OH)D、TSH；男性和脊椎骨折要多驗。</li>
+  <li>對健保：她的手腕骨折＋T ≤ −2.5 → 5.6.1 次級預防，但手腕只能用 <b>denosumab 或 alendronate</b>；就算沒骨折，她的糖尿病打胰島素也符合初級預防。</li>
+  <li>開藥前先看牙、補鈣與維生素 D、驗血鈣；選藥後排好下次 DXA 與打針日。</li>
+</ol>
+<p>相關專區：<a href="diabetes.html">糖尿病</a>（胰島素是初級預防條件）、<a href="ckd.html">慢性腎臟病</a>（雙磷酸鹽的腎功能限制）、<a href="smoking.html">戒菸</a>；防跌與阻力運動見群島的 <a href="../islands/#sarcopenia">肌少症深入頁</a>。</p>
+</div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part"><span>第一部分</span>初診：篩檢、DXA、風險、續發性原因、健保、開藥前確認</div>
+
+<section id="screen">
+  <div class="no">STEP 1</div>
+  <h2>誰該測骨密度</h2>
+  <p class="learn">指引建議的篩檢對象和健保給付 DXA 的對象不一樣：健保只給付「確認診斷」，不給付一般篩檢。不符合健保時可以自費，或用地方政府的篩檢活動。超音波（QUS）只能初篩，不能診斷，也不能拿來申請藥物。</p>
+  <div class="tool">
+    <h3>篩檢與健保 DXA 判定</h3>
+    <div class="fields">
+      <label class="num">年齡<input type="number" id="sAge" data-sync="age" value="68"></label>
+      <label class="num">性別<select id="sSex" data-sync="sex"><option value="F">女</option><option value="M">男</option></select></label>
+      <label class="num">停經<select id="sMeno" data-sync="meno"><option value="1">已停經</option><option value="0">未停經</option></select></label>
+      <label class="num">上次健保 DXA<select id="sLast"><option value="none">沒做過</option><option value="lt2">2 年內</option><option value="ge2">2 年以上</option></select></label>
+      <label class="num">健保 DXA 已用<select id="sUsed"><option value="0">0 次</option><option value="1">1 次</option><option value="2">2 次</option><option value="3">3 次</option></select></label>
+    </div>
+    <div class="grp">危險因子（指引篩檢用）</div>
+    <div class="checks">
+      <label><input type="checkbox" id="sFx" checked>50 歲後有脆弱性骨折（站立高度跌倒就骨折）</label>
+      <label><input type="checkbox" id="sGC">類固醇 ≥2.5 mg/天、≥3 個月</label>
+      <label><input type="checkbox" id="sRA">類風濕性關節炎</label>
+      <label><input type="checkbox" id="sLow">BMI &lt;18.5 或體重 &lt;45 kg</label>
+      <label><input type="checkbox" id="sHt">身高變矮 ≥4 cm、駝背</label>
+      <label><input type="checkbox" id="sSmk">抽菸、每天喝酒 ≥3 份</label>
+      <label><input type="checkbox" id="sPar">父母髖部骨折</label>
+      <label><input type="checkbox" id="sEarly">提早停經（&lt;45 歲）、雙側卵巢切除</label>
+    </div>
+    <div class="grp">健保 DXA 給付類別</div>
+    <div class="checks">
+      <label><input type="checkbox" id="dEndo">內分泌失調：副甲狀腺亢進、庫欣（含醫源性）、腦下垂體機能不全、甲狀腺亢進</label>
+      <label><input type="checkbox" id="dFx" checked>非創傷性骨折</label>
+      <label><input type="checkbox" id="dVH">≥50 歲（女性停經後）微小創傷造成脊椎或髖部骨折，治療追蹤</label>
+      <label><input type="checkbox" id="dPC">攝護腺癌：男性荷爾蒙阻斷治療（ADT）前後</label>
+      <label><input type="checkbox" id="dBC">乳癌：特定荷爾蒙治療（如芳香環酶抑制劑）</label>
+    </div>
+    <div class="out" id="sOut" aria-live="polite"></div>
+  </div>
+  <details class="learn"><summary>指引篩檢對象（台灣骨鬆學會、ISCD、USPSTF）</summary><div>
+    <ul>
+      <li>女性 ≥65 歲、男性 ≥70 歲：全部測。</li>
+      <li>停經後但 &lt;65 歲的女性、50–69 歲男性：有危險因子才測（USPSTF 2025 對女性 &lt;65 歲建議先用 OST 或 FRAX 篩選）。</li>
+      <li>50 歲以後骨折、長期類固醇、類風濕、內分泌疾病、AI 或 ADT 治療、要開始骨鬆藥物的人：都要測。</li>
+      <li>DXA 測腰椎（L1–L4）與兩側髖部；腰椎或髖部不能用、或副甲狀腺亢進時加測非慣用手 33% 橈骨。</li>
+      <li>健保 DXA：衛福部 115/10/18 新聞稿寫「間隔 2 年以上，終生最多 3 次」；新聞稿另寫「50 歲以上、停經後婦女」為對象，條文全文與第六類對象 <span class="tag todo">待核對</span>。</li>
+    </ul>
+  </div></details>
+</section>
+
+<section id="dxa">
+  <div class="no">STEP 2</div>
+  <h2>DXA 報告判讀</h2>
+  <p class="learn">停經後女性與 ≥50 歲男性用 T 值；停經前女性、&lt;50 歲男性用 Z 值（≤ −2.0 叫「低於同齡預期」，不能只憑骨密度診斷骨鬆）。診斷取腰椎、股骨頸、全髖中<b>最低</b>的那個。脆弱性脊椎或髖部骨折本身就可以診斷骨鬆，不論 T 值。</p>
+  <div class="tool">
+    <h3>輸入報告</h3>
+    <div class="fields">
+      <label class="num">腰椎 L1–L4 T<input type="number" id="xL" step="0.1" value="-2.8"></label>
+      <label class="num">股骨頸 T<input type="number" id="xN" step="0.1" value="-2.3"></label>
+      <label class="num">全髖 T<input type="number" id="xH" step="0.1" value="-2.1"></label>
+      <label class="num">33% 橈骨 T<input type="number" id="xR" step="0.1" placeholder="選填"></label>
+      <label class="num">最低 Z 值<input type="number" id="xZ" step="0.1" placeholder="選填"></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="xDeg">腰椎有骨刺、壓迫骨折、手術或主動脈鈣化（腰椎 T 值可能偏高）</label>
+      <label><input type="checkbox" id="xGap">相鄰椎體 T 值差 &gt;1.0（要排除那節，至少留 2 節）</label>
+    </div>
+    <div class="grp">要不要加做胸腰椎側照或 VFA（找沒症狀的壓迫骨折）</div>
+    <div class="checks">
+      <label><input type="checkbox" id="vHt">身高比年輕時矮 ≥4 cm，或近期矮 ≥2 cm</label>
+      <label><input type="checkbox" id="vBack">新的背痛、駝背</label>
+      <label><input type="checkbox" id="vGC">類固醇 ≥5 mg/天 ≥3 個月</label>
+      <label><input type="checkbox" id="vOld">女性 ≥70 歲或男性 ≥80 歲，且 T ≤ −1.0</label>
+    </div>
+    <div class="out" id="xOut" aria-live="polite"></div>
+  </div>
+  <details class="learn"><summary>報告上最常看錯的地方</summary><div>
+    <ul>
+      <li><b>腰椎被墊高</b>：長者常有骨刺、椎體壓迫骨折、主動脈鈣化，腰椎 T 值看起來正常，其實髖部很低。腰椎不可信時改看髖部。</li>
+      <li><b>前後比較</b>：要同一台機器、同一部位、比 BMD（g/cm²）而不是 T 值；變化超過該院的 LSC（最小有意義變化，常見腰椎約 3%、髖部約 5%）才算真的改變 <span class="tag me">整理</span>。</li>
+      <li><b>T 值和 Z 值</b>：T 值和年輕人比，Z 值和同年齡比。長者 Z 值 ≤ −2.0 時要更積極找續發性原因。</li>
+      <li><b>健保要寫哪個 T 值</b>：給付條文寫「DXA 檢測 BMD 之 T score」，未指定部位；實務上用腰椎或髖部最低值，病歷寫清楚部位 <span class="tag todo">待核對 審查慣例</span>。</li>
+    </ul>
+  </div></details>
+</section>
+
+<section id="risk">
+  <div class="no">STEP 3</div>
+  <h2>骨折史與骨折風險分級</h2>
+  <p class="learn">治療決定看「骨折風險」，不只看 T 值。最近一年內的骨折，之後 1–2 年再骨折的風險最高（imminent risk）。這一步輸入的骨折史，STEP 5 健保判定和 STEP 9 處方都會用。</p>
+  <div class="tool">
+    <h3>骨折史（脆弱性骨折：站立高度跌倒或更輕的力量）</h3>
+    <div class="fields">
+      <label class="num">脊椎（處）<input type="number" id="fV" min="0" value="0"></label>
+      <label class="num">髖部（處）<input type="number" id="fH" min="0" value="0"></label>
+      <label class="num">遠端橈骨（處）<input type="number" id="fR" min="0" value="1"></label>
+      <label class="num">近端肱骨（處）<input type="number" id="fU" min="0" value="0"></label>
+      <label class="num">其他（骨盆、肋骨…）<input type="number" id="fO" min="0" value="0"></label>
+      <label class="num">其中 24 個月內（處）<input type="number" id="f24" min="0" value="1"></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="fNew" checked>24 個月內有「新診斷」的骨折（有影像、病歷）</label>
+      <label><input type="checkbox" id="f12" checked>最近一次骨折在 12 個月內</label>
+    </div>
+    <div class="grp">其他極高風險條件</div>
+    <div class="checks">
+      <label><input type="checkbox" id="kOnTx">在骨鬆藥物治療中仍骨折</label>
+      <label><input type="checkbox" id="kGC">長期高劑量類固醇（≥7.5 mg/天）</label>
+      <label><input type="checkbox" id="kFall">一年內跌倒 ≥2 次，或跌倒受傷</label>
+    </div>
+    <div class="fields" style="margin-top:8px">
+      <label class="num">FRAX 主要骨折 %<input type="number" id="kMaj" step="0.1" placeholder="選填"></label>
+      <label class="num">FRAX 髖骨折 %<input type="number" id="kHip" step="0.1" placeholder="選填"></label>
+    </div>
+    <div class="out" id="kOut" aria-live="polite"></div>
+  </div>
+  <details class="learn"><summary>FRAX 怎麼用</summary><div>
+    <ul>
+      <li>到 <a href="https://frax.shef.ac.uk/FRAX/" target="_blank" rel="noopener">FRAX 官方網站</a> 選 Asia → Taiwan，輸入年齡、性別、身高體重、危險因子與股骨頸 BMD 或 T 值。</li>
+      <li>FRAX 會<b>低估</b>：第二型糖尿病（可勾選類風濕性關節炎欄或把 T 值減 0.5 校正）、多處或最近的骨折、高劑量類固醇、常跌倒、腰椎遠低於髖部。</li>
+      <li>治療門檻：美國 BHOF 用主要骨折 ≥20% 或髖骨折 ≥3% <span class="tag us">美國</span>；台灣骨鬆學會指引的 FRAX 門檻 <span class="tag todo">待核對 2023 全文</span>。</li>
+      <li>極高風險（AACE 2020）：12 個月內骨折、治療中骨折、多處骨折、在傷骨藥物下骨折、T ≤ −3.0、跌倒高風險、FRAX 主要 &gt;30% 或髖 &gt;4.5%。台灣指引與健保都以 T ≤ −3.0 為極高風險的骨密度門檻。</li>
+    </ul>
+  </div></details>
+</section>
+
+<section id="second">
+  <div class="no">STEP 4</div>
+  <h2>續發性原因</h2>
+  <p class="learn">約三成停經後女性、一半以上男性骨鬆有續發性原因。開藥前一定要驗的：維生素 D 缺乏、副甲狀腺亢進、腎功能不好時用錯藥，都會讓治療失敗或出事。</p>
+  <div class="tool">
+    <h3>要驗什麼</h3>
+    <div class="checks">
+      <label><input type="checkbox" id="cVert">有脊椎骨折（要排除多發性骨髓瘤）</label>
+      <label><input type="checkbox" id="cZ">Z 值 ≤ −2.0，或比預期差很多</label>
+      <label><input type="checkbox" id="cKS">腎結石、高血鈣病史</label>
+      <label><input type="checkbox" id="cGI">腸胃道疾病、胃切除、減重手術、乳糜瀉、慢性腹瀉</label>
+      <label><input type="checkbox" id="cAlc">酗酒、肝硬化</label>
+    </div>
+    <div class="grp">正在用的傷骨藥物</div>
+    <div class="checks" id="cDrugs"></div>
+    <div class="out" id="cOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="nhi">
+  <div class="no">STEP 5</div>
+  <h2>健保給付判定器</h2>
+  <p class="learn">健保把骨鬆藥分三條規定：<b>5.6.1 抗骨質再吸收劑</b>（alendronate、zoledronate、denosumab、risedronate、ibandronate、raloxifene 等）、<b>5.6.2 teriparatide</b>、<b>5.6.3 romosozumab</b>。共同規則：一次只能用一種，不能併用；雙磷酸鹽要先驗 creatinine。用 STEP 2 的 T 值、STEP 3 的骨折史。</p>
+  <div class="tool">
+    <h3>初級預防危險因子與治療史</h3>
+    <div class="fields">
+      <label class="num">最低 T 值<input type="number" id="nT" data-sync="t" step="0.1" value="-2.8"></label>
+      <label class="num">性別<select id="nSex" data-sync="sex"><option value="F">女</option><option value="M">男</option></select></label>
+      <label class="num">停經<select id="nMeno" data-sync="meno"><option value="1">已停經</option><option value="0">未停經</option></select></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="nRA">類風濕性關節炎</label>
+      <label><input type="checkbox" id="nIns" checked>糖尿病且使用胰島素</label>
+      <label><input type="checkbox" id="nGC">類固醇 &gt;5 mg/天、超過 3 個月</label>
+    </div>
+    <div class="grp">抗骨質吸收劑治療史（判斷 romosozumab 第 (2) 款、teriparatide）</div>
+    <div class="checks">
+      <label><input type="checkbox" id="nFail">持續規則使用抗吸收劑，仍有新診斷骨折</label>
+      <label><input type="checkbox" id="nIntol">無法耐受抗吸收劑副作用（病歷寫明是什麼副作用）</label>
+      <label><input type="checkbox" id="nFail12">抗吸收劑已連續使用 ≥12 個月（teriparatide 用）</label>
+    </div>
+    <div class="out" id="nOut" aria-live="polite"></div>
+  </div>
+  <details class="learn"><summary>5.6.1、5.6.3 條文重點（健保署修訂對照表）</summary><div>
+    <ul>
+      <li><b>5.6.1 (1) I 次級預防</b>：停經後婦女（alendronate、zoledronate、denosumab 及 risedronate 35 mg 亦可用於男性；risedronate 150 mg 不可用於男性），因骨質疏鬆症（T ≤ −2.5）引起<b>脊椎或髖部</b>骨折，或因骨質疏少症（−2.5 &lt; T &lt; −1.0）引起脊椎或髖部 2 處或 2 次（含）以上骨折。</li>
+      <li><b>遠端橈骨、近端肱骨</b>：denosumab、alendronate（排除部分品牌）除上述條件外，亦可用於因骨鬆引起的遠端橈骨或近端肱骨骨折，或骨質疏少症引起的 2 處以上骨折。114/3/1 起只限 Prolia、Alendronate Sandoz 70 mg、PlusDmax 三個品項；115/8/1 擴大到這兩個成分；115/9/1 把 Fosamax 移出排除名單，目前排除 COVAXIN、Mosmass、Apo-Alendronate、Binosto、Alendro-Dthen。</li>
+      <li><b>5.6.1 (1) II 初級預防</b>（114/3/1 起）：T ≤ −2.5，且合併類風濕性關節炎、糖尿病且使用胰島素、使用類固醇 &gt;5 mg/天超過 3 個月其中至少一項；限 denosumab、alendronate（同上排除），病歷要載明。</li>
+      <li><b>5.6.1 (2)(3)</b>：一次限用一項藥物，不得併用；雙磷酸鹽須先驗 creatinine，符合仿單。</li>
+      <li><b>5.6.3 romosozumab</b>（115/8/1）：限停經後骨鬆婦女；遠端橈骨、近端肱骨、脊椎或髖部，DXA T ≤ −3.0，且符合其一：(1) 24 個月內 ≥2 處骨折，其中包含 1 處新診斷骨折（<b>可第一線</b>）；(2) 24 個月內，無法耐受副作用或持續使用抗吸收劑仍發生 ≥1 處新診斷骨折（<b>刪除「連續 12 個月」</b>）。不超過 24 支、一年內用完；不得併用；和 teriparatide 只能擇一，除非耐受不良不得互換。</li>
+      <li><b>5.6.2 teriparatide</b> <span class="tag todo">待核對 條文原文</span>：二手整理為 T ≤ −3.0、脊椎或髖部 ≥2 處骨折、抗吸收劑連續使用 ≥12 個月仍新骨折或無法耐受；上限 18 支。</li>
+      <li>例外品項、事前審查是否需要 <span class="tag todo">待核對</span>。</li>
+    </ul>
+  </div></details>
+</section>
+
+<section id="pre">
+  <div class="no">STEP 6</div>
+  <h2>開藥前確認</h2>
+  <p class="learn">四件事：腎功能決定能不能用雙磷酸鹽；低血鈣、維生素 D 缺乏要先補；牙齒要先處理；吞嚥或食道問題不能吃口服雙磷酸鹽。Romosozumab 一年內心肌梗塞或中風不能用。</p>
+  <div class="tool">
+    <h3>檢驗與病史</h3>
+    <div class="fields">
+      <label class="num">年齡<input type="number" id="pAge" data-sync="age" value="68"></label>
+      <label class="num">性別<select id="pSex" data-sync="sex"><option value="F">女</option><option value="M">男</option></select></label>
+      <label class="num">體重 kg<input type="number" id="pWt" value="52"></label>
+      <label class="num">Cr mg/dL<input type="number" id="pCr" step="0.01" value="1.0"></label>
+      <label class="num">Ca mg/dL<input type="number" id="pCa" step="0.1" value="9.2"></label>
+      <label class="num">Albumin g/dL<input type="number" id="pAlb" step="0.1" placeholder="選填"></label>
+      <label class="num">25(OH)D ng/mL<input type="number" id="pVD" placeholder="選填"></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="pDent">近期要拔牙、植牙或牙周手術</label>
+      <label><input type="checkbox" id="pEso">吞嚥困難、食道狹窄或無力、無法坐直 30 分鐘</label>
+      <label><input type="checkbox" id="pCV">一年內心肌梗塞或中風</label>
+      <label><input type="checkbox" id="pDial">透析，或 CKD 4–5 有礦物質骨病變</label>
+      <label><input type="checkbox" id="pPreg">停經前、可能懷孕</label>
+    </div>
+    <div class="out" id="pOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= PART 2 ================= -->
+<div class="part"><span>第二部分</span>選藥：生活處方、藥物比較、處方產生器、品項、特殊族群</div>
+
+<section id="life">
+  <div class="no">STEP 7</div>
+  <h2>生活處方：鈣、維生素 D、運動、防跌</h2>
+  <p class="learn">鈣：50 歲以上每天總共 1000–1200 mg（飲食加補充），飲食不夠才補，補充劑每次 ≤500–600 mg 吸收較好。維生素 D：每天 800–1000 IU，目標 25(OH)D ≥30 ng/mL（至少 ≥20）。Fosamax Plus 每週含 D3 5600 IU，約等於每天 800 IU。</p>
+  <div class="tool">
+    <h3>一天吃進多少鈣（估計）</h3>
+    <div class="fields">
+      <label class="num">牛奶、優酪乳（杯 240 mL）<input type="number" id="lMilk" min="0" step="0.5" value="0"></label>
+      <label class="num">起司（片）<input type="number" id="lChe" min="0" value="0"></label>
+      <label class="num">板豆腐、豆干（份）<input type="number" id="lTofu" min="0" step="0.5" value="1"></label>
+      <label class="num">深綠色蔬菜（碟）<input type="number" id="lVeg" min="0" step="0.5" value="1"></label>
+      <label class="num">小魚乾、蝦米（湯匙）<input type="number" id="lFish" min="0" step="0.5" value="0"></label>
+      <label class="num">黑芝麻（湯匙）<input type="number" id="lSes" min="0" step="0.5" value="0"></label>
+    </div>
+    <input type="hidden" id="lDiet" value="">
+    <div class="out" id="lOut" aria-live="polite"></div>
+    <details><summary>換算基準（估計值）</summary><div><p style="font-size:14px">牛奶 1 杯約 250 mg；起司 1 片約 120 mg；板豆腐 1 份（約 80 g）或豆干 1 份約 120 mg（嫩豆腐、豆漿很少，不算）；深綠色蔬菜 1 碟（約 100 g，如芥藍、地瓜葉）約 100 mg；小魚乾 1 湯匙（約 10 g）約 200 mg；黑芝麻 1 湯匙約 90 mg；其他食物合計約 200 mg。依衛福部食品營養成分資料庫的數量級整理，<span class="tag me">估計</span>。</p></div></details>
+  </div>
+  <div class="tool">
+    <h3>跌倒風險（CDC STEADI 三題＋起立走路）</h3>
+    <div class="checks">
+      <label><input type="checkbox" id="lF1">過去一年跌倒過</label>
+      <label><input type="checkbox" id="lF2">站著或走路時覺得不穩</label>
+      <label><input type="checkbox" id="lF3">擔心自己會跌倒</label>
+      <label><input type="checkbox" id="lSar">有肌少症或握力差</label>
+      <label><input type="checkbox" id="lMed">吃鎮靜安眠藥、多種降壓藥、會頭暈的藥</label>
+    </div>
+    <div class="fields"><label class="num">起立走路測試 TUG（秒）<input type="number" id="lTug" step="0.1" placeholder="選填"></label></div>
+    <div class="out" id="fallOut" aria-live="polite"></div>
+  </div>
+  <details class="learn"><summary>運動處方</summary><div>
+    <ul>
+      <li><b>負重有氧</b>：快走、爬樓梯、跳舞，每週 ≥150 分鐘；游泳、騎腳踏車對骨頭幫助小。</li>
+      <li><b>阻力訓練</b>：每週 2–3 次，大肌群；坐站、彈力帶、啞鈴。肌少症的居家 5 動作見群島肌少症頁。</li>
+      <li><b>平衡</b>：單腳站、太極拳，每週 ≥3 次；可降低跌倒。</li>
+      <li><b>有脊椎骨折或 T 很低</b>：避免彎腰搬重物、仰臥起坐、扭轉身體；改做背伸肌訓練與姿勢訓練。</li>
+      <li>戒菸、一天酒精 &lt;3 份、少喝含咖啡因飲料 &gt;3 杯；居家防跌：夜燈、浴室扶手與止滑墊、拿掉地上雜物、合腳的鞋、白內障與視力矯正。</li>
+    </ul>
+  </div></details>
+</section>
+
+<section id="drugs">
+  <div class="no">STEP 8</div>
+  <h2>藥物比較</h2>
+  <p class="learn">相對風險下降是各藥對安慰劑的樞紐試驗結果（三年左右），不同試驗族群不同，不能直接互比。造骨藥（romosozumab、teriparatide）先用、抗吸收藥接後面，骨密度增加最多；順序反過來效果打折。</p>
+  <div class="scroll"><table id="drugTable">
+    <tr><th>藥物（院內）</th><th>用法</th><th>脊椎／非脊椎／髖</th><th>腎功能</th><th>重點副作用</th></tr>
+    <tr><th>Alendronate＋D3<br><small>FOS4 Fosamax Plus</small></th><td>70 mg 每週 1 次，早上空腹 200 mL 白開水，坐直 30 分</td><td class="n">↓47%／↓20%／↓51%<br><small>FIT</small></td><td>CrCl &lt;35 不建議</td><td>食道刺激；吸收率約 0.6%，配咖啡、牛奶、鈣片就吸收不到</td></tr>
+    <tr><th>Zoledronic acid<br><small>ACLC Aclasta</small></th><td>5 mg IV 每年 1 次，輸注 ≥15 分</td><td class="n">↓70%／↓25%／↓41%<br><small>HORIZON</small></td><td>CrCl &lt;35 禁用；打前驗 Cr、補水</td><td>首劑類流感反應約 3 成（1–3 天）；髖骨折後 90 天內打可降死亡率（RFT）</td></tr>
+    <tr><th>Denosumab<br><small>PROI Prolia</small></th><td>60 mg SC 每 6 個月</td><td class="n">↓68%／↓20%／↓40%<br><small>FREEDOM</small></td><td>不用調；CKD 4–5、透析嚴重低血鈣（FDA 黑框）</td><td><b>停藥反彈</b>多發脊椎骨折，不能延遲 &gt;4 週、不能自行停；要接雙磷酸鹽</td></tr>
+    <tr><th>Romosozumab<br><small>EVEA Evenity</small></th><td>210 mg（2 支）SC 每月，共 12 個月</td><td class="n">↓73%（12 月，FRAME）<br>對 alendronate：脊椎 ↓48%、髖 ↓38%（ARCH）</td><td>不用調</td><td>一年內 MI、中風禁用（ARCH 心血管事件較多）；用完接抗吸收藥</td></tr>
+    <tr><th>Teriparatide<br><small>FORE Forteo</small></th><td>20 µg SC 每天，最長 24 個月</td><td class="n">↓65%／↓53%／髖無資料<br><small>FPT</small></td><td>嚴重腎病不建議</td><td>頭暈、姿勢性低血壓、腳抽筋、短暫高血鈣；Paget、骨骼放療、未閉合骨骺不用</td></tr>
+    <tr><th>Raloxifene（院內無）</th><td>60 mg QD</td><td class="n">↓30–50%／無／無</td><td>—</td><td>靜脈血栓、熱潮紅；降乳癌風險</td></tr>
+    <tr><th>Calcitriol<br><small>MAC1 Macalol</small></th><td>0.25–0.5 µg QD</td><td class="n">不是骨鬆主藥</td><td>CKD 礦物質骨病變用</td><td>高血鈣；一般骨鬆補充用 D3</td></tr>
+  </table></div>
+</section>
+
+<section id="rx">
+  <div class="no">STEP 9</div>
+  <h2>處方產生器（依健保規定選藥）</h2>
+  <p class="learn">先看 STEP 5 健保准哪些藥，再在准的藥裡依 STEP 6 的條件挑：符合 romosozumab 就先造骨；不符合時，預設 <b>Fosamax Plus</b>（便宜、含 D3）；腎功能不足、不能吃口服、或手腕肱骨骨折只准兩種時，改 <b>Prolia</b>；只有脊椎髖部骨折、想一年打一次又腎功能夠時才選 <b>Aclasta</b>。規則為整合判斷，非指引原文。</p>
+  <div class="tool">
+    <h3>目前治療</h3>
+    <div class="fields">
+      <label class="num">目前治療<select id="rCur">
+        <option value="none">未用藥</option>
+        <option value="oral">口服雙磷酸鹽使用中</option>
+        <option value="zol">Aclasta（zoledronate）使用中</option>
+        <option value="deno">Prolia（denosumab）使用中</option>
+        <option value="ana">造骨藥使用中</option>
+        <option value="anaDone">造骨藥已打完</option>
+        <option value="hol">藥物假期中</option>
+      </select></label>
+      <label class="num">已用幾年<input type="number" id="rYrs" step="0.5" min="0" value="0"></label>
+      <label class="num">病人偏好<select id="rPref">
+        <option value="any">沒有偏好</option>
+        <option value="noPill">不想每週記得吃藥</option>
+        <option value="noInj">不想打針</option>
+        <option value="yearly">想一年打一次</option>
+      </select></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="rStop">Prolia 打算停藥（要接續）</label>
+      <label><input type="checkbox" id="rSelf">願意自費（健保不給付時）</label>
+    </div>
+    <div class="out" id="rOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="items">
+  <div class="no">STEP 10</div>
+  <h2>用藥方式與院內品項</h2>
+  <div class="cols">
+    <div><h4>Fosamax Plus 怎麼吃</h4><ol style="margin:0;padding-left:1.2em"><li>每週固定同一天，早上起床先吃</li><li>只配 200 mL 白開水，不配咖啡、茶、牛奶、果汁</li><li>吃完坐直或站著 30 分鐘，不能躺</li><li>30 分鐘後才吃早餐、其他藥、鈣片</li><li>忘了吃：隔天早上補，不要同一天吃兩顆</li></ol></div>
+    <div><h4>Prolia／Aclasta 注意</h4><ul style="margin:0;padding-left:1.2em"><li>Prolia 每 6 個月，最晚不要超過 7 個月；先約好下一次</li><li>Prolia 打前驗 Ca（CKD 4–5 打後 1–2 週再驗）</li><li>Aclasta 打前驗 Cr、多喝水；前 3 天可吃 acetaminophen</li><li>兩者都要先補足鈣與維生素 D</li></ul></div>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>代碼</th><th>品項</th><th>成分</th><th>院內用法</th></tr>
+    <tr><td class="n">FOS4</td><td>Fosamax Plus（紫）</td><td>Alendronate 70 mg＋D3 5600 IU</td><td>1# QW 早晨空腹</td></tr>
+    <tr><td class="n">ACLC</td><td>Aclasta 5 mg/100 mL/vial</td><td>Zoledronic acid 5 mg</td><td>每年 1 次 IV ≥15 分</td></tr>
+    <tr><td class="n">PROI</td><td>Prolia 60 mg/syringe</td><td>Denosumab 60 mg</td><td>SC 每 6 個月</td></tr>
+    <tr><td class="n">EVEA</td><td>Evenity 105 mg/syringe</td><td>Romosozumab 105 mg</td><td>2 支 SC 每月 ×12</td></tr>
+    <tr><td class="n">FORE</td><td>Forteo 骨穩 28 dose/pen</td><td>Teriparatide</td><td>20 µg SC QD</td></tr>
+    <tr><td class="n">CAL5</td><td>Calwell chewable tab</td><td>Calcium citrate（元素鈣 500–600 mg/次）</td><td>不需胃酸，吃 PPI 者適用</td></tr>
+    <tr><td class="n">LIQSC</td><td>LiquiD P&amp;B 滴劑</td><td>Vitamin D3 400 IU/滴</td><td>2 滴 QD（800 IU）</td></tr>
+    <tr><td class="n">MAC1</td><td>Macalol 0.25 µg</td><td>Calcitriol</td><td>CKD 礦物質骨病變用</td></tr>
+  </table></div>
+  <p style="font-size:13.5px;color:var(--mute)">院內沒有 raloxifene、ibandronate、risedronate。FOS4 是 Fosamax <b>Plus</b>；排除名單寫的是「Fosamax」，Plus 是否同列、115/9/1 前是否被排除 <span class="tag todo">待核對</span>（115/9/1 起 Fosamax 已移出排除名單）。</p>
+</section>
+
+<section id="special">
+  <div class="no">STEP 11</div>
+  <h2>特殊族群</h2>
+  <div class="scroll"><table>
+    <tr><th>族群</th><th>重點</th></tr>
+    <tr><td>男性</td><td>驗 testosterone、SPEP；健保可用 alendronate、zoledronate、denosumab、risedronate 35 mg；romosozumab 限停經後婦女。</td></tr>
+    <tr><td>類固醇骨鬆（GIOP）</td><td>prednisolone ≥2.5 mg ≥3 個月就要評估（ACR 2022），FRAX 依劑量上調；骨折在 T 值較高時就會發生。健保初級預防條件是 &gt;5 mg/天 &gt;3 個月＋T ≤ −2.5，限 alendronate 或 denosumab。停類固醇後要追蹤，denosumab 不能隨類固醇一起停。</td></tr>
+    <tr><td>CKD 3b–5、透析</td><td>eGFR ≥35 雙磷酸鹽可用；&lt;35 改 denosumab。CKD 4–5 先驗 PTH、P、ALP 排除礦物質骨病變（低骨轉換時抗吸收藥可能有害），透析病人 denosumab 嚴重低血鈣 → 和腎臟科一起決定。見 CKD 專區。</td></tr>
+    <tr><td>乳癌芳香環酶抑制劑</td><td>開始 AI 前做 DXA；T ≤ −2.0 或有危險因子 → denosumab 60 mg 每 6 個月或 zoledronate；健保仍要符合 5.6.1 條件。</td></tr>
+    <tr><td>攝護腺癌 ADT</td><td>ADT 前後 DXA 健保給付；高風險用 denosumab 或 zoledronate。</td></tr>
+    <tr><td>第二型糖尿病</td><td>同 T 值骨折風險較高，FRAX 低估；避免 TZD；低血糖會跌倒；打胰島素符合健保初級預防。</td></tr>
+    <tr><td>停經前女性、&lt;50 歲男性</td><td>用 Z 值，找續發性原因；雙磷酸鹽在骨頭存留多年，可能懷孕者避免；多轉內分泌科。</td></tr>
+    <tr><td>剛發生髖骨折</td><td>術後就開始治療（不用等骨折癒合）；zoledronate 術後 2 週以後打；轉骨折聯合照護（FLS）。</td></tr>
+    <tr><td>長照、臥床</td><td>口服雙磷酸鹽常做不到「坐直 30 分」→ 優先 Prolia 或 Aclasta；防跌、防褥瘡、維生素 D。</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= PART 3 ================= -->
+<div class="part"><span>第三部分</span>追蹤：排程、療效判讀、藥物假期與接續、副作用、文件</div>
+
+<section id="plan">
+  <div class="no">STEP 12</div>
+  <h2>追蹤排程器</h2>
+  <p class="learn">依 STEP 9 的處方排出回診、打針、抽血與 DXA。Prolia 一定要先約好下一針；DXA 治療中每 1–2 年一次（健保間隔 ≥2 年），穩定後可拉長。</p>
+  <div class="tool">
+    <h3>排程</h3>
+    <div class="fields">
+      <label class="num">開始日<input type="date" id="tDate"></label>
+      <label class="num">回診間隔<select id="tInt"><option value="3">每 3 個月</option><option value="6">每 6 個月</option></select></label>
+    </div>
+    <div class="out" id="tOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="resp">
+  <div class="no">STEP 13</div>
+  <h2>治療反應判讀</h2>
+  <p class="learn">比 BMD（g/cm²）不比 T 值，同一台機器、同一部位。治療中骨密度「沒掉」就算有效；真正的失敗是：治療一年以上仍 ≥2 處新骨折，或 1 處新骨折＋骨密度明顯下降，或骨密度下降超過 LSC（IOF 2012 整理）。先排除服藥方式錯、沒吃、維生素 D 缺乏、續發性原因。</p>
+  <div class="tool">
+    <h3>前後比較</h3>
+    <div class="fields">
+      <label class="num">部位<select id="qSite"><option value="L">腰椎</option><option value="H">全髖</option><option value="N">股骨頸</option></select></label>
+      <label class="num">上次 BMD g/cm²<input type="number" id="qB0" step="0.001" placeholder="0.712"></label>
+      <label class="num">這次 BMD g/cm²<input type="number" id="qB1" step="0.001" placeholder="0.735"></label>
+      <label class="num">該院 LSC %<input type="number" id="qLsc" step="0.1" placeholder="依部位預設"></label>
+      <label class="num">治療中新骨折（處）<input type="number" id="qFx" min="0" value="0"></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="qAd">確認規則用藥、用法正確</label>
+    </div>
+    <div class="out" id="qOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="holiday">
+  <div class="no">STEP 14</div>
+  <h2>藥物假期與接續治療</h2>
+  <p class="learn">雙磷酸鹽會留在骨頭裡，停藥後效果還能維持幾年，所以可以放「藥物假期」；denosumab、造骨藥沒有殘留，<b>停了就要接</b>。ASBMR 2016：口服 5 年、IV 3 年時重新評估。</p>
+  <div class="tool">
+    <h3>評估</h3>
+    <div class="fields">
+      <label class="num">目前藥物<select id="hDrug"><option value="oral">口服雙磷酸鹽</option><option value="zol">Zoledronate</option><option value="deno">Denosumab</option><option value="ana">Romosozumab／teriparatide</option></select></label>
+      <label class="num">已用幾年<input type="number" id="hYrs" step="0.5" value="5"></label>
+      <label class="num">現在髖部 T<input type="number" id="hT" step="0.1" value="-2.0"></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="hFx">治療前或治療中有脊椎、髖部骨折</label>
+      <label><input type="checkbox" id="hFxTx">治療中又骨折</label>
+      <label><input type="checkbox" id="hHigh">仍是高風險：類固醇、常跌倒、FRAX 高</label>
+    </div>
+    <div class="out" id="hOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="ae">
+  <div class="no">STEP 15</div>
+  <h2>副作用處理</h2>
+  <div class="tool">
+    <h3>病人說哪裡不舒服</h3>
+    <div class="fields"><label class="num">症狀<select id="aSym">
+      <option value="eso">吃藥後胸口灼熱、吞嚥痛</option>
+      <option value="flu">打 Aclasta 後發燒、全身痠痛</option>
+      <option value="thigh">大腿或鼠蹊部痠痛（數週）</option>
+      <option value="jaw">牙齦傷口不癒合、下顎骨露出、下顎痛</option>
+      <option value="ca">手腳發麻、嘴唇麻、抽筋</option>
+      <option value="msk">骨頭、肌肉、關節痠痛</option>
+      <option value="skin">打 Prolia 後皮膚感染、蜂窩性組織炎</option>
+      <option value="cv">打 Evenity 期間胸痛、單側無力</option>
+      <option value="dizzy">打 Forteo 後頭暈、心悸</option>
+    </select></label></div>
+    <div class="out" id="aOut" aria-live="polite"></div>
+  </div>
+  <details class="learn"><summary>ONJ 與非典型股骨骨折的風險有多大</summary><div>
+    <ul>
+      <li><b>下顎骨壞死（ONJ）</b>：骨鬆劑量約每年 1／10,000–1／100,000，遠低於癌症劑量；危險因子：拔牙等侵入性牙科處置、口腔衛生差、類固醇、糖尿病、抽菸、用藥 &gt;4 年。開藥前先處理牙齒；一般洗牙、補牙不用停藥。</li>
+      <li><b>非典型股骨骨折（AFF）</b>：雙磷酸鹽用 3–5 年後風險上升，停藥後很快下降；亞洲人風險較高。前驅症狀是大腿或鼠蹊部痠痛數週 → 照<b>兩側</b>股骨 X 光，必要時 MRI 或骨掃描。</li>
+      <li>和避免的骨折相比，治療 3–5 年的獲益遠大於這兩個風險（ASBMR 2016）。</li>
+    </ul>
+  </div></details>
+</section>
+
+<section id="docs">
+  <div class="no">STEP 16</div>
+  <h2>健保與文件</h2>
+  <p class="learn">審查最常被退的：骨折沒有影像或日期、T 值沒寫部位、初級預防的危險因子沒寫、和其他骨鬆藥重疊。下面依 STEP 2、3、5、9 自動產生病歷文字，貼進病歷再修改。</p>
+  <div class="tool">
+    <h3>病歷載明範本</h3>
+    <textarea id="docTxt" rows="9" style="width:100%;font:14px/1.6 var(--mono);padding:8px;border:1px solid var(--line);border-radius:5px"></textarea>
+    <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="act" type="button" id="docCopy">複製</button><button class="act" type="button" id="docRe">重新產生</button><span id="docMsg" style="font-size:13px;color:var(--mute)"></span></div>
+  </div>
+  <details class="learn"><summary>骨折聯合照護（FLS）與轉介</summary><div>
+    <ul>
+      <li>骨折病人出院後一年內有骨鬆治療的比例很低；FLS 由個管師在骨科住院或急診就找出病人、安排 DXA 與治療、追蹤服藥。</li>
+      <li>家醫門診看到「手腕骨折打過石膏」「跌倒後腰痛照過 X 光」的病人，就是 FLS 漏掉的人：主動問、主動排 DXA。</li>
+      <li>轉介：停經前或 &lt;50 歲男性、Z 值很低、高血鈣或副甲狀腺亢進、治療失敗、CKD 4–5、要用造骨藥但院內流程不熟 → 內分泌科、骨科或腎臟科。</li>
+    </ul>
+  </div></details>
+</section>
+
+<section class="learn">
+  <h2>帶走十件事</h2>
+  <ol>
+    <li>50 歲後手腕、肱骨、脊椎、髖部骨折的人，都要排 DXA 並考慮治療。</li>
+    <li>DXA 取最低部位；長者腰椎常被退化墊高，看髖部。</li>
+    <li>先驗 Ca、P、ALP、Cr、25(OH)D、TSH；男性、脊椎骨折多驗。</li>
+    <li>健保：脊椎髖部骨折所有抗吸收藥都可；手腕、肱骨、初級預防只有 denosumab、alendronate。</li>
+    <li>初級預防：T ≤ −2.5＋類風濕／打胰島素／類固醇 &gt;5 mg 3 個月，病歷要寫。</li>
+    <li>Romosozumab 115/8/1 起可第一線：停經後、T ≤ −3.0、24 個月內 ≥2 處骨折含 1 處新骨折。</li>
+    <li>一次只能用一種骨鬆藥；造骨藥打完接抗吸收藥。</li>
+    <li>Prolia 不能延遲、不能自己停；要停就接 zoledronate 或 alendronate。</li>
+    <li>雙磷酸鹽口服 5 年、IV 3 年重新評估，低風險放藥物假期。</li>
+    <li>大腿痠痛照兩側股骨；開藥前先看牙。</li>
+  </ol>
+  <div class="next">
+    <a href="diabetes.html"><b>糖尿病專區</b>胰島素、低血糖與跌倒</a>
+    <a href="ckd.html"><b>慢性腎臟病專區</b>雙磷酸鹽的腎功能限制</a>
+    <a href="smoking.html"><b>戒菸專區</b>抽菸讓骨鬆更快</a>
+    <a href="../islands/#sarcopenia"><b>肌少症（群島）</b>阻力運動、蛋白質、防跌</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>主要來源</p>
+  <ul>
+    <li>衛生福利部中央健康保險署。藥品給付規定第 5 節修訂對照表：5.6.1 抗骨質再吸收劑（114/3/1、115/7/1、115/8/1、115/9/1 生效）；5.6.3 Romosozumab（115/8/1 生效）。</li>
+    <li>衛生福利部新聞稿（115/10/18）：骨質密度檢查與擴大骨鬆治療藥物給付。</li>
+    <li>財團法人醫藥品查驗中心。EVENITY 醫療科技評估補充報告（114/8/26）；修訂骨質疏鬆症治療藥物給付規定財務評估（113/12/10）。</li>
+    <li>中華民國骨質疏鬆症學會。台灣成人骨質疏鬆症防治之共識及指引（2023 年版；2020、2021 年版）。</li>
+    <li>Camacho PM, et al. AACE/ACE Clinical Practice Guidelines for Postmenopausal Osteoporosis—2020 Update. Endocr Pract 2020.</li>
+    <li>LeBoff MS, et al. The clinician's guide to prevention and treatment of osteoporosis (BHOF). Osteoporos Int 2022.</li>
+    <li>Adler RA, et al. Managing osteoporosis in patients on long-term bisphosphonate treatment: ASBMR task force. J Bone Miner Res 2016；Tsourdi E, et al. Discontinuation of denosumab (ECTS). Bone 2021.</li>
+    <li>Humphrey MB, et al. 2022 ACR Guideline for the Prevention and Treatment of Glucocorticoid-Induced Osteoporosis. Arthritis Rheumatol 2023.</li>
+    <li>樞紐試驗：FIT（Black 1996、Cummings 1998）、HORIZON-PFT（Black 2007）、HORIZON-RFT（Lyles 2007）、FREEDOM（Cummings 2009）、FPT（Neer 2001）、FRAME（Cosman 2016）、ARCH（Saag 2017）。</li>
+    <li>FDA Drug Safety Communication（2024-01）：Prolia 於晚期 CKD、透析病人嚴重低血鈣加註黑框警語。</li>
+    <li>院內品項依《家醫科常用藥物速查手冊（聖馬藥典篩選版）》；劑量依美國 FDA 仿單整理，未逐項對照台灣仿單。</li>
+  </ul>
+  <p>ycjacademy 門診實務｜不代表任何廠商立場。</p>
+</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=id=>{const el=$(id);if(!el)return null;const v=parseFloat(el.value);return isNaN(v)?null:v;};
+const ck=id=>{const el=$(id);return !!(el&&el.checked);};
+const out=(id,cls,html)=>{const o=$(id);if(!o)return;o.className='out '+(cls||'');o.innerHTML=html;};
+const val=id=>{const el=$(id);return el?el.value:'';};
+
+/* ---------- mode ---------- */
+function setMode(c){document.body.classList.toggle('clinic',c);$('mClinic').setAttribute('aria-pressed',c);$('mLearn').setAttribute('aria-pressed',!c);
+  try{history.replaceState(null,'',c?'#clinic':location.pathname+location.search);}catch(e){}}
+$('mClinic').onclick=()=>setMode(true);$('mLearn').onclick=()=>setMode(false);
+if(location.hash==='#clinic')setMode(true);
+
+/* ---------- sync ---------- */
+function syncFrom(el){const k=el.dataset.sync;document.querySelectorAll('[data-sync="'+k+'"]').forEach(o=>{if(o!==el)o.value=el.value;});}
+function setSync(k,v){document.querySelectorAll('[data-sync="'+k+'"]').forEach(o=>{if(document.activeElement!==o)o.value=v;});}
+const TODO='<span class="tag todo">待核對</span>';
+
+/* ---------- shared state ---------- */
+function fx(){const g=id=>Math.max(0,num(id)||0);
+  const V=g('fV'),H=g('fH'),R=g('fR'),U=g('fU'),O=g('fO');
+  return {V,H,R,U,O,VH:V+H,RU:R+U,four:V+H+R+U,all:V+H+R+U+O,in24:g('f24'),newDx:ck('fNew'),in12:ck('f12')};}
+function who(){return {sex:val('nSex'),meno:val('nMeno')==='1',age:num('pAge')};}
+let tManual=false;
+let T=null; // lowest T used for diagnosis (set by dxa())
+
+/* ---------- STEP 1 screening ---------- */
+function screen(){
+  const age=num('sAge'),sex=val('sSex'),meno=val('sMeno')==='1';
+  const rf=['sFx','sGC','sRA','sLow','sHt','sSmk','sPar','sEarly'].filter(ck).length;
+  let ind='',cls='ok';
+  if(ck('sFx')||ck('sGC'))ind='建議 DXA：'+(ck('sFx')?'50 歲後脆弱性骨折':'長期類固醇')+'。';
+  else if(sex==='F'&&age!=null&&age>=65)ind='建議 DXA：女性 ≥65 歲。';
+  else if(sex==='M'&&age!=null&&age>=70)ind='建議 DXA：男性 ≥70 歲。';
+  else if(rf&&((sex==='F'&&meno)||(sex==='M'&&age!=null&&age>=50)))ind='建議 DXA：'+(sex==='F'?'停經後':'50–69 歲男性')+'且有 '+rf+' 項危險因子。';
+  else{ind='指引不建議常規篩檢；有新的危險因子或骨折再測。';cls='';}
+  const cats=[['dEndo','內分泌失調'],['dFx','非創傷性骨折'],['dVH','≥50 歲微小創傷脊椎或髖部骨折'],['dPC','攝護腺癌 ADT'],['dBC','乳癌荷爾蒙治療']].filter(c=>ck(c[0])).map(c=>c[1]);
+  const used=parseInt(val('sUsed'),10),last=val('sLast');
+  let nhi;
+  if(!cats.length)nhi='<b>健保：不符合給付類別</b>，可自費（約數百至一千多元）或參加地方政府篩檢。';
+  else if(used>=3){nhi='<b>健保：終生 3 次已用完</b>，之後自費。';cls='warn';}
+  else if(last==='lt2'){nhi='<b>健保：距上次未滿 2 年</b>，這次要自費或延後。';cls='warn';}
+  else nhi='<b>健保可給付</b>（'+cats.join('、')+'）；這是第 '+(used+1)+' 次，終生 3 次、間隔 ≥2 年。病歷寫明給付類別。';
+  out('sOut',cls,'<b class="big">'+ind+'</b>'+nhi+'<small>給付條件依衛福部新聞稿與媒體整理，條文原文'+TODO+'</small>');
+}
+
+/* ---------- STEP 2 DXA ---------- */
+function dxa(){
+  const L=num('xL'),N=num('xN'),H=num('xH'),R=num('xR'),Z=num('xZ');
+  const age=num('sAge'),sex=val('sSex'),meno=val('sMeno')==='1';
+  const useT=(sex==='F'&&meno)||(sex==='M'&&age!=null&&age>=50);
+  const spineBad=ck('xDeg')||ck('xGap');
+  const sites=[];if(L!=null&&!ck('xDeg'))sites.push(['腰椎',L]);if(N!=null)sites.push(['股骨頸',N]);if(H!=null)sites.push(['全髖',H]);
+  if(R!=null&&(spineBad||sites.length<2))sites.push(['33% 橈骨',R]);
+  const L2=[];let cls='',head;
+  if(!useT){
+    if(Z==null){head='停經前女性、<50 歲男性：請輸入 Z 值';}
+    else if(Z<=-2){head='Z '+Z+'：低於同齡預期';cls='warn';L2.push('不能只憑骨密度診斷骨鬆；找續發性原因（STEP 4），有脆弱性骨折才診斷。多轉內分泌科。');}
+    else{head='Z '+Z+'：在同齡範圍內';cls='ok';}
+    T=null;
+  }else if(!sites.length){head='請輸入至少一個部位的 T 值';T=null;}
+  else{
+    const lo=sites.reduce((a,b)=>b[1]<a[1]?b:a);T=lo[1];
+    const f=fx();const fragVH=f.VH>0;
+    const dx=T<=-2.5?['骨質疏鬆症','crit']:T<-1?['骨質疏少（osteopenia）','warn']:['正常','ok'];
+    head='最低 '+lo[0]+' T '+T+'：'+dx[0];cls=dx[1];
+    if(T<=-3)L2.push('<b>T ≤ −3.0</b>：極高風險的骨密度門檻（台灣指引、健保 5.6.2／5.6.3）。');
+    if(fragVH&&T>-2.5){L2.push('有脆弱性脊椎或髖部骨折：臨床上直接診斷骨鬆（不論 T 值）；但健保仍看 T 值分級（STEP 5）。');cls='crit';}
+    if(ck('xDeg')&&L!=null)L2.push('腰椎 T '+L+' 不採用（退化或骨折會墊高），改用髖部'+(R!=null?'與橈骨':'')+'。');
+    if(ck('xGap'))L2.push('排除差異過大的椎體後重算腰椎（報告重新分析），至少保留 2 節。');
+    if(Z!=null&&Z<=-2)L2.push('Z ≤ −2.0：比同齡差很多，續發性原因要找仔細。');
+    if(tManual&&num('nT')!=null)T=num('nT');else setSync('t',T);
+  }
+  const vfa=['vHt','vBack','vGC','vOld'].filter(ck);
+  if(vfa.length)L2.push('<b>加照胸腰椎側照（或 VFA）</b>：找沒有症狀的壓迫骨折；有就算脊椎骨折，會改變健保路徑。');
+  out('xOut',cls,'<b class="big">'+head+'</b>'+L2.join('<br>'));
+}
+
+/* ---------- STEP 3 risk ---------- */
+let RISK='low';
+function risk(){
+  const f=fx(),maj=num('kMaj'),hip=num('kHip');
+  const vh=[];
+  if(f.in12&&f.all)vh.push('12 個月內骨折');
+  if(ck('kOnTx'))vh.push('治療中骨折');
+  if(f.all>=2)vh.push('多處骨折（'+f.all+' 處）');
+  if(T!=null&&T<=-3)vh.push('T ≤ −3.0');
+  if(ck('kGC')&&f.all)vh.push('高劑量類固醇下骨折');
+  if(ck('kFall'))vh.push('跌倒高風險');
+  if((maj!=null&&maj>30)||(hip!=null&&hip>4.5))vh.push('FRAX 主要 >30% 或髖 >4.5%');
+  const hi=[];
+  if(T!=null&&T<=-2.5)hi.push('T ≤ −2.5');
+  if(f.all)hi.push('脆弱性骨折史');
+  if((maj!=null&&maj>=20)||(hip!=null&&hip>=3))hi.push('FRAX 主要 ≥20% 或髖 ≥3%');
+  let head,cls,txt;
+  if(vh.length){RISK='vhigh';head='極高骨折風險';cls='crit';txt='依據：'+vh.join('、')+'。優先考慮先用造骨藥（romosozumab 或 teriparatide），再接抗吸收藥；健保條件見 STEP 5。';}
+  else if(hi.length){RISK='high';head='高骨折風險';cls='warn';txt='依據：'+hi.join('、')+'。建議藥物治療，第一線抗吸收藥。';}
+  else if(T!=null&&T<-1){RISK='mod';head='中度：骨質疏少，沒有骨折';cls='';txt='算 FRAX：主要 ≥20% 或髖 ≥3% 才建議用藥 <span class="tag us">美國門檻</span>；否則生活處方，2 年後複查。';}
+  else{RISK='low';head='低骨折風險';cls='ok';txt='生活處方即可；有新危險因子再評估。';}
+  out('kOut',cls,'<b class="big">'+head+'</b>'+txt+'<small>四大部位 '+f.four+' 處（脊椎 '+f.V+'、髖 '+f.H+'、橈骨 '+f.R+'、肱骨 '+f.U+'）；24 個月內 '+f.in24+' 處'+(f.newDx?'，含新診斷':'')+'。</small>');
+}
+
+/* ---------- STEP 4 secondary ---------- */
+const BAD=[['gc','類固醇（prednisolone 等）','劑量 ≥2.5 mg ≥3 個月即增加骨折；用最低劑量，評估 GIOP（STEP 11）。'],
+  ['ai','芳香環酶抑制劑（letrozole、anastrozole）','每年骨流失 2–3%；開始前 DXA。'],
+  ['adt','男性荷爾蒙阻斷（leuprolide 等）','前後 DXA 健保給付。'],
+  ['ppi','長期 PPI','骨折風險小幅上升；確認還需要；鈣片改檸檬酸鈣（CAL5）。'],
+  ['tzd','Pioglitazone（TZD）','女性骨折增加；糖尿病改其他藥。'],
+  ['aed','Phenytoin、carbamazepine、phenobarbital','加速維生素 D 代謝；驗 25(OH)D。'],
+  ['thy','過量甲狀腺素（TSH 被壓低）','調到目標 TSH，長者不要過低。'],
+  ['hep','長期 heparin、warfarin','改用 DOAC 時順便評估。'],
+  ['ssri','SSRI、鎮靜安眠藥、抗精神病藥','主要是增加跌倒；評估減藥。'],
+  ['mpa','Depo-Provera 長效避孕針','停經前骨流失；多可回復。']];
+function secondInit(){$('cDrugs').innerHTML=BAD.map(d=>'<label><input type="checkbox" data-b="'+d[0]+'">'+d[1]+'</label>').join('');
+  $('cDrugs').querySelectorAll('input').forEach(i=>i.addEventListener('change',renderAll));}
+function second(){
+  const sex=val('sSex');const base=['CBC','Ca、albumin（算校正鈣）','P','ALP','Cr／eGFR','25(OH)D','TSH','肝功能'];
+  const add=[];
+  if(sex==='M')add.push('total testosterone（早上）');
+  if(ck('cVert')||sex==='M'||ck('cZ'))add.push('SPEP、血清游離輕鏈（排除多發性骨髓瘤）');
+  if(ck('cKS')||ck('cZ'))add.push('PTH、24 小時尿鈣');
+  if(ck('cGI'))add.push('PTH、鐵、B12、葉酸；乳糜瀉抗體');
+  if(ck('cAlc'))add.push('肝功能、凝血功能');
+  if(ck('cZ'))add.push('依病史：皮質醇（庫欣）、tryptase、tTG');
+  const sel=[...$('cDrugs').querySelectorAll('input:checked')].map(i=>i.dataset.b);
+  const dr=BAD.filter(d=>sel.includes(d[0])).map(d=>'<b>'+d[1]+'</b>：'+d[2]);
+  out('cOut',dr.length||add.length>1?'warn':'','<b class="big">基本：'+base.join('、')+'</b>'+(add.length?'加驗：'+add.join('；')+'<br>':'')+(dr.length?dr.join('<br>'):'<small>沒有勾選傷骨藥物。</small>'));
+}
+
+/* ---------- STEP 5 NHI ---------- */
+let NHI={};
+function nhi(){
+  const f=fx();const t=num('nT');const sex=val('nSex'),meno=val('nMeno')==='1';
+  const ok=sex==='M'||meno;
+  const op=t!=null&&t<=-2.5,openia=t!=null&&t>-2.5&&t<-1;
+  const r={secVH:false,secRU:false,prim:false,romo:false,teri:false,drugs:[],why:[],no:[]};
+  if(t==null){out('nOut','','輸入 STEP 2 的 T 值。');NHI=r;return;}
+  if(!ok){r.no.push('停經前女性：5.6.1 限停經後婦女（男性限特定成分），不給付');}
+  else{
+    if(op&&f.VH>=1){r.secVH=true;r.why.push('5.6.1 I：T '+t+' ≤ −2.5＋脊椎或髖部骨折 '+f.VH+' 處');}
+    else if(openia&&f.VH>=2){r.secVH=true;r.why.push('5.6.1 I：骨質疏少 T '+t+'＋脊椎或髖部骨折 '+f.VH+' 處（≥2）');}
+    if(op&&f.RU>=1){r.secRU=true;r.why.push('5.6.1 I 後段：T ≤ −2.5＋遠端橈骨或近端肱骨骨折 '+f.RU+' 處（限 denosumab、alendronate）');}
+    else if(openia&&f.RU>=2){r.secRU=true;r.why.push('5.6.1 I 後段：骨質疏少＋遠端橈骨或近端肱骨骨折 '+f.RU+' 處（限 denosumab、alendronate）');}
+    else if(openia&&f.VH===1&&f.RU===1)r.no.push('骨質疏少＋脊椎髖部 1 處＋手腕肱骨 1 處：兩類合計是否算「2 處」'+TODO);
+    const rf=[['nRA','類風濕性關節炎'],['nIns','糖尿病且使用胰島素'],['nGC','類固醇 >5 mg/天 >3 個月']].filter(x=>ck(x[0])).map(x=>x[1]);
+    if(op&&rf.length){r.prim=true;r.why.push('5.6.1 II 初級預防：T ≤ −2.5＋'+rf.join('、')+'（限 denosumab、alendronate，病歷載明）');}
+    else if(rf.length&&!op)r.no.push('初級預防要 T ≤ −2.5（現在 '+t+'）');
+    // 5.6.3
+    if(sex==='F'&&meno&&t<=-3){
+      if(f.in24>=2&&f.newDx){r.romo=true;r.why.push('5.6.3 (1)：T ≤ −3.0＋24 個月內 '+f.in24+' 處骨折含新診斷骨折 → romosozumab 可第一線');}
+      else if((ck('nFail')||ck('nIntol'))&&f.newDx&&f.in24>=1){r.romo=true;r.why.push('5.6.3 (2)：T ≤ −3.0＋24 個月內'+(ck('nFail')?'持續使用抗吸收劑':'無法耐受抗吸收劑')+'仍有新診斷骨折');}
+      else r.no.push('Romosozumab：T ≤ −3.0 但 24 個月內骨折條件不足（要 ≥2 處含 1 處新診斷，或用抗吸收劑仍有新骨折）');
+    }else if(sex==='F'&&meno&&t>-3&&f.in24>=2)r.no.push('Romosozumab 要 T ≤ −3.0（現在 '+t+'）');
+    if(sex==='M'&&t<=-3&&f.in24>=2)r.no.push('Romosozumab 限停經後婦女，男性不給付');
+    // 5.6.2 (secondary source)
+    if(t<=-3&&f.VH>=2&&((ck('nFail')&&ck('nFail12'))||ck('nIntol'))){r.teri=true;r.why.push('5.6.2：T ≤ −3.0＋脊椎髖部 ≥2 處＋抗吸收劑 ≥12 個月仍骨折或無法耐受 → teriparatide '+TODO);}
+  }
+  const D=new Set();
+  if(r.secVH){['FOS4','ACLC','PROI'].forEach(x=>D.add(x));}
+  if(r.secRU||r.prim){['FOS4','PROI'].forEach(x=>D.add(x));}
+  if(sex==='M'){/* all three are allowed in men */}
+  if(r.romo)D.add('EVEA');if(r.teri)D.add('FORE');
+  r.drugs=[...D];NHI=r;
+  const NAME={FOS4:'Fosamax Plus',ACLC:'Aclasta',PROI:'Prolia',EVEA:'Evenity',FORE:'Forteo'};
+  let cls=r.drugs.length?'ok':'warn';
+  const head=r.drugs.length?'健保可用：'+r.drugs.map(x=>NAME[x]).join('、'):'目前不符合健保骨鬆藥給付';
+  out('nOut',cls,'<b class="big">'+head+'</b>'+(r.why.length?r.why.join('<br>'):'')+(r.no.length?'<br><small>'+r.no.join('<br>')+'</small>':'')+
+    (r.drugs.length?'<small>一次只能用一種；雙磷酸鹽先驗 Cr。'+(r.drugs.includes('ACLC')?'':' Aclasta（zoledronate）只在脊椎或髖部骨折時給付。')+'</small>':'<small>T ≤ −2.5 或高風險仍建議治療：自費，或等符合條件。</small>'));
+}
+
+/* ---------- STEP 6 pre ---------- */
+let PRE={};
+function pre(){
+  const age=num('pAge'),wt=num('pWt'),cr=num('pCr'),sex=val('pSex'),ca=num('pCa'),alb=num('pAlb'),vd=num('pVD');
+  const crcl=(age&&wt&&cr)?Math.round((140-age)*wt/(72*cr)*(sex==='F'?0.85:1)):null;
+  const cca=ca!=null?(alb!=null?Math.round((ca+0.8*(4-alb))*10)/10:ca):null;
+  const L=[];let cls='ok';
+  if(crcl!=null){L.push('CrCl（Cockcroft–Gault）<b>'+crcl+' mL/min</b>：'+(crcl>=35?'雙磷酸鹽可用':'<b>&lt;35：不用 alendronate、zoledronate</b>，改 denosumab'));if(crcl<35)cls='warn';if(crcl<30)L.push('CrCl &lt;30：denosumab 低血鈣風險高，打前後驗 Ca；CKD 4–5 先排除礦物質骨病變。');}
+  if(cca!=null){if(cca<8.5){L.push('<b>校正鈣 '+cca+'：低血鈣，先矯正</b>（補鈣、維生素 D、查 PTH、Mg）再用 Prolia 或 Aclasta。');cls='crit';}else L.push('校正鈣 '+cca+(alb!=null?'（albumin 校正）':'')+'：可。');}
+  if(vd!=null){if(vd<20){L.push('<b>25(OH)D '+vd+'：缺乏</b>，先補 D3 1000–2000 IU/天，打 Aclasta 前尤其要補。');if(cls==='ok')cls='warn';}else if(vd<30)L.push('25(OH)D '+vd+'：不足，補 D3 800–1000 IU/天。');else L.push('25(OH)D '+vd+'：足夠。');}
+  if(ck('pDent')){L.push('<b>要拔牙或植牙</b>：先完成牙科處置、傷口癒合再開始抗吸收藥（不急的話）；一般洗牙補牙不用延。');if(cls==='ok')cls='warn';}
+  if(ck('pEso'))L.push('吞嚥或食道問題、不能坐直：<b>不用口服雙磷酸鹽</b>。');
+  if(ck('pCV')){L.push('<b>一年內 MI 或中風：不用 romosozumab</b>。');if(cls==='ok')cls='warn';}
+  if(ck('pDial')){L.push('<b>透析或 CKD 4–5 礦物質骨病變</b>：和腎臟科一起決定，不要在門診直接開。');cls='crit';}
+  if(ck('pPreg'))L.push('可能懷孕：雙磷酸鹽、denosumab 都避免，轉內分泌科。');
+  PRE={crcl,cca,vd,dent:ck('pDent'),eso:ck('pEso'),cv:ck('pCV'),dial:ck('pDial'),preg:ck('pPreg')};
+  out('pOut',cls,L.join('<br>')||'輸入年齡、體重、Cr。');
+}
+
+/* ---------- STEP 7 lifestyle ---------- */
+let CALC={diet:0,need:0};
+function life(){
+  const g=id=>Math.max(0,num(id)||0);
+  const diet=Math.round(200+g('lMilk')*250+g('lChe')*120+g('lTofu')*120+g('lVeg')*100+g('lFish')*200+g('lSes')*90);
+  const tgt=1200,gap=Math.max(0,tgt-diet);const tabs=gap<=100?0:gap<=650?1:2;
+  CALC={diet,need:gap,tabs};$('lDiet').value=diet;
+  out('lOut',gap>400?'warn':'ok','<b class="big">飲食約 '+diet+' mg／天</b>'+(tabs?'差約 '+gap+' mg → 補 <b>CAL5 Calwell '+tabs+' 顆／天</b>'+(tabs>1?'（分兩次）':'')+'，或多喝 '+Math.ceil(gap/250)+' 杯牛奶。':'飲食已足夠，不用另外補鈣片（補太多反而增加腎結石）。')+
+    '<small>目標 1000–1200 mg（含飲食）；台灣成人平均約 500–600 mg。</small>');
+  const n=['lF1','lF2','lF3'].filter(ck).length,tug=num('lTug');
+  let fc='ok',ft='STEADI 三題都沒有：一年後再問。';
+  if(n||(tug!=null&&tug>=12)||ck('lSar')||ck('lMed')){fc='warn';
+    ft='<b>跌倒風險高</b>：'+[n?'STEADI '+n+' 題':'',tug!=null&&tug>=12?'TUG '+tug+' 秒（≥12）':'',ck('lSar')?'肌少症':'',ck('lMed')?'高風險藥物':''].filter(Boolean).join('、')+
+      '。介入：阻力＋平衡運動（太極）、檢查視力與鞋子、居家防跌、減掉鎮靜藥、姿勢性低血壓量站立血壓、補維生素 D。';}
+  out('fallOut',fc,ft);
+}
+
+/* ---------- STEP 9 prescription ---------- */
+const DR={
+  FOS4:{name:'FOS4 Fosamax Plus（alendronate 70 mg＋D3 5600 IU）',dose:'1 顆，每週 1 次，固定同一天早上空腹，200 mL 白開水，坐直 30 分',drug:'oral'},
+  ACLC:{name:'ACLC Aclasta（zoledronic acid 5 mg）',dose:'IV 輸注 ≥15 分，每年 1 次；打前驗 Cr、多喝水',drug:'zol'},
+  PROI:{name:'PROI Prolia（denosumab 60 mg）',dose:'皮下注射，每 6 個月 1 次；不可延遲或自行停藥',drug:'deno'},
+  EVEA:{name:'EVEA Evenity（romosozumab 105 mg ×2 支）',dose:'210 mg 皮下注射，每月 1 次，共 12 個月',drug:'romo'},
+  FORE:{name:'FORE Forteo（teriparatide 20 µg）',dose:'每天皮下注射 1 次，最長 24 個月',drug:'teri'}
+};
+function pickAR(allowed,pref,crcl,eso,reason){
+  // choose an antiresorptive among the allowed ones
+  const has=x=>allowed.includes(x);const kidneyOK=crcl==null||crcl>=35;
+  const notes=[];
+  if(!kidneyOK){if(has('PROI')){notes.push('CrCl <35 → 雙磷酸鹽不能用，選 Prolia');return ['PROI',notes];}return [null,['CrCl <35 且 Prolia 不在給付範圍']];}
+  if(pref==='yearly'&&has('ACLC')){notes.push('想一年打一次＋脊椎髖部骨折 → Aclasta');return ['ACLC',notes];}
+  if(eso||pref==='noPill'){
+    if(has('PROI')&&pref!=='yearly'){notes.push((eso?'不能吃口服雙磷酸鹽':'不想每週吃藥')+' → Prolia'+(has('ACLC')?'（也可 Aclasta 一年一次）':''));return ['PROI',notes];}
+    if(has('ACLC')){notes.push('改 Aclasta');return ['ACLC',notes];}
+  }
+  if(pref==='noInj'&&!has('FOS4')&&eso)return [null,['不想打針又不能吃口服']];
+  if(has('FOS4')&&!eso){notes.push('預設：Fosamax Plus（健保准、口服、含 D3）');return ['FOS4',notes];}
+  if(has('PROI')){notes.push('Prolia');return ['PROI',notes];}
+  if(has('ACLC')){notes.push('Aclasta');return ['ACLC',notes];}
+  return [null,notes];
+}
+function rx(){
+  const cur=val('rCur'),yrs=num('rYrs')||0,pref=val('rPref'),self=ck('rSelf');
+  const N=NHI.drugs||[],P=PRE;const crcl=P.crcl,eso=P.eso||false;
+  const items=[],warn=[],why=[];let cls='ok',head='',drug='none',stage=cur;
+  const covered=x=>N.includes(x);
+  const AR_ALL=['FOS4','ACLC','PROI'];
+  const allowedAR=N.filter(x=>AR_ALL.includes(x));
+  const add=(code,extra)=>{const d=DR[code];items.push({name:d.name,dose:d.dose+(extra||''),code});if(drug==='none')drug=d.drug;};
+  const ar=(list,label)=>{const [c,n]=pickAR(list,pref,crcl,eso);why.push(...n);if(c){add(c,covered(c)?'':'（自費）');if(!covered(c)){warn.push('健保不給付，自費');cls='warn';}}return c;};
+  const ana=()=>{ // romosozumab if allowed else teriparatide
+    if(covered('EVEA')&&!P.cv){add('EVEA');why.push('符合 5.6.3 → 先造骨 12 個月，之後馬上接 Prolia 或 Fosamax Plus');return true;}
+    if(covered('EVEA')&&P.cv){why.push('符合 romosozumab，但一年內 MI／中風 → 不用');}
+    if(covered('FORE')){add('FORE');why.push('teriparatide（5.6.2 條件'+TODO+'）；用完接抗吸收藥；和 romosozumab 只能擇一');return true;}
+    return false;};
+  if(P.dial){head='透析或 CKD 4–5 礦物質骨病變：先會診腎臟科';cls='crit';}
+  else if(P.preg){head='可能懷孕：不開骨鬆藥，轉內分泌科';cls='crit';}
+  else if(cur==='none'){
+    if(RISK==='low'||(RISK==='mod'&&!N.length)){head='先生活處方，不用骨鬆藥';cls='';why.push('風險'+(RISK==='low'?'低':'中度且 FRAX 未達門檻')+'；2 年後複查 DXA');}
+    else if(RISK==='vhigh'&&ana()){head='極高風險：先造骨';}
+    else if(allowedAR.length){head='抗吸收藥（健保）';ar(allowedAR);if(RISK==='vhigh')why.push('極高風險但不符合造骨藥給付：可和病人討論自費'+((val('nSex')==='M'||P.cv)?' teriparatide':' romosozumab')+'先造骨');}
+    else if(self){head='健保不給付：自費治療';cls='warn';ar(AR_ALL);}
+    else{head='建議治療，但健保不給付';cls='warn';why.push('勾「願意自費」看自費選擇；或等符合條件（例如有骨折、T 再降、開始打胰島素）');}
+  }
+  else if(cur==='oral'){
+    if(ck('nFail')||ck('kOnTx')){head='Fosamax 治療中又骨折 → 換藥';cls='warn';
+      why.push('先確認服藥方式、規則服用、維生素 D、續發性原因');
+      if(!ana()){const l=allowedAR.filter(x=>x!=='FOS4');if(l.length)ar(l);else ar(['PROI']);}}
+    else if(yrs>=5){
+      const hiR=(T!=null&&T<=-2.5)||RISK==='vhigh'||ck('hFx');
+      if(hiR){head='口服 '+yrs+' 年、仍高風險：繼續（最多 10 年）或換 Prolia';add('FOS4');why.push('ASBMR：髖部 T ≤ −2.5、治療前後有脊椎髖部骨折、仍高風險 → 不放假');}
+      else{head='口服 '+yrs+' 年、風險已降：可放藥物假期';drug='hol';cls='';why.push('停藥 2–3 年，期間每 1–2 年 DXA；有骨折或 BMD 掉超過 LSC 就恢復');}
+    }
+    else{head='繼續 Fosamax Plus（第 '+(Math.floor(yrs)+1)+' 年）';add('FOS4');why.push('5 年時重新評估藥物假期');}
+  }
+  else if(cur==='zol'){
+    if(ck('nFail')||ck('kOnTx')){head='Aclasta 治療中又骨折 → 換藥';cls='warn';if(!ana())ar(allowedAR.filter(x=>x!=='ACLC').length?allowedAR.filter(x=>x!=='ACLC'):['PROI']);}
+    else if(yrs>=3){const hiR=(T!=null&&T<=-2.5)||RISK==='vhigh';
+      if(hiR){head='Aclasta '+yrs+' 年、仍高風險：繼續到 6 年';add('ACLC');}
+      else{head='Aclasta '+yrs+' 年、風險已降：藥物假期';drug='hol';cls='';why.push('2–3 年後重新評估');}}
+    else{head='繼續 Aclasta 每年 1 次';add('ACLC');}
+  }
+  else if(cur==='deno'){
+    if(ck('nFail')||ck('kOnTx')){head='Prolia 治療中又骨折';cls='warn';if(!ana()){add('PROI');why.push('不符合造骨藥：先繼續 Prolia、查原因，不要直接停');}else why.push('接造骨藥時 Prolia 停止；造骨藥打完要再接 Prolia');}
+    else if(ck('rStop')){head='Prolia 要停：接雙磷酸鹽';cls='warn';
+      if(crcl==null||crcl>=35){
+        if(covered('ACLC')||!covered('FOS4')){add('ACLC','；最後一針 Prolia 後 6 個月打'+(covered('ACLC')?'':'（自費）'));why.push('ECTS 2021：最後一針後 6 個月打 zoledronate，6、12 個月驗 CTX 或 DXA，必要時再打一次');}
+        else{add('FOS4','；最後一針 Prolia 後 6 個月開始，至少 1–2 年');why.push('這個骨折部位健保只准 denosumab、alendronate：接 Fosamax Plus（健保）；zoledronate 要自費。ECTS 2021：6、12 個月驗 CTX 或 DXA');}}
+      else{add('PROI');why.push('CrCl <35 不能接雙磷酸鹽：不要停 Prolia');}}
+    else{head='繼續 Prolia 每 6 個月';add('PROI');why.push('沒有藥物假期；用 '+yrs+' 年'+(yrs>=10?'（>10 年資料有限，個別討論）':''));}
+  }
+  else if(cur==='ana'){head='造骨藥使用中：打完整療程';cls='';why.push('romosozumab 12 個月、teriparatide 最長 24 個月；打完那個月就接抗吸收藥');
+    if(covered('EVEA'))add('EVEA');else if(covered('FORE'))add('FORE');else items.push({name:'造骨藥（目前使用的品項）',dose:'照原排程',code:'ANA'});}
+  else if(cur==='anaDone'){head='造骨藥打完：馬上接抗吸收藥';cls='warn';why.push('不接的話新長的骨頭 1 年內流失');
+    ar(allowedAR.length?allowedAR:['PROI','FOS4','ACLC']);}
+  else if(cur==='hol'){
+    if(ck('nFail')||ck('kOnTx')||(T!=null&&T<=-2.5)){head='藥物假期結束：恢復治療';cls='warn';ar(allowedAR.length?allowedAR:AR_ALL);}
+    else{head='藥物假期繼續';drug='hol';cls='';why.push('每 1–2 年 DXA；骨折或 BMD 掉超過 LSC 就恢復');}
+  }
+  // calcium & vitamin D
+  const hasD=items.some(i=>i.code==='FOS4');
+  if(drug!=='none'||items.length){
+    if(CALC.tabs)items.push({name:'CAL5 Calwell（檸檬酸鈣）',dose:CALC.tabs+' 顆，每天'+(CALC.tabs>1?'分 2 次':' 1 次')+'，飯後'+(hasD?'；和 Fosamax 隔開':''),code:'CAL5'});
+    if(P.vd!=null&&P.vd<20)items.push({name:'LIQSC LiquiD 維生素 D3 400 IU/滴',dose:'每天 3–5 滴（1200–2000 IU），3 個月後驗 25(OH)D',code:'LIQSC'});
+    else if(!hasD)items.push({name:'LIQSC LiquiD 維生素 D3 400 IU/滴',dose:'每天 2 滴（800 IU）',code:'LIQSC'});
+  }
+  if(P.cca!=null&&P.cca<8.5&&items.some(i=>/PROI|ACLC/.test(i.code))){warn.push('低血鈣：矯正後才打');cls='crit';}
+  if(P.dent&&items.some(i=>/FOS4|ACLC|PROI/.test(i.code)))warn.push('先完成拔牙或植牙');
+  if(items.some(i=>i.code==='PROI')&&crcl!=null&&crcl<30)warn.push('CrCl <30：Prolia 打前後驗鈣');
+  if(items.some(i=>i.code==='EVEA'))warn.push('胸痛、單側無力、說話不清：馬上就醫（Evenity）');
+  if(items.some(i=>i.code==='PROI'))warn.push('Prolia 不可自行停藥或延遲');
+  window.CK_RX={items:items.map(i=>({name:i.name,dose:i.dose})),warn,drug,stage,codes:items.map(i=>i.code)};
+  const nhiLine=N.length?'健保准：'+N.join('、'):'健保：不符合';
+  out('rOut',cls,'<b class="big">'+head+'</b>'+(items.length?'<div class="rx">'+items.map(i=>'<div class="item"><b>'+i.name+'</b>'+(N.includes(i.code)?'<span class="pill g">健保</span>':/FOS4|ACLC|PROI|EVEA|FORE/.test(i.code)?'<span class="pill u">自費</span>':'')+'<div>'+i.dose+'</div></div>').join('')+'</div>':'')+
+    (why.length?'<div class="why">'+why.join('<br>')+'</div>':'')+(warn.length?'<div class="why" style="color:var(--crit)">'+warn.join('；')+'</div>':'')+'<small>'+nhiLine+'（STEP 5）；CrCl '+(crcl==null?'未填':crcl)+'。</small>');
+}
+
+/* ---------- STEP 12 schedule ---------- */
+const addM=(iso,m)=>{const t=new Date(iso+'T00:00:00');t.setMonth(t.getMonth()+m);return t;};
+const fmt=d=>d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
+function sched(){
+  const d0=val('tDate');if(!d0){out('tOut','','選開始日。');return;}
+  const iv=parseInt(val('tInt'),10)||3;const codes=(window.CK_RX&&window.CK_RX.codes)||[];
+  const rows=[];
+  rows.push([0,'開始治療；衛教用法、防跌；確認鈣與維生素 D']);
+  if(codes.includes('FOS4')){rows.push([1,'電話或回診：有沒有胸口灼熱、用法對不對']);}
+  if(codes.includes('PROI')){[6,12,18,24].forEach(m=>rows.push([m,'<b>Prolia 第 '+(m/6+1)+' 針</b>（前後 2 週內，最晚不超過 7 個月）；打前驗 Ca']));}
+  if(codes.includes('ACLC')){[12,24].forEach(m=>rows.push([m,'<b>Aclasta 第 '+(m/12+1)+' 劑</b>；打前驗 Cr，CrCl ≥35']));}
+  if(codes.includes('EVEA')){for(let m=1;m<12;m++)rows.push([m,'Evenity 第 '+(m+1)+' 次（2 支）']);rows.push([12,'<b>Evenity 打完 → 當月開始 Prolia 或 Fosamax Plus</b>（申請 5.6.1）']);}
+  if(codes.includes('FORE')){rows.push([1,'Forteo：頭暈、抽筋、Ca']);rows.push([18,'Forteo 用完前安排接續的抗吸收藥']);}
+  if(codes.includes('LIQSC')&&PRE.vd!=null&&PRE.vd<20)rows.push([3,'驗 25(OH)D']);
+  for(let m=iv;m<=24;m+=iv)if(!rows.some(r=>r[0]===m))rows.push([m,'回診：服藥、跌倒、背痛或大腿痛、牙齒']);
+  rows.push([12,'可驗 CTX（抗吸收藥應下降）'+TODO+' 健保給付']);
+  rows.push([24,'<b>DXA 複查</b>（健保間隔 ≥2 年）；比 BMD 與 LSC（STEP 13）']);
+  const yrs=codes.includes('ACLC')?3:5;
+  if(codes.includes('FOS4')||codes.includes('ACLC'))rows.push([yrs*12,'評估藥物假期（STEP 14）']);
+  rows.sort((a,b)=>a[0]-b[0]);
+  out('tOut','','<ul class="sched">'+rows.map(r=>'<li><b>'+fmt(addM(d0,r[0]))+'<br>第 '+r[0]+' 月</b><span>'+r[1]+'</span></li>').join('')+'</ul>');
+}
+
+/* ---------- STEP 13 response ---------- */
+function resp(){
+  const site=val('qSite'),b0=num('qB0'),b1=num('qB1'),nfx=num('qFx')||0;
+  const lsc=num('qLsc')!=null?num('qLsc'):(site==='L'?3:5);
+  if(b0==null||b1==null){out('qOut','','輸入兩次 BMD（g/cm²）。LSC 沒填時腰椎用 3%、髖部 5%（各院應自己算）。');return;}
+  const pc=Math.round((b1-b0)/b0*1000)/10;
+  let head,cls,txt;
+  if(nfx>=2||(nfx>=1&&pc<-lsc)){head='治療失敗';cls='crit';txt='治療中 '+nfx+' 處新骨折'+(pc<-lsc?'且 BMD 下降 '+(-pc)+'%':'')+'。'+(ck('qAd')?'':'先確認用藥與用法；')+'查續發性原因、維生素 D；換藥：口服 → 針劑，抗吸收 → 造骨藥（健保 5.6.3 第 (2) 款）。';}
+  else if(pc<-lsc){head='BMD 下降 '+(-pc)+'%（超過 LSC '+lsc+'%）';cls='warn';txt='確認服藥、用法、維生素 D、續發性原因；仍下降就換藥。';}
+  else if(pc>lsc){head='BMD 上升 '+pc+'%：有效';cls='ok';txt='繼續目前治療。';}
+  else{head='BMD 變化 '+pc+'%（在 LSC 內）：穩定';cls='ok';txt='治療中骨密度沒掉就算有效（骨折減少不只靠 BMD 上升）。'+(nfx===1?'但有 1 處新骨折：確認用藥，評估換藥。':'');if(nfx===1)cls='warn';}
+  out('qOut',cls,'<b class="big">'+head+'</b>'+txt);
+}
+
+/* ---------- STEP 14 holiday ---------- */
+function holiday(){
+  const d=val('hDrug'),y=num('hYrs')||0,t=num('hT');
+  const hi=(t!=null&&t<=-2.5)||ck('hFx')||ck('hFxTx')||ck('hHigh');
+  let head,cls,txt;
+  if(d==='deno'){head='Denosumab：沒有藥物假期';cls='crit';txt='停藥後 3–6 個月骨轉換反彈，多發脊椎骨折風險上升。要停：最後一針後 6 個月打 zoledronate（或 alendronate 1–2 年），追蹤 CTX 或 DXA。';}
+  else if(d==='ana'){head='造骨藥：打完就接抗吸收藥';cls='warn';txt='Romosozumab 12 個月、teriparatide 最長 24 個月；接 denosumab 或雙磷酸鹽，不要空窗。';}
+  else{const lim=d==='oral'?5:3,max=d==='oral'?10:6;
+    if(ck('hFxTx')){head='治療中又骨折：不是放假，是換藥';cls='crit';txt='見 STEP 13；考慮造骨藥。';}
+    else if(y<lim){head='還沒到評估時間（'+lim+' 年）';cls='ok';txt='繼續治療。';}
+    else if(hi){head='繼續治療（最多 '+max+' 年）或換藥';cls='warn';txt='仍高風險：'+[t!=null&&t<=-2.5?'髖部 T ≤ −2.5':'',ck('hFx')?'有脊椎或髖部骨折':'',ck('hHigh')?'其他高風險':''].filter(Boolean).join('、')+'。超過 '+max+' 年的資料有限，可改 denosumab 或造骨藥。';}
+    else{head='可以放藥物假期';cls='ok';txt='停 '+(d==='oral'?'2–3':'2–3')+' 年；每 1–2 年 DXA。新骨折、BMD 下降超過 LSC 或 T ≤ −2.5 就恢復治療。';}
+  }
+  out('hOut',cls,'<b class="big">'+head+'</b>'+txt);
+}
+
+/* ---------- STEP 15 AE ---------- */
+const AE={
+  eso:['crit','食道刺激','停 Fosamax，確認用法（200 mL 水、坐直 30 分）；有吞嚥痛、黑便要胃鏡。改 Prolia 或 Aclasta。'],
+  flu:['ok','急性期反應','首劑約 3 成，1–3 天緩解；acetaminophen、多喝水。第二劑以後少很多，不是過敏，不用停藥。'],
+  thigh:['crit','懷疑非典型股骨骨折','照<b>兩側</b>股骨 X 光（找外側皮質增厚、橫向骨折線）；陽性就停雙磷酸鹽或 denosumab、限制負重、轉骨科，改 teriparatide 或 romosozumab。'],
+  jaw:['crit','懷疑下顎骨壞死（ONJ）','轉口腔顎面外科；口腔清潔、漱口水；抗吸收藥是否暫停和牙科討論（denosumab 停藥要接續）。'],
+  ca:['crit','懷疑低血鈣','驗 Ca、albumin、Mg、PTH；嚴重（抽搐、QT 延長）送急診。Prolia 打後 1–2 週最常見，CKD 4–5 風險最高。'],
+  msk:['warn','骨骼肌肉痠痛','雙磷酸鹽偶有嚴重骨骼肌肉痛，停藥可改善；先排除新骨折（背痛照 X 光）、多肌痛症。'],
+  skin:['warn','皮膚感染','Prolia 臨床試驗蜂窩性組織炎稍多；照一般治療，嚴重或反覆時重新評估。'],
+  cv:['crit','可能心血管事件','打 119；之後停 Evenity，改 teriparatide 或抗吸收藥。'],
+  dizzy:['warn','姿勢性低血壓','Forteo 前幾次常見：打的時候坐或躺著，打完休息幾分鐘；驗 Ca 排除高血鈣。']
+};
+function ae(){const a=AE[val('aSym')];out('aOut',a[0],'<b class="big">'+a[1]+'</b>'+a[2]);}
+
+/* ---------- STEP 16 documentation ---------- */
+let docDirty=false;
+function doc(force){
+  if(docDirty&&!force)return;
+  const f=fx(),N=NHI,R=window.CK_RX||{};
+  const L=[];
+  const sites=[['L1–L4',num('xL')],['股骨頸',num('xN')],['全髖',num('xH')],['33% 橈骨',num('xR')]].filter(s=>s[1]!=null).map(s=>s[0]+' T '+s[1]);
+  L.push('DXA（日期：____，機型：____）：'+sites.join('，')+(ck('xDeg')?'（腰椎退化，不採用）':'')+'；最低 T '+(T==null?'—':T)+'。');
+  const fl=[['脊椎',f.V],['髖部',f.H],['遠端橈骨',f.R],['近端肱骨',f.U],['其他',f.O]].filter(x=>x[1]).map(x=>x[0]+' '+x[1]+' 處');
+  L.push('骨鬆性骨折：'+(fl.length?fl.join('、'):'無')+(fl.length?'；日期與影像：____'+(f.newDx?'；24 個月內含新診斷骨折':''):'')+'。');
+  const rf=[['nRA','類風濕性關節炎'],['nIns','糖尿病且使用胰島素'],['nGC','使用類固醇 >5 mg/天超過 3 個月']].filter(x=>ck(x[0])).map(x=>x[1]);
+  if(N.prim)L.push('高風險因子（5.6.1 初級預防）：'+rf.join('、')+'。');
+  if(ck('nFail'))L.push('持續使用抗骨質吸收劑（藥名、起訖：____）期間仍發生新診斷骨折（日期、部位：____）。');
+  if(ck('nIntol'))L.push('無法耐受抗骨質吸收劑：____（副作用與日期）。');
+  if(N.why&&N.why.length)L.push('符合健保：'+N.why.map(w=>w.replace(/<[^>]+>/g,'')).join('；')+'。');
+  L.push('Cr '+(num('pCr')==null?'____':num('pCr'))+' mg/dL（CrCl '+(PRE.crcl==null?'__':PRE.crcl)+' mL/min）、Ca '+(PRE.cca==null?'__':PRE.cca)+' mg/dL'+(PRE.vd!=null?'、25(OH)D '+PRE.vd:'')+'；已衛教牙科檢查。');
+  if(R.items&&R.items.length)L.push('處方：'+R.items.map(i=>i.name.split('（')[0]).join('、')+'。目前未併用其他骨質疏鬆症治療藥物。');
+  $('docTxt').value=L.join('\n');
+}
+$('docTxt').addEventListener('input',()=>{docDirty=true;});
+$('docRe').onclick=()=>{docDirty=false;doc(true);$('docMsg').textContent='已重新產生';};
+$('docCopy').onclick=()=>{const t=$('docTxt');t.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>{$('docMsg').textContent='已複製';},()=>{$('docMsg').textContent=ok?'已複製':'請手動複製';});else $('docMsg').textContent=ok?'已複製':'請手動複製';};
+
+/* ---------- wiring ---------- */
+function renderAll(){screen();dxa();risk();second();nhi();pre();life();rx();sched();resp();holiday();ae();doc();}
+document.querySelectorAll('[data-sync]').forEach(el=>{
+  const h=()=>{syncFrom(el);if(el.dataset.sync==='t'){tManual=true;}renderAll();};
+  el.addEventListener('input',h);el.addEventListener('change',h);
+});
+['xL','xN','xH','xR','xDeg','xGap'].forEach(id=>{const h=()=>{tManual=false;};$(id).addEventListener('input',h);$(id).addEventListener('change',h);});
+document.querySelectorAll('main input,main select').forEach(el=>{if(!el.dataset.sync&&el.id!=='docTxt'){el.addEventListener('input',renderAll);el.addEventListener('change',renderAll);}});
+$('tDate').value=new Date().toISOString().slice(0,10);
+secondInit();renderAll();
+})();
+</script>
+<!-- ck-config start -->
+<script>
+/* 骨質疏鬆衛教單張設定。讀 STEP 9 處方產生器的 window.CK_RX（items、codes、drug）與輸入欄位（nT 最低 T 值、lDiet 飲食鈣）。 */
+(function(){
+const rx=()=>window.CK_RX||{};
+const has=c=>(rx().codes||[]).includes(c);
+const FOS_ART='<svg viewBox="0 0 320 96" role="img" aria-label="Fosamax 吃法：起床空腹、配一杯白開水、坐直 30 分鐘、之後才吃早餐" style="display:block;width:100%;max-width:360px;height:auto;margin:2px 0 6px">'+
+ [["起床空腹","#a0622d",'<circle cx="40" cy="30" r="12" fill="#ffc83d"/><g stroke="#ffb000" stroke-width="3" stroke-linecap="round"><path d="M40 10v5M40 45v5M20 30h5M55 30h5"/></g>'],
+  ["白開水一杯","#3c8dbc",'<path d="M28 12h24l-3 40H31z" fill="#dff0fa" stroke="#3c8dbc" stroke-width="3" stroke-linejoin="round"/><path d="M30 26h20" stroke="#3c8dbc" stroke-width="2"/>'],
+  ["坐直 30 分","#2f7d55",'<circle cx="40" cy="14" r="7" fill="#f6d2b4"/><path d="M40 22v20M40 28l-9 8M40 28l9 8M40 42h-12v12M40 42l10 12" stroke="#2f7d55" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M24 54h30" stroke="#8a7f70" stroke-width="3"/>'],
+  ["再吃早餐","#8f6400",'<ellipse cx="40" cy="38" rx="22" ry="8" fill="#fff" stroke="#c9b68f" stroke-width="2.5"/><circle cx="34" cy="32" r="6" fill="#f7c548"/><rect x="42" y="27" width="12" height="8" rx="2" fill="#e9cf8f"/>']
+ ].map((a,i)=>'<g transform="translate('+(i*80)+' 0)"><rect x="4" y="2" width="72" height="90" rx="10" fill="#fff" stroke="#e6e0d4" stroke-width="1.5"/>'+a[2]+'<text x="40" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="'+a[1]+'">'+a[0]+'</text></g>').join("")+'</svg>';
+const HOME_ART='<svg viewBox="0 0 320 96" role="img" aria-label="居家防跌：夜燈、扶手、止滑墊、地上不放雜物" style="display:block;width:100%;max-width:360px;height:auto;margin:2px 0 6px">'+
+ [["夜燈","#8f6400",'<rect x="30" y="16" width="20" height="26" rx="6" fill="#fff6c7" stroke="#d9a90d" stroke-width="2.5"/><g stroke="#f5c400" stroke-width="2.5" stroke-linecap="round"><path d="M22 20l-6-4M58 20l6-4M22 36l-6 3M58 36l6 3"/></g><rect x="35" y="42" width="10" height="8" fill="#b9b1a4"/>'],
+  ["浴室扶手","#4b7f99",'<rect x="16" y="12" width="48" height="40" rx="4" fill="#eef6fa" stroke="#9cc4d6" stroke-width="2"/><path d="M24 30h32" stroke="#4b7f99" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="30" r="4" fill="#4b7f99"/><circle cx="56" cy="30" r="4" fill="#4b7f99"/>'],
+  ["止滑墊","#2f7d55",'<rect x="14" y="26" width="52" height="22" rx="5" fill="#cfe9d5" stroke="#2f7d55" stroke-width="2.5"/><g fill="#2f7d55"><circle cx="24" cy="37" r="2.5"/><circle cx="34" cy="37" r="2.5"/><circle cx="44" cy="37" r="2.5"/><circle cx="54" cy="37" r="2.5"/></g>'],
+  ["地上淨空","#b3261e",'<path d="M14 46c10-14 20 6 30-6s16 4 22-4" stroke="#6b645a" stroke-width="3" fill="none"/><circle cx="40" cy="32" r="22" fill="none" stroke="#e2493b" stroke-width="4"/><path d="M24 16l32 32" stroke="#e2493b" stroke-width="4"/>']
+ ].map((a,i)=>'<g transform="translate('+(i*80)+' 0)"><rect x="4" y="2" width="72" height="90" rx="10" fill="#fff" stroke="#e6e0d4" stroke-width="1.5"/>'+a[2]+'<text x="40" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="'+a[1]+'">'+a[0]+'</text></g>').join("")+'</svg>';
+const LIFT_ART='<svg viewBox="0 0 320 90" role="img" aria-label="搬東西：蹲下、東西靠近身體、背打直；不要彎腰" style="display:block;width:100%;max-width:340px;height:auto;margin:2px 0 6px">'+
+ '<g transform="translate(20 4)"><circle cx="40" cy="12" r="8" fill="#f6d2b4"/><path d="M40 20v26M40 30l12 10M40 46l-10 14 6 16M40 46l12 10-2 18" stroke="#2f7d55" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="48" y="38" width="20" height="16" rx="2" fill="#e9cf8f" stroke="#a5835a" stroke-width="2"/><text x="40" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d55">✓ 蹲下、背打直</text></g>'+
+ '<g transform="translate(180 4)"><circle cx="20" cy="22" r="8" fill="#f6d2b4"/><path d="M26 28l28 6M40 30v0M54 34l2 40M54 34l-6 40M30 30l-4 18" stroke="#b3261e" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="14" y="50" width="20" height="16" rx="2" fill="#e9cf8f" stroke="#a5835a" stroke-width="2"/><text x="44" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#b3261e">✗ 彎腰搬</text></g></svg>';
+const NAME={FOS4:"Fosamax Plus 福善美保骨",PROI:"Prolia 保骼麗（打針）",ACLC:"Aclasta 骨力強（點滴）",EVEA:"Evenity 益穩挺（打針）",FORE:"Forteo 骨穩（自己打針）",CAL5:"Calwell 鈣片",LIQSC:"維生素 D3 滴劑"};
+const HOW={FOS4:"每週 1 次，固定同一天，早上起床空腹",PROI:"每 6 個月打 1 次",ACLC:"每年打 1 次",EVEA:"每月打 1 次（2 支），共 12 個月",FORE:"每天打 1 次",LIQSC:"每天 1 次"};
+const addM=(m)=>{const t=new Date();t.setMonth(t.getMonth()+m);return t.getFullYear()+"/"+(t.getMonth()+1);};
+
+window.CK_CONFIG={
+  key:"bone", sheetTitle:"護骨計畫單", mascot:"bone", days:90,
+  siteUrl:"https://ycjaca.github.io/medisland/clinic/osteoporosis.html",
+  inputs:[{k:"t",label:"骨密度 T 值（最低）",src:"nT"},{k:"ca",label:"每天吃進的鈣 mg",src:"lDiet"}],
+  numbers(v){
+    const out=[];
+    if(v.t!=null){const t=v.t;out.push({label:"骨密度 T 值",value:t,unit:"",meter:{min:-4.5,max:1,v:t,zones:[[-4.5,-3,"#e0605a","很高風險"],[-3,-2.5,"#f5a24b","骨鬆"],[-2.5,-1,"#f2d257","骨質變少"],[-1,1,"#7cc47f","正常"]]},
+      text:t<=-3?"骨頭很脆，<b>跌倒就可能骨折</b>；照醫師的計畫用藥，同時預防跌倒。":t<=-2.5?"已經是<b>骨質疏鬆症</b>：用藥可以讓骨折少一半以上。":t<-1?"骨質變少了：多吃鈣、多運動，定期追蹤。":"骨密度正常：繼續保持。"});}
+    if(v.ca!=null){out.push({label:"每天吃進的鈣",value:Math.round(v.ca),unit:"mg",meter:{min:0,max:1600,v:v.ca,target:1200,targetLabel:"目標 1200",zones:[[0,700,"#e0605a","太少"],[700,1000,"#f2d257","差一點"],[1000,1600,"#7cc47f","夠了"]]},
+      text:v.ca>=1000?"飲食的鈣已經夠了，<b>不用多吃鈣片</b>。":"每天再多 <b>"+Math.round(1200-v.ca)+" mg</b>：多一杯牛奶約 250 mg，或照醫師開的鈣片。"});}
+    return out;
+  },
+  meds(){
+    const r=rx();if(!r.items||!r.items.length)return {lines:[],note:"這次先不用骨鬆藥：照下面的方法吃鈣、曬太陽、運動、防跌，約 2 年後再測骨密度。"};
+    return {lines:r.items.map((it,i)=>{const c=(r.codes||[])[i];const n=NAME[c]||it.name.replace(/^[A-Z0-9]+\s*/,"").replace(/（[^）]*）/g,"").trim();
+      let how=HOW[c]||"";if(c==="CAL5")how=(/2 顆/.test(it.dose)?"每天 2 顆，分早晚":"每天 1 顆")+"，和 Fosamax 隔開";if(c==="LIQSC")how=/3–5/.test(it.dose)?"每天 3–5 滴":"每天 2 滴";
+      if(/自費/.test(it.dose))how+="（自費）";return n+"｜"+how;})};
+  },
+  medInfo:[
+    [/Fosamax/,"讓骨頭不再流失，也含維生素 D","一定要空腹、配白開水、坐直 30 分鐘；忘了吃就隔天早上補，不要同一天吃兩顆。"],
+    [/Prolia/,"讓骨頭不再流失的針","<b>不能自己停、不能拖</b>：停掉骨頭會流失得更快、容易脊椎骨折。先約好下一針。"],
+    [/Aclasta/,"一年一次的護骨點滴","打完 1–3 天可能發燒、痠痛，吃普拿疼、多喝水就好；打前後多喝水。"],
+    [/Evenity/,"幫骨頭長新骨的針（一年）","打完 12 個月後，要馬上接其他護骨藥。胸痛、單邊無力要馬上就醫。"],
+    [/Forteo/,"幫骨頭長新骨的針","打的時候先坐著；冰箱冷藏；用完要接其他護骨藥。"],
+    [/鈣片/,"補飲食不夠的鈣","飯後吃；和 Fosamax 隔開（Fosamax 先吃，至少 30 分鐘後）。"],
+    [/維生素 D3/,"幫身體吸收鈣","滴在湯匙或食物上吃。"]
+  ],
+  plate(){return {title:"存骨本：這樣吃",fr:[.5,.25,.25],frLabel:["半盤","1/4 盤","1/4 盤"],proLabel:"豆魚蛋肉",side:["milk","sun","water"],
+    tips:["每天<b>牛奶或優酪乳 1.5–2 杯</b>；不喝奶可用起司、板豆腐、豆干","深綠色蔬菜（芥藍、地瓜葉）、小魚乾、黑芝麻也有鈣","嫩豆腐、豆漿的鈣比較少","少喝酒、咖啡一天不超過 3 杯、不抽菸","蛋白質要夠：每餐都有豆魚蛋肉"]};},
+  move:["快走、爬樓梯、跳舞：每週加起來 150 分鐘（游泳對骨頭幫助小）","每週 2–3 次肌力：坐站起立、彈力帶","每天練平衡：扶著桌子單腳站、太極拳"],
+  panels(v){return [
+    {id:"fos",label:"Fosamax 怎麼吃",icon:"pills",title:"Fosamax 這樣吃才有效",on:has("FOS4"),html:FOS_ART,
+     items:["每週固定同一天（例如每個星期天）","不能配咖啡、茶、牛奶、果汁，只配白開水","吃完 30 分鐘內不要躺下","鈣片、其他藥都在 30 分鐘後"]},
+    {id:"prolia",label:"Prolia 打針",icon:"check",title:"Prolia：每 6 個月一針",on:has("PROI"),
+     items:["下一針大約在 <b>"+addM(6)+"</b>；先跟櫃台約好","晚 1 個月以上，骨頭就會開始流失","要換別的藥，醫師會幫你接上，<b>不要自己停</b>"]},
+    {id:"aclasta",label:"Aclasta 點滴",icon:"check",title:"Aclasta：一年一次",on:has("ACLC"),
+     items:["打的前一天和當天多喝水","打完 1–3 天可能發燒、痠痛，像感冒，吃普拿疼就好","下一次大約在 <b>"+addM(12)+"</b>"]},
+    {id:"evenity",label:"Evenity 打針",icon:"check",title:"Evenity：每月一次，共 12 個月",on:has("EVEA"),
+     items:["每個月回來打 2 支","打完 12 個月<b>一定要接</b>其他護骨藥","胸痛、冒冷汗、單邊無力、說話不清：打 119"]},
+    {id:"fall",label:"居家防跌",icon:"warn",title:"不跌倒，就不會骨折",on:true,html:HOME_ART,
+     items:["晚上起來上廁所：先坐一下再站，開夜燈","穿合腳、止滑的鞋，不穿拖鞋走樓梯","吃安眠藥、降壓藥會頭暈的要告訴醫師","視力模糊、白內障要處理"]},
+    {id:"back",label:"保護脊椎",icon:"check",title:"保護脊椎：這樣搬東西",on:(v&&v.t!=null&&v.t<=-2.5)||(rx().codes||[]).some(c=>/EVEA|FORE/.test(c)),html:LIFT_ART,
+     items:["不要彎腰搬重物、不要做仰臥起坐","不要突然扭轉身體","拿低處東西：蹲下、背打直"]},
+    {id:"teeth",label:"牙齒保健",icon:"check",title:"用護骨藥，牙齒也要顧",on:(rx().codes||[]).some(c=>/FOS4|PROI|ACLC/.test(c)),
+     items:["每半年看牙醫、洗牙；告訴牙醫你在用骨鬆藥","要拔牙、植牙：先問醫師","牙齦傷口很久不好、下巴痛：回診"]}
+  ];},
+  warn:["跌倒後髖部或大腿很痛、不能站：<b>去急診</b>","突然很痛的背痛（搬東西、咳嗽後）：可能脊椎骨折，回診照 X 光","大腿或鼠蹊部痠痛好幾週","牙齦傷口不癒合、下巴骨頭露出或痛","手腳、嘴唇發麻、抽筋"],
+  bring:["藥袋","骨密度報告","牙科就診紀錄"],
+  nextNote(){const r=rx();if(has("PROI"))return "Prolia 下一針約 "+addM(6)+"；中間回診看有沒有不舒服、量身高。";if(has("EVEA"))return "每個月回來打 Evenity；12 個月後接其他護骨藥。";if(has("ACLC"))return "Aclasta 下一劑約 "+addM(12)+"；約 3 個月回診看有沒有不舒服。";if(r.drug==="hol")return "藥物假期中：約 1–2 年後測骨密度。";return "約 3 個月後回診；2 年後再測骨密度。";}
+};
+})();
+</script>
+<!-- ck-config end -->
+<!-- clinic-kit v1 start | shared by every 門診實務 page. Edit clinic/_kit/kit.html, then run: python3 scripts/add_kit.py clinic/*.html -->
+<style id="ck-style">
+/* ---- collapsible parts and steps ---- */
+.ck-tools{display:flex;gap:4px;flex:none}
+.ck-tools button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13px var(--body);padding:5px 9px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.ck-tools button:hover{border-color:var(--ink)}
+.ck-tog{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;width:100%;cursor:pointer}
+.ck-tog:focus-visible,.ck-part:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.ck-chev{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;margin-top:3px;transition:transform .2s}
+.ck-chev::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
+[aria-expanded="true"]>.ck-chev{transform:rotate(180deg)}
+section.ck-step>.no{cursor:pointer}
+section.ck-closed>.ck-body{display:none}
+section.ck-closed{padding-bottom:12px}
+section.ck-closed h2{margin-bottom:0}
+.ck-part{cursor:pointer;display:flex!important;justify-content:space-between;align-items:center;gap:10px;user-select:none}
+.ck-part .ck-chev{border-color:rgba(255,255,255,.45);background:transparent;margin:0}
+.ck-part .ck-chev::before{border-color:currentColor}
+.ck-group.ck-closed{display:none}
+@media (prefers-reduced-motion:reduce){.ck-chev{transition:none}}
+
+/* ---- handout form ---- */
+.ck-lead{color:var(--mute);font-size:15px}
+.ck-form{display:flex;flex-direction:column;gap:12px}
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ck-form label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
+.ck-form input,.ck-form textarea{font:15px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:6px 8px;width:100%}
+.ck-form textarea{resize:vertical;line-height:1.6}
+.ck-form fieldset{border:1px solid var(--line);border-radius:6px;padding:8px 12px 10px;margin:0}
+.ck-form legend{font-size:13px;color:var(--mute);padding:0 4px}
+.ck-checks{display:flex;flex-wrap:wrap;gap:6px 16px}
+.ck-checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px;cursor:pointer}
+.ck-checks input{width:auto}
+.ck-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ck-btn{border:1px solid var(--ink);background:var(--card);color:var(--ink);font:500 14px var(--body);padding:7px 14px;border-radius:6px;cursor:pointer}
+.ck-btn.ck-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.ck-btn:hover{filter:brightness(.95)}
+#ckPrintNote{font-size:13px;color:var(--mute)}
+#ckPrintNote a{color:var(--accent)}
+.ck-sheetwrap{margin:18px 0 10px;padding:14px;background:#e9e7df;border-radius:8px;overflow:hidden}
+
+/* ---- the handout sheet ---- */
+.ck-sheet{--a:var(--accent);--a2:var(--accent-soft,#f5ece6);max-width:760px;margin:0 auto;background:#fffdf8;color:#2a2622;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);
+  padding:22px 24px 18px;font:15.5px/1.7 var(--body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ck-sheet *{box-sizing:border-box}
+.ck-sh{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:var(--a);color:#fff}
+.ck-sh svg{width:62px;height:62px;flex:none}
+.ck-sh h3{margin:0;font:700 26px/1.25 var(--display);color:#fff}
+.ck-sh p{margin:2px 0 0;font-size:13.5px;opacity:.92}
+.ck-sec{margin-top:16px;break-inside:avoid}
+.ck-sec>h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 19px/1.3 var(--display);color:#2a2622}
+.ck-sec>h4 svg{width:30px;height:30px;flex:none}
+.ck-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ck-num{background:#fff;border:1.5px solid #e6e0d4;border-radius:12px;padding:10px 12px 8px}
+.ck-nl{font-size:13px;color:#6b645a}
+.ck-nv{font:700 28px/1.2 var(--display);color:var(--a)}
+.ck-nv small{font:13px var(--body);color:#6b645a;margin-left:4px}
+.ck-num>svg{display:block;width:100%;max-width:420px;height:auto;margin:4px 0 2px}
+.ck-num p{margin:2px 0 0;font-size:13.5px;line-height:1.6;color:#4a443c}
+.ck-meds{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ck-med{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;background:#fff;border:1.5px solid #e6e0d4;border-radius:12px;padding:9px 12px}
+.ck-med svg.ck-pillsvg{width:44px;height:44px}
+.ck-med b{font-size:17px;color:#2a2622}
+.ck-what{display:inline-block;margin-left:8px;font-size:13px;color:#fff;background:var(--a);border-radius:20px;padding:0 9px;vertical-align:2px}
+.ck-times{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0 0}
+.ck-time{display:inline-flex;align-items:center;gap:3px;font-size:13px;background:#f4efe4;border-radius:20px;padding:1px 9px 1px 4px}
+.ck-time svg{width:20px;height:20px}
+.ck-how{margin:2px 0 0;font-size:14.5px}
+.ck-tip{margin:3px 0 0;font-size:13.5px;color:#6a4a12;background:#fff4d9;border-radius:6px;padding:2px 8px}
+.ck-note{background:#fff;border:1.5px dashed #d8cfbd;border-radius:12px;padding:10px 14px;margin:0}
+.ck-two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+.ck-plate>svg{display:block;width:100%;height:auto}
+.ck-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0;font-size:13.5px}
+.ck-legend span{display:inline-flex;align-items:center;gap:5px}
+.ck-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ck-sheet ul{margin:0;padding-left:1.2em}
+.ck-sheet li{margin:2px 0}
+.ck-move>svg{display:block;width:100%;max-width:260px;height:auto;margin:0 auto 4px}
+.ck-pans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ck-pan{background:#fff;border:1.5px solid #e6e0d4;border-radius:12px;padding:10px 14px;break-inside:avoid}
+.ck-pan h5{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:700 17px var(--display)}
+.ck-pan h5 svg{width:34px;height:34px;flex:none}
+.ck-pan .ck-art{display:block;width:100%;max-width:300px;height:auto;margin:2px auto 6px}
+.ck-warn{border:2.5px solid #c8352b;background:#fff3f1;border-radius:12px;padding:10px 14px;break-inside:avoid}
+.ck-warn h5{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:700 18px var(--display);color:#b3261e}
+.ck-warn h5 svg{width:30px;height:30px}
+.ck-next{display:flex;gap:14px;align-items:center;background:var(--a2);border-radius:12px;padding:10px 14px;break-inside:avoid}
+.ck-next svg{width:74px;height:74px;flex:none}
+.ck-next b{font-size:17px}
+.ck-foot{margin-top:12px;padding-top:8px;border-top:1px dashed #d8cfbd;font-size:12px;color:#7a7266;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:620px){.ck-sheet{padding:14px 12px;font-size:15px}.ck-two{grid-template-columns:1fr}.ck-sh h3{font-size:22px}.ck-sheetwrap{padding:6px}}
+
+/* ---- print: only the sheet ---- */
+#ckPrintHost{display:none}
+@media print{
+  @page{size:A4;margin:10mm}
+  body.ck-printing>*:not(#ckPrintHost){display:none!important}
+  body.ck-printing{background:#fff!important}
+  body.ck-printing #ckPrintHost{display:block}
+  #ckPrintHost .ck-sheet{box-shadow:none;max-width:none;padding:0;font-size:11pt;border-radius:0}
+  #ckPrintHost .ck-two{grid-template-columns:1.25fr 1fr}
+  #ckPrintHost .ck-sh h3{font-size:20pt}
+  body:not(.ck-printing) .ck-group.ck-closed,body:not(.ck-printing) section.ck-closed>.ck-body{display:block!important}
+}
+</style>
+<script id="ck-script">
+(function(){
+"use strict";
+const C=window.CK_CONFIG||null;
+const main=document.querySelector("main");if(!main)return;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const chev='<i class="ck-chev" aria-hidden="true"></i>';
+let gid=0;
+
+/* =========================================================
+   1. Handout section (built first so it gets grouped too)
+   ========================================================= */
+if(C){
+  const part=document.createElement("div");part.className="part";part.innerHTML="<span>最後</span>衛教單張";
+  const sec=document.createElement("section");sec.id="handout";
+  const ins=(C.inputs||[]).map(f=>'<label>'+esc(f.label)+'<input type="number" id="ck_'+f.k+'"'+(f.step?' step="'+f.step+'"':"")+'></label>').join("");
+  sec.innerHTML='<div class="no">給病人</div><h2>衛教單張產生器</h2>'+
+   '<p class="ck-lead">數值和處方會從上面的工具帶進來，也可以直接改。勾選要放的內容，可以把這張單張直接給病人看，或列印、存成 PDF 帶回家。</p>'+
+   '<div class="tool ck-form">'+
+    '<div class="ck-grid"><label>稱呼<input id="ckName" placeholder="例：陳先生"></label><label>日期<input type="date" id="ckDate"></label>'+
+    '<label>下次回診<input type="date" id="ckNext"></label><label>院所／醫師<input id="ckDoc" placeholder="可留空"></label>'+ins+'</div>'+
+    '<label>我的藥（一行一種，「｜」後面寫怎麼吃；可以直接改）<textarea id="ckMeds" rows="4" placeholder="例：Amlodipine 5 mg｜每天 1 次，早上"></textarea></label>'+
+    '<fieldset><legend>要放進單張的內容</legend><div class="ck-checks" id="ckPanels"></div></fieldset>'+
+    '<div class="ck-actions"><button type="button" class="ck-btn" id="ckPull">重新帶入上面的資料</button><button type="button" class="ck-btn ck-primary" id="ckPrint">列印／存成 PDF</button><span id="ckPrintNote"></span></div>'+
+   '</div><div class="ck-sheetwrap"><article class="ck-sheet" id="ckSheet" aria-label="衛教單張預覽"></article></div>';
+  main.append(part,sec);
+  const jump=document.querySelector(".bar .jump");
+  if(jump&&!jump.querySelector('a[href="#handout"]')){const a=document.createElement("a");a.href="#handout";a.textContent="衛教單";jump.appendChild(a);}
+}
+
+/* =========================================================
+   2. Collapsible parts and steps
+   ========================================================= */
+function setStep(sec,open){sec.classList.toggle("ck-closed",!open);const b=sec.querySelector(":scope>h2>.ck-tog");if(b)b.setAttribute("aria-expanded",String(open));if(open&&sec.id==="handout")onHandoutOpen();}
+function setPart(p,open){const g=$(p.getAttribute("aria-controls"));if(!g)return;g.classList.toggle("ck-closed",!open);p.setAttribute("aria-expanded",String(open));}
+[...main.children].reduce((group,el)=>{
+  if(el.classList.contains("part")){
+    const g=document.createElement("div");g.className="ck-group";g.id="ck-g"+(++gid);el.after(g);
+    el.classList.add("ck-part");el.innerHTML='<span class="ck-ptxt">'+el.innerHTML+"</span>"+chev;
+    el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-controls",g.id);
+    const t=()=>setPart(el,g.classList.contains("ck-closed"));
+    el.addEventListener("click",t);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t();}});
+    setPart(el,true);return g;
+  }
+  if(!group)return null;
+  if(el.tagName==="SECTION"&&!el.querySelector(":scope>.no"))return null; // closing sections (帶走…) stay outside
+  group.appendChild(el);return group;
+},null);
+const steps=[...main.querySelectorAll("section")].filter(s=>s.querySelector(":scope>.no")&&s.querySelector(":scope>h2"));
+steps.forEach(sec=>{
+  const no=sec.querySelector(":scope>.no"),h2=sec.querySelector(":scope>h2");
+  sec.classList.add("ck-step");
+  const body=document.createElement("div");body.className="ck-body";body.id="ck-b"+(++gid);
+  [...sec.children].forEach(c=>{if(c!==no&&c!==h2)body.appendChild(c);});
+  sec.appendChild(body);
+  const b=document.createElement("button");b.type="button";b.className="ck-tog";b.setAttribute("aria-controls",body.id);
+  b.innerHTML="<span>"+h2.innerHTML+"</span>"+chev;h2.innerHTML="";h2.appendChild(b);
+  const t=()=>setStep(sec,sec.classList.contains("ck-closed"));
+  b.addEventListener("click",t);no.addEventListener("click",t);
+  setStep(sec,false);
+});
+const parts=[...main.querySelectorAll(".ck-part")];
+function all(open){parts.forEach(p=>setPart(p,open||true));steps.forEach(s=>setStep(s,open));}
+const barWrap=document.querySelector(".bar .wrap");
+if(barWrap){const t=document.createElement("div");t.className="ck-tools";t.innerHTML='<button type="button" id="ckOpenAll">全部展開</button><button type="button" id="ckCloseAll">全部收合</button>';barWrap.appendChild(t);
+  $("ckOpenAll").onclick=()=>all(true);$("ckCloseAll").onclick=()=>all(false);}
+function reveal(el){
+  if(!el)return;
+  const g=el.closest(".ck-group");if(g&&g.classList.contains("ck-closed")){const p=document.querySelector('[aria-controls="'+g.id+'"]');if(p)setPart(p,true);}
+  const s=el.closest("section.ck-step");if(s&&s.classList.contains("ck-closed"))setStep(s,true);
+}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=decodeURIComponent(a.getAttribute("href").slice(1));if(!id||id==="clinic")return;reveal($(id));},true);
+function fromHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id||id==="clinic")return;const t=$(id);if(t){reveal(t);requestAnimationFrame(()=>t.scrollIntoView());}}
+addEventListener("hashchange",fromHash);
+addEventListener("beforeprint",()=>{if(!document.body.classList.contains("ck-printing"))all(true);});
+
+if(!C)return;
+
+/* =========================================================
+   3. Drawings (all inline SVG, no image files)
+   ========================================================= */
+const SK="#f6d2b4",INK="#3b332b";
+const face=(x,y,s)=>'<circle cx="'+(x-9*s)+'" cy="'+y+'" r="'+3.6*s+'" fill="'+INK+'"/><circle cx="'+(x+9*s)+'" cy="'+y+'" r="'+3.6*s+'" fill="'+INK+'"/>'+
+  '<path d="M'+(x-7*s)+' '+(y+9*s)+' Q'+x+' '+(y+16*s)+' '+(x+7*s)+' '+(y+9*s)+'" fill="none" stroke="'+INK+'" stroke-width="'+2.6*s+'" stroke-linecap="round"/>'+
+  '<circle cx="'+(x-16*s)+'" cy="'+(y+8*s)+'" r="'+4*s+'" fill="#ff8fa3" opacity=".7"/><circle cx="'+(x+16*s)+'" cy="'+(y+8*s)+'" r="'+4*s+'" fill="#ff8fa3" opacity=".7"/>';
+const MASCOT={
+  heart:()=>'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90C20 68 5 52 5 33 5 18 16 8 30 8c10 0 16 6 20 13 4-7 10-13 20-13 14 0 25 10 25 25 0 19-15 35-45 57z" fill="#ff6b6b" stroke="#fff" stroke-width="4"/>'+face(50,42,1)+'</svg>',
+  drop:()=>'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5C50 5 17 45 17 64c0 19 15 31 33 31s33-12 33-31C83 45 50 5 50 5z" fill="#ffb347" stroke="#fff" stroke-width="4"/>'+face(50,64,1)+'</svg>',
+  kidney:()=>'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M60 8c22-1 35 18 33 42-2 27-20 44-43 42-21-2-23-21-12-31 7-6 7-15-2-21C20 31 32 9 60 8z" fill="#c96b8c" stroke="#fff" stroke-width="4"/>'+face(62,46,0.9)+'</svg>',
+  leaf:()=>'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M15 85C15 40 45 12 90 10c-2 45-30 75-75 75z" fill="#6cbf55" stroke="#fff" stroke-width="4"/>'+face(52,48,1)+'</svg>',
+  lung:()=>'<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#f49aa9" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M45 30C30 22 8 40 8 68c0 18 12 26 26 22 10-3 13-12 13-24V34z"/><path d="M55 30c15-8 37 10 37 38 0 18-12 26-26 22-10-3-13-12-13-24V34z"/></g><rect x="45" y="6" width="10" height="30" rx="5" fill="#e98395"/><rect x="40" y="46" width="20" height="30" fill="#f49aa9"/>'+face(50,60,1)+'</svg>'
+  ,bone:()=>'<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#f3e6cf" stroke="#fff" stroke-width="4"><circle cx="20" cy="30" r="13"/><circle cx="20" cy="56" r="13"/><circle cx="80" cy="30" r="13"/><circle cx="80" cy="56" r="13"/><rect x="20" y="28" width="60" height="30" rx="12"/></g><g fill="#f3e6cf"><rect x="22" y="31" width="56" height="24" rx="10"/></g><g fill="none" stroke="#d9c4a0" stroke-width="2"><circle cx="20" cy="30" r="11"/><circle cx="80" cy="56" r="11"/></g>'+face(50,40,0.85)+'</svg>'
+};
+const ICON={
+  sun:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="#ffc83d"/><g stroke="#ffb000" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5 32 32M8 32l3.5-3.5M28.5 11.5 32 8"/></g></svg>',
+  noon:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="#ffa53d"/><circle cx="20" cy="20" r="6" fill="#ffd36b"/></svg>',
+  moon:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 6a14 14 0 1 0 8 25A12 12 0 0 1 26 6z" fill="#7c86d8"/><circle cx="30" cy="10" r="1.6" fill="#ffd36b"/></svg>',
+  bed:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M24 6a12 12 0 1 0 8 21A10 10 0 0 1 24 6z" fill="#5b63b8"/><text x="27" y="15" font-size="10" font-weight="700" fill="#5b63b8">z</text></svg>',
+  cuff:'<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="10" width="30" height="40" rx="6" fill="#e8f1f6" stroke="#4b7f99" stroke-width="2.5"/><rect x="11" y="16" width="20" height="12" rx="2" fill="#bfe3c7"/><text x="21" y="26" font-size="8" text-anchor="middle" font-weight="700" fill="#2c5a3a">120</text><circle cx="21" cy="38" r="4" fill="#4b7f99"/><path d="M36 30c10 0 12 8 18 8" fill="none" stroke="#4b7f99" stroke-width="2.5"/><rect x="44" y="34" width="12" height="18" rx="3" fill="#7fb3cf"/></svg>',
+  meter:'<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="10" y="6" width="26" height="44" rx="7" fill="#eef1fb" stroke="#5864a8" stroke-width="2.5"/><rect x="14" y="12" width="18" height="12" rx="2" fill="#cfe9d5"/><text x="23" y="21.5" font-size="7.5" text-anchor="middle" font-weight="700" fill="#2c5a3a">110</text><circle cx="23" cy="36" r="4" fill="#5864a8"/><path d="M48 22c0 0-7 9-7 14a7 7 0 0 0 14 0c0-5-7-14-7-14z" fill="#e2493b"/></svg>',
+  walk:'<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="32" cy="10" r="6" fill="'+SK+'"/><g stroke="#2f8f6b" stroke-width="5" stroke-linecap="round" fill="none"><path d="M31 18l-3 16M30 22l-9 8M30 22l9 6"/></g><g stroke="#3b5d8a" stroke-width="5" stroke-linecap="round"><path d="M28 34l-8 14M28 34l9 13"/></g></svg>',
+  leaf:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 52C8 26 26 9 54 8c-1 27-19 44-46 44z" fill="#6cbf55"/><path d="M12 48C26 34 36 24 48 14" stroke="#3f8a3a" stroke-width="2.5" fill="none"/></svg>',
+  warn:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 38 36H2z" fill="#e2493b"/><rect x="18" y="14" width="4" height="12" rx="2" fill="#fff"/><circle cx="20" cy="31" r="2.4" fill="#fff"/></svg>',
+  candy:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 22l10 8-10 8zM54 22l-10 8 10 8z" fill="#ff9fb6"/><ellipse cx="30" cy="30" rx="15" ry="11" fill="#ff6b8a"/><path d="M20 24c4 6 16 6 20 12" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></svg>',
+  thermo:'<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="24" y="6" width="12" height="34" rx="6" fill="#fff" stroke="#c8352b" stroke-width="2.5"/><rect x="28" y="18" width="4" height="22" fill="#e2493b"/><circle cx="30" cy="46" r="9" fill="#e2493b"/></svg>',
+  foot:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 54c-9 0-11-10-9-20 2-9 4-16 13-16s11 9 9 18c-2 8-3 18-13 18z" fill="'+SK+'" stroke="#c48a63" stroke-width="2"/><g fill="'+SK+'" stroke="#c48a63" stroke-width="1.6"><circle cx="38" cy="14" r="5"/><circle cx="30" cy="9" r="4"/><circle cx="22" cy="9" r="3.4"/><circle cx="16" cy="12" r="3"/><circle cx="12" cy="17" r="2.6"/></g></svg>',
+  eye:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 30C14 14 46 14 56 30 46 46 14 46 4 30z" fill="#fff" stroke="#4b7f99" stroke-width="2.5"/><circle cx="30" cy="30" r="9" fill="#4b7f99"/><circle cx="30" cy="30" r="4" fill="#173a4c"/><circle cx="33" cy="27" r="2" fill="#fff"/></svg>',
+  kidney:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M36 6c13-1 20 11 19 25-1 16-12 25-25 24-12-1-13-12-7-18 4-4 4-9-1-12C12 18 19 6 36 6z" fill="#c96b8c"/></svg>',
+  pills:'<svg viewBox="0 0 60 60" aria-hidden="true"><g transform="rotate(-35 30 30)"><rect x="10" y="22" width="40" height="16" rx="8" fill="#fff" stroke="#8a7f70" stroke-width="2"/><path d="M30 22h12a8 8 0 0 1 0 16H30z" fill="#e2493b"/></g><circle cx="46" cy="46" r="7" fill="#ffd36b" stroke="#8a7f70" stroke-width="2"/></svg>',
+  check:'<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="10" y="6" width="40" height="50" rx="5" fill="#fff" stroke="#6b645a" stroke-width="2.5"/><rect x="22" y="2" width="16" height="9" rx="3" fill="#6b645a"/><g stroke="#2f8f6b" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M17 22l4 4 7-8M17 36l4 4 7-8"/></g><g stroke="#b9b1a4" stroke-width="3" stroke-linecap="round"><path d="M33 23h10M33 37h10"/></g></svg>',
+  salt:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 22h20l3 30H17z" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="2"/><path d="M21 12h18l2 10H19z" fill="#bdbdbd"/><g fill="#6b6b6b"><circle cx="26" cy="16" r="1.4"/><circle cx="30" cy="16" r="1.4"/><circle cx="34" cy="16" r="1.4"/></g><circle cx="30" cy="34" r="22" fill="none" stroke="#e2493b" stroke-width="4"/><path d="M14 18 46 50" stroke="#e2493b" stroke-width="4"/></svg>'
+};
+function pill(color){return '<svg class="ck-pillsvg" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-35 22 22)"><rect x="5" y="15" width="34" height="14" rx="7" fill="#fff" stroke="#8a7f70" stroke-width="1.8"/><path d="M22 15h10a7 7 0 0 1 0 14H22z" fill="'+color+'"/><rect x="9" y="18" width="9" height="3" rx="1.5" fill="#fff" opacity=".8"/></g></svg>';}
+const PILLC=["#e2493b","#3c8dbc","#f0a020","#5aa469","#8e6bbf","#d96a9a","#3aa6a0"];
+function meter(m){
+  const W=300,x0=10,x1=290,lo=m.min,hi=m.max,f=v=>{if(m.log){v=Math.log10(Math.max(v,1e-3));return x0+(Math.min(Math.max(v,Math.log10(lo)),Math.log10(hi))-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))*(x1-x0);}return x0+(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo)*(x1-x0);};
+  let s='<svg viewBox="0 0 '+W+' 62" aria-hidden="true">';
+  s+='<defs><clipPath id="ckc'+(++gid)+'"><rect x="'+x0+'" y="20" width="'+(x1-x0)+'" height="14" rx="7"/></clipPath></defs><g clip-path="url(#ckc'+gid+')">';
+  m.zones.forEach(z=>{const a=f(z[0]),b=f(z[1]);s+='<rect x="'+a+'" y="20" width="'+Math.max(0,b-a)+'" height="14" fill="'+z[2]+'"/>';});
+  s+="</g>";
+  m.zones.forEach(z=>{const a=f(z[0]),b=f(z[1]);if(b-a>24)s+='<text x="'+(a+b)/2+'" y="46" font-size="9" text-anchor="middle" fill="#6b645a">'+esc(z[3])+"</text>";});
+  if(m.target!=null){const t=f(m.target);s+='<line x1="'+t+'" x2="'+t+'" y1="16" y2="38" stroke="#2a2622" stroke-width="2" stroke-dasharray="3 2"/><text x="'+t+'" y="59" font-size="9" text-anchor="middle" font-weight="700" fill="#2a2622">'+esc(m.targetLabel||"目標")+"</text>";}
+  if(m.v!=null&&!isNaN(m.v)){const x=f(m.v);s+='<path d="M'+(x-7)+' 4h14l-7 11z" fill="#2a2622"/><circle cx="'+x+'" cy="27" r="5.5" fill="#fff" stroke="#2a2622" stroke-width="2.5"/>';}
+  return s+"</svg>";
+}
+/* the plate: fr = [vegetables, protein, grains]; side = extra items beside it */
+function plate(p){
+  const cx=128,cy=122,R=88;let s='<svg viewBox="0 0 360 250" aria-hidden="true">';
+  s+='<ellipse cx="'+cx+'" cy="'+(cy+6)+'" rx="104" ry="100" fill="#000" opacity=".06"/><circle cx="'+cx+'" cy="'+cy+'" r="102" fill="#fff" stroke="#ddd5c4" stroke-width="3"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(R+3)+'" fill="#fbf8f1" stroke="#ece5d6" stroke-width="2"/>';
+  const secs=[{k:"veg",f:p.fr[0],c:"#e2f2d6",l:"蔬菜"},{k:"pro",f:p.fr[1],c:"#fbe1d6",l:p.proLabel||"豆魚蛋肉"},{k:"grain",f:p.fr[2],c:"#f6e9cc",l:"全穀雜糧"}];
+  let a=-Math.PI/2;const P=(r,t)=>[cx+r*Math.cos(t),cy+r*Math.sin(t)];
+  const items=[];
+  secs.forEach(sc=>{const b=a+sc.f*Math.PI*2,[x0,y0]=P(R,a),[x1,y1]=P(R,b);
+    s+='<path d="M'+cx+" "+cy+"L"+x0.toFixed(1)+" "+y0.toFixed(1)+"A"+R+" "+R+" 0 "+(sc.f>.5?1:0)+" 1 "+x1.toFixed(1)+" "+y1.toFixed(1)+'Z" fill="'+sc.c+'" stroke="#fff" stroke-width="4"/>';
+    items.push({k:sc.k,a0:a,a1:b,l:sc.l,f:sc.f});a=b;});
+  const draw={
+    broc:(x,y)=>'<rect x="'+(x-3)+'" y="'+(y)+'" width="6" height="12" rx="2" fill="#8bbf5a"/><circle cx="'+(x-6)+'" cy="'+(y-2)+'" r="7" fill="#3f8f3a"/><circle cx="'+(x+6)+'" cy="'+(y-2)+'" r="7" fill="#3f8f3a"/><circle cx="'+x+'" cy="'+(y-8)+'" r="8" fill="#4ea845"/>',
+    leaf:(x,y)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="12" ry="6" fill="#74c25b" transform="rotate(-30 '+x+" "+y+')"/><path d="M'+(x-9)+" "+(y+5)+"L"+(x+9)+" "+(y-5)+'" stroke="#3f8a3a" stroke-width="1.4"/>',
+    carrot:(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="#f08a24"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="#f7b267"/>',
+    tomato:(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="7.5" fill="#e8463b"/><path d="M'+(x-3)+" "+(y-7)+"l3 2 3-2"+'" stroke="#3f8a3a" stroke-width="2" fill="none"/>',
+    fish:(x,y)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="20" ry="10" fill="#f4a582"/><path d="M'+(x+17)+" "+y+"l12-9v18z"+'" fill="#f08a6a"/><circle cx="'+(x-11)+'" cy="'+(y-2)+'" r="2" fill="'+INK+'"/><path d="M'+(x-3)+" "+(y-6)+"q4 6 0 12"+'" stroke="#e57b5c" stroke-width="1.6" fill="none"/>',
+    egg:(x,y)=>'<path d="M'+(x-13)+" "+y+"c0-9 7-12 13-11s14 3 13 11-6 10-13 10-13-2-13-10z"+'" fill="#fff" stroke="#eadfcf"/><circle cx="'+(x+1)+'" cy="'+(y+1)+'" r="5.5" fill="#f7c548"/>',
+    tofu:(x,y)=>'<rect x="'+(x-9)+'" y="'+(y-9)+'" width="18" height="18" rx="3" fill="#f3e3b5" stroke="#e2cf98"/><rect x="'+(x-9)+'" y="'+(y-9)+'" width="18" height="5" rx="2" fill="#faf0d0"/>',
+    rice:(x,y,big)=>{const r=big?27:20;let t='<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+r*.72+'" fill="#fffaf0" stroke="#e8dcc0" stroke-width="1.5"/>';for(let i=0;i<14;i++){const u=(i*137.5)%360*Math.PI/180,d=(i%5+1)/6*r*.75;t+='<ellipse cx="'+(x+Math.cos(u)*d).toFixed(1)+'" cy="'+(y+Math.sin(u)*d*.7).toFixed(1)+'" rx="2.6" ry="1.3" fill="#c79a5e" transform="rotate('+(i*40)+" "+(x+Math.cos(u)*d).toFixed(1)+" "+(y+Math.sin(u)*d*.7).toFixed(1)+')"/>';}return t;},
+    potato:(x,y)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="13" ry="8" fill="#b5524a" transform="rotate(20 '+x+" "+y+')"/><ellipse cx="'+x+'" cy="'+y+'" rx="9" ry="5" fill="#f2b75a" transform="rotate(20 '+x+" "+y+')"/>'
+  };
+  const at=(it,r,frac)=>{const t=it.a0+(it.a1-it.a0)*frac;return P(r,t).map(v=>+v.toFixed(1));};
+  items.forEach(it=>{
+    if(it.k==="veg"){const n=Math.max(4,Math.round(it.f*14)),kinds=["broc","leaf","carrot","broc","tomato","leaf","carrot"];
+      for(let i=0;i<n;i++){const [x,y]=at(it,i%2?62:36,(i+.5)/n);s+=draw[kinds[i%kinds.length]](x,y);}}
+    if(it.k==="pro"){const [x,y]=at(it,52,.5);s+=draw.fish(x,y);if(it.f>.2){const [a,b]=at(it,70,.2);s+=draw.egg(a,b);const [c,d]=at(it,30,.8);s+=draw.tofu(c,d);}else{const [c,d]=at(it,74,.75);s+=draw.tofu(c,d);}}
+    if(it.k==="grain"){const [x,y]=at(it,48,.5);s+=draw.rice(x,y,it.f>.28);if(it.f>.2){const [a,b]=at(it,74,.25);s+=draw.potato(a,b);}}
+    const [lx,ly]=at(it,R*.55,.5);
+    s+='<text x="'+lx+'" y="'+(ly+(it.k==="veg"?32:30))+'" font-size="13" font-weight="700" text-anchor="middle" fill="#2a2622" stroke="#fffdf8" stroke-width="4" paint-order="stroke">'+esc(it.l)+"</text>";
+  });
+  // beside the plate
+  const SIDE={
+    fruit:(x,y)=>'<circle cx="'+x+'" cy="'+(y+4)+'" r="18" fill="#e2493b"/><circle cx="'+(x-6)+'" cy="'+(y-2)+'" r="5" fill="#fff" opacity=".35"/><path d="M'+x+" "+(y-14)+"q2-8 6-10"+'" stroke="#6b4a2b" stroke-width="3" fill="none"/><ellipse cx="'+(x+9)+'" cy="'+(y-20)+'" rx="8" ry="4" fill="#5cae4a" transform="rotate(-25 '+(x+9)+" "+(y-20)+')"/><text x="'+x+'" y="'+(y+38)+'" font-size="12" text-anchor="middle" fill="#4a443c">水果 1 拳頭</text>',
+    milk:(x,y)=>'<path d="M'+(x-14)+" "+(y-22)+"h28l-3 40h-22z"+'" fill="#fff" stroke="#9aa8b5" stroke-width="2"/><path d="M'+(x-13)+" "+(y-12)+"h26l-2.3 29h-21.4z"+'" fill="#f1f4f8"/><text x="'+x+'" y="'+(y+5)+'" font-size="11" text-anchor="middle" font-weight="700" fill="#6c7d8c">奶</text><text x="'+x+'" y="'+(y+36)+'" font-size="12" text-anchor="middle" fill="#4a443c">低脂奶 1 杯</text>',
+    sun:(x,y)=>'<circle cx="'+x+'" cy="'+(y-4)+'" r="13" fill="#ffc83d"/><g stroke="#ffb000" stroke-width="3" stroke-linecap="round"><path d="M'+x+' '+(y-26)+'v5M'+x+' '+(y+13)+'v5M'+(x-22)+' '+(y-4)+'h5M'+(x+17)+' '+(y-4)+'h5M'+(x-15)+' '+(y-19)+'l3.5 3.5M'+(x+11.5)+' '+(y+7.5)+'l3.5 3.5M'+(x-15)+' '+(y+11)+'l3.5-3.5M'+(x+11.5)+' '+(y-15.5)+'l3.5-3.5"/></g><text x="'+x+'" y="'+(y+36)+'" font-size="12" text-anchor="middle" fill="#4a443c">曬太陽 15 分</text>',
+    water:(x,y)=>'<path d="M'+(x-14)+" "+(y-22)+"h28l-3 40h-22z"+'" fill="#fff" stroke="#7fb3cf" stroke-width="2"/><path d="M'+(x-12.6)+" "+(y-8)+"h25.2l-2 25.6h-21.2z"+'" fill="#bfe3f3"/><text x="'+x+'" y="'+(y+36)+'" font-size="12" text-anchor="middle" fill="#4a443c">白開水</text>',
+    salt:(x,y)=>'<g transform="translate('+(x-24)+" "+(y-30)+') scale(.8)">'+ICON.salt.replace(/<\/?svg[^>]*>/g,"")+'</g><text x="'+x+'" y="'+(y+36)+'" font-size="12" text-anchor="middle" fill="#b3261e" font-weight="700">少鹽</text>',
+    boba:(x,y)=>'<path d="M'+(x-14)+" "+(y-20)+"h28l-4 40h-20z"+'" fill="#e9d2b0" stroke="#a5835a" stroke-width="2"/><rect x="'+(x-15)+'" y="'+(y-24)+'" width="30" height="5" rx="2" fill="#a5835a"/><path d="M'+(x+3)+" "+(y-24)+"l5-14"+'" stroke="#e2493b" stroke-width="3"/><g fill="#4a3426"><circle cx="'+(x-6)+'" cy="'+(y+12)+'" r="3"/><circle cx="'+x+'" cy="'+(y+15)+'" r="3"/><circle cx="'+(x+6)+'" cy="'+(y+12)+'" r="3"/><circle cx="'+(x-2)+'" cy="'+(y+9)+'" r="3"/></g><circle cx="'+x+'" cy="'+y+'" r="25" fill="none" stroke="#e2493b" stroke-width="4"/><path d="M'+(x-17)+" "+(y-18)+"L"+(x+17)+" "+(y+18)+'" stroke="#e2493b" stroke-width="4"/><text x="'+x+'" y="'+(y+38)+'" font-size="12" text-anchor="middle" fill="#b3261e" font-weight="700">不喝含糖飲料</text>',
+    star:(x,y)=>{let pts="";for(let i=0;i<10;i++){const r=i%2?8:19,t=-Math.PI/2+i*Math.PI/5;pts+=(x+r*Math.cos(t)).toFixed(1)+","+(y+r*Math.sin(t)).toFixed(1)+" ";}
+      return '<polygon points="'+pts+'" fill="#f5d33c" stroke="#d9a90d" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="24" fill="none" stroke="#e2493b" stroke-width="4"/><path d="M'+(x-17)+" "+(y-17)+"L"+(x+17)+" "+(y+17)+'" stroke="#e2493b" stroke-width="4"/><text x="'+x+'" y="'+(y+38)+'" font-size="12" text-anchor="middle" fill="#b3261e" font-weight="700">不吃楊桃</text>';}
+  };
+  (p.side||[]).slice(0,3).forEach((k,i)=>{if(SIDE[k])s+=SIDE[k](300,40+i*84);});
+  return s+"</svg>";
+}
+function walker(){
+  return '<svg viewBox="0 0 260 120" aria-hidden="true"><rect x="0" y="96" width="260" height="24" rx="12" fill="#e2f2d6"/><path d="M10 104h240" stroke="#c6dfb3" stroke-width="3" stroke-dasharray="10 8"/>'+
+   '<circle cx="222" cy="26" r="14" fill="#ffc83d"/><g stroke="#ffb000" stroke-width="3" stroke-linecap="round"><path d="M222 4v5M222 43v5M200 26h5M239 26h5"/></g>'+
+   '<g transform="translate(70 6)"><circle cx="30" cy="16" r="11" fill="'+SK+'"/><path d="M19 13c2-9 20-10 23 0-6-3-15-3-23 0z" fill="#3b332b"/>'+
+   '<g stroke-linecap="round" fill="none"><path d="M29 28 25 60" stroke="#2f8f6b" stroke-width="10"/><path d="M28 34 14 48M28 34l15 10" stroke="#2f8f6b" stroke-width="6"/><path d="M25 60 12 86M25 60l16 24" stroke="#3b5d8a" stroke-width="8"/></g>'+
+   '<ellipse cx="9" cy="89" rx="8" ry="4" fill="#e2493b"/><ellipse cx="45" cy="87" rx="8" ry="4" fill="#e2493b"/><g stroke="#b9b1a4" stroke-width="3" stroke-linecap="round"><path d="M-16 34h-14M-12 48h-20M-16 62h-12"/></g></g>'+
+   '<g transform="translate(150 50)"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#2a2622" stroke-width="2.5"/><path d="M20 8v12l8 5" stroke="#2a2622" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="46" y="18" font-size="14" font-weight="700" fill="#2a2622">30 分</text><text x="46" y="35" font-size="12" fill="#6b645a">× 每週 5 天</text></g></svg>';
+}
+function calendar(dateStr){
+  const d=dateStr?new Date(dateStr+"T00:00:00"):null;
+  const m=d?(d.getMonth()+1)+" 月":"",day=d?d.getDate():"?",wd=d?"週"+"日一二三四五六"[d.getDay()]:"";
+  return '<svg viewBox="0 0 74 74" aria-hidden="true"><rect x="4" y="10" width="66" height="60" rx="9" fill="#fff" stroke="#2a2622" stroke-width="2.5"/><path d="M4 19a9 9 0 0 1 9-9h48a9 9 0 0 1 9 9v9H4z" fill="var(--a,#bb3f26)"/>'+
+   '<rect x="18" y="3" width="5" height="14" rx="2.5" fill="#2a2622"/><rect x="51" y="3" width="5" height="14" rx="2.5" fill="#2a2622"/><text x="37" y="25" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">'+m+'</text>'+
+   '<text x="37" y="54" font-size="24" text-anchor="middle" font-weight="700" fill="#2a2622">'+day+'</text><text x="37" y="66" font-size="9.5" text-anchor="middle" fill="#6b645a">'+wd+"</text></svg>";
+}
+/* small illustrated strips used by panels */
+const ART={
+  r722:()=>{let s='<svg class="ck-art" viewBox="0 0 300 70" aria-hidden="true">';for(let i=0;i<7;i++){const x=8+i*41;s+='<rect x="'+x+'" y="6" width="36" height="58" rx="6" fill="#fff" stroke="#d8cfbd" stroke-width="1.5"/><text x="'+(x+18)+'" y="19" font-size="10" text-anchor="middle" fill="#6b645a">第'+(i+1)+'天</text>'+
+     '<g transform="translate('+(x+3)+' 23) scale(.4)">'+ICON.sun.replace(/<\/?svg[^>]*>/g,"")+'</g><g transform="translate('+(x+17)+' 23) scale(.4)">'+ICON.moon.replace(/<\/?svg[^>]*>/g,"")+'</g>'+
+     '<text x="'+(x+18)+'" y="56" font-size="9" text-anchor="middle" fill="#2f8f6b" font-weight="700">×2 遍</text>';}return s+"</svg>";},
+  r1515:()=>'<svg class="ck-art" viewBox="0 0 300 74" aria-hidden="true"><g transform="translate(4 10) scale(.85)">'+ICON.candy.replace(/<\/?svg[^>]*>/g,"")+'</g><text x="30" y="70" font-size="11" text-anchor="middle" fill="#4a443c">吃 15 克糖</text>'+
+     '<path d="M64 34h30" stroke="#b9b1a4" stroke-width="3" marker-end="url(#ckar)"/><defs><marker id="ckar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#b9b1a4"/></marker></defs>'+
+     '<circle cx="128" cy="32" r="22" fill="#fff" stroke="#2a2622" stroke-width="2.5"/><path d="M128 18v14l9 6" stroke="#2a2622" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="128" y="70" font-size="11" text-anchor="middle" fill="#4a443c">等 15 分鐘</text>'+
+     '<path d="M158 34h30" stroke="#b9b1a4" stroke-width="3" marker-end="url(#ckar)"/><g transform="translate(196 4) scale(.95)">'+ICON.meter.replace(/<\/?svg[^>]*>/g,"")+'</g><text x="226" y="70" font-size="11" text-anchor="middle" fill="#4a443c">再量一次</text>'+
+     '<text x="286" y="40" font-size="22" text-anchor="middle" fill="#e2493b" font-weight="700">↺</text></svg>',
+  plate5:()=>'',
+};
+
+/* =========================================================
+   4. Form state, pulling from the page, rendering
+   ========================================================= */
+const today=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");};
+const addDays=(iso,n)=>{const t=new Date(iso+"T00:00:00");t.setDate(t.getDate()+n);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");};
+const pageVal=id=>{const e=$(id);if(!e)return "";return e.type==="checkbox"?e.checked:e.value;};
+let medsDirty=false,panelOn={};
+function readForm(){const v={name:$("ckName").value.trim(),date:$("ckDate").value,next:$("ckNext").value,doc:$("ckDoc").value.trim()};
+  (C.inputs||[]).forEach(f=>{const x=parseFloat($("ck_"+f.k).value);v[f.k]=isNaN(x)?null:x;});return v;}
+function freqOf(s){
+  let how=[];const t=[];
+  if(/\bTID\b|三餐/i.test(s)){how.push("每天 3 次");t.push("早","中","晚");}
+  else if(/\bBID\b|早晚/i.test(s)){how.push("每天 2 次");t.push("早","晚");}
+  else if(/\bHS\b|睡前/i.test(s)){how.push("睡前");t.push("睡前");}
+  else if(/\bQD\b|每天 ?1 ?次|每日一次/i.test(s)){how.push("每天 1 次");t.push(/早餐|早上/.test(s)?"早":"早");}
+  else if(/每週/.test(s)){how.push("每週 1 次，固定同一天");}
+  if(/早餐前/.test(s))how.push("早餐前");else if(/隨餐|飯後|餐後/.test(s))how.push("吃飯時或飯後");
+  return {how:how.join("，"),times:t};
+}
+function cleanName(s){
+  return s.replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/（[^）]*）|\([^)]*\)/g," ")
+    .replace(/^(改|再加|可同時加|加)\s*/,"").split(/[；。]/)[0]
+    .replace(/\b(QD|BID|TID|HS|qd|bid|tid|hs)\b/g,"").replace(/\s{2,}/g," ").trim();
+}
+function pull(){
+  const v0={};(C.inputs||[]).forEach(f=>{const x=pageVal(f.src);v0[f.k]=x;if(x!==""&&x!=null)$("ck_"+f.k).value=x;});
+  const m=C.meds?C.meds():{lines:[]};
+  const lines=(m.lines||[]).map(raw=>{if(raw.includes("｜"))return raw;const f=freqOf(raw),n=cleanName(raw);return n+(f.how?"｜"+f.how:"");}).filter(Boolean);
+  $("ckMeds").value=lines.join("\n");$("ckMeds").dataset.note=m.note||"";medsDirty=false;
+  const pans=allPanels(readForm(),lines.join("\n"));pans.forEach(p=>{panelOn[p.id]=typeof p.on==="function"?!!p.on(readForm(),lines.join("\n")):p.on!==false;});
+  drawChecks();render();
+}
+/* refresh: re-read meds (unless the doctor edited them) and redraw, keeping the panel choices; used by pages that change continuously (toolbox/soap) */
+function refresh(){
+  if(!medsDirty){const m=C.meds?C.meds():{lines:[]};
+    const lines=(m.lines||[]).map(raw=>{if(raw.includes("｜"))return raw;const f=freqOf(raw),n=cleanName(raw);return n+(f.how?"｜"+f.how:"");}).filter(Boolean);
+    $("ckMeds").value=lines.join("\n");$("ckMeds").dataset.note=m.note||"";}
+  drawChecks();render();
+}
+function allPanels(v,medTxt){
+  const list=[{id:"nums",label:"我的數字"},{id:"meds",label:"我的藥"}];
+  if(C.plate)list.push({id:"plate",label:"飲食餐盤"});
+  if(C.move!==false)list.push({id:"move",label:"運動"}); // a topic with no diet or exercise advice (skin) sets plate undefined and move:false
+  (C.panels?C.panels(v,medTxt):[]).forEach(p=>list.push(p));
+  list.push({id:"warn",label:"何時要馬上就醫"},{id:"next",label:"下次回診"});
+  return list;
+}
+function drawChecks(){const v=readForm();$("ckPanels").innerHTML=allPanels(v,$("ckMeds").value).map(p=>'<label><input type="checkbox" data-p="'+p.id+'"'+(panelOn[p.id]!==false?" checked":"")+">"+esc(p.label)+"</label>").join("");}
+function medList(){
+  const txt=$("ckMeds").value.trim();if(!txt)return [];
+  return txt.split(/\n+/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+    const [n,h]=l.split(/[｜|]/);const name=n.trim(),how=(h||"").trim()||freqOf(name).how;
+    const info=(C.medInfo||[]).find(r=>r[0].test(name))||[null,"",""];
+    let times=freqOf(how).times;if(!times.length)times=freqOf(name).times;
+    return {name,how,what:info[1],tip:info[2],times,color:PILLC[i%PILLC.length]};});
+}
+const TIMEICON={早:["sun","早上"],中:["noon","中午"],晚:["moon","晚上"],睡前:["bed","睡前"]};
+function render(){
+  const v=readForm(),meds=medList(),on=id=>panelOn[id]!==false,sheet=$("ckSheet");
+  const who=v.name?esc(v.name)+"的":"我的";
+  let h='<header class="ck-sh">'+(MASCOT[C.mascot]||MASCOT.leaf)()+'<div><h3>'+who+esc(C.sheetTitle)+'</h3><p>'+esc(v.date||today())+(v.doc?"　"+esc(v.doc):"")+"</p></div></header>";
+  if(on("nums")){const ns=C.numbers?C.numbers(v):[];if(ns.length)h+='<div class="ck-sec"><h4>'+ICON.check+'我的數字</h4><div class="ck-nums">'+ns.map(n=>'<div class="ck-num"><div class="ck-nl">'+esc(n.label)+'</div><div class="ck-nv">'+esc(n.value)+(n.unit?"<small>"+esc(n.unit)+"</small>":"")+"</div>"+(n.meter?meter(n.meter):"")+(n.text?"<p>"+n.text+"</p>":"")+"</div>").join("")+"</div></div>";}
+  if(on("meds")){const note=$("ckMeds").dataset.note;
+    h+='<div class="ck-sec"><h4>'+ICON.pills+'我的藥</h4>';
+    if(meds.length)h+='<ul class="ck-meds">'+meds.map(m=>'<li class="ck-med">'+pill(m.color)+'<div><b>'+esc(m.name)+"</b>"+(m.what?'<span class="ck-what">'+esc(m.what)+"</span>":"")+
+      (m.times.length?'<div class="ck-times">'+m.times.map(t=>'<span class="ck-time">'+ICON[TIMEICON[t][0]]+TIMEICON[t][1]+"</span>").join("")+"</div>":"")+
+      (m.how?'<p class="ck-how">'+esc(m.how)+"</p>":"")+(m.tip?'<p class="ck-tip">小提醒：'+esc(m.tip)+"</p>":"")+"</div></li>").join("")+"</ul>";
+    else h+='<p class="ck-note">'+esc(note||"目前沒有新的藥，照醫師說的生活習慣開始。")+"</p>";
+    if(meds.length)h+='<p style="font-size:13.5px;margin:6px 0 0;color:#6b645a">藥不要自己停或加量；有不舒服先打電話問或提早回診。</p>';
+    h+="</div>";}
+  const pl=C.plate?C.plate(v,$("ckMeds").value):null;
+  const showPlate=on("plate")&&pl,showMove=on("move")&&C.move!==false;
+  if(showPlate||showMove){h+='<div class="ck-two">';
+    if(showPlate)h+='<div class="ck-sec ck-plate"><h4>'+ICON.leaf+esc(pl.title||"每餐這樣吃")+'</h4>'+plate(pl)+'<div class="ck-legend"><span><i style="background:#9bd27e"></i>蔬菜 '+esc(pl.frLabel[0])+'</span><span><i style="background:#f4b49a"></i>'+esc(pl.proLabel||"豆魚蛋肉")+" "+esc(pl.frLabel[1])+'</span><span><i style="background:#e9cf8f"></i>全穀雜糧 '+esc(pl.frLabel[2])+"</span></div><ul>"+pl.tips.map(t=>"<li>"+t+"</li>").join("")+"</ul></div>";
+    if(showMove)h+='<div class="ck-sec ck-move"><h4>'+ICON.walk+'動一動</h4>'+walker()+"<ul>"+(C.move||[]).map(t=>"<li>"+t+"</li>").join("")+"</ul></div>";
+    h+="</div>";}
+  const pans=(C.panels?C.panels(v,$("ckMeds").value):[]).filter(p=>on(p.id));
+  if(pans.length)h+='<div class="ck-sec ck-pans">'+pans.map(p=>'<div class="ck-pan"><h5>'+(ICON[p.icon]||"")+esc(p.title||p.label)+"</h5>"+(p.art&&ART[p.art]?ART[p.art]():"")+(p.html||"")+(p.items?"<ul>"+p.items.map(t=>"<li>"+t+"</li>").join("")+"</ul>":"")+"</div>").join("")+"</div>";
+  if(on("warn")&&C.warn)h+='<div class="ck-sec ck-warn"><h5>'+ICON.warn+'這些情況，馬上就醫</h5><ul>'+C.warn.map(t=>"<li>"+t+"</li>").join("")+"</ul></div>";
+  if(on("next")){const nn=C.nextNote?C.nextNote(v,$("ckMeds").value):"";
+    h+='<div class="ck-sec ck-next">'+calendar(v.next)+'<div><b>下次回診：'+(v.next?esc(v.next.replace(/-/g,"/")):"請跟櫃台約時間")+"</b>"+(nn?'<p style="margin:2px 0">'+nn+"</p>":"")+(C.bring?'<p style="margin:2px 0;font-size:14px">記得帶：'+C.bring.map(esc).join("、")+"</p>":"")+"</div></div>";}
+  h+='<div class="ck-foot"><span>這張單張依醫師今天的評估產生；藥名與劑量以處方箋、藥袋為準。</span><span>ycjacademy 門診實務</span></div>';
+  sheet.innerHTML=h;
+}
+let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(render,120);};
+const form=document.querySelector(".ck-form");
+form.addEventListener("input",e=>{if(e.target.id==="ckMeds"){medsDirty=true;$("ckMeds").dataset.note="";}if(e.target.dataset.p){panelOn[e.target.dataset.p]=e.target.checked;}later();});
+form.addEventListener("change",e=>{if(e.target.dataset.p)panelOn[e.target.dataset.p]=e.target.checked;later();});
+$("ckPull").onclick=pull;
+$("ckDate").value=today();$("ckNext").value=addDays(today(),C.days||28);
+function onHandoutOpen(){if(!medsDirty)pull();}
+// printing: only the sheet; window.print is blocked inside the claude.ai preview
+const canPrint=!(/claude|anthropic/i.test(location.hostname)||/claude\.ai/.test(document.referrer)||[...(location.ancestorOrigins||[])].some(o=>/claude|anthropic/i.test(o)));
+if(!canPrint&&C.siteUrl){$("ckPrint").textContent="到網站版列印";$("ckPrintNote").innerHTML='預覽畫面不能列印，請開 <a href="'+esc(C.siteUrl)+'#handout" target="_blank" rel="noopener">網站版</a>。';}
+$("ckPrint").onclick=()=>{
+  if(!canPrint&&C.siteUrl){window.open(C.siteUrl+"#handout","_blank","noopener");return;}
+  render();let host=$("ckPrintHost");if(!host){host=document.createElement("div");host.id="ckPrintHost";document.body.appendChild(host);}
+  host.innerHTML="";host.appendChild($("ckSheet").cloneNode(true));document.body.classList.add("ck-printing");
+  try{window.print();}catch(e){}
+  setTimeout(()=>document.body.classList.remove("ck-printing"),400);
+};
+addEventListener("afterprint",()=>document.body.classList.remove("ck-printing"));
+pull();
+fromHash();
+window.CK={pull,refresh,render,reveal,setAll:all};
+})();
+</script>
+<!-- clinic-kit v1 end -->
+</body>
+</html>
