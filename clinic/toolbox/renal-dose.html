@@ -67,6 +67,20 @@ ul{padding-left:1.3em}
 li{margin:3px 0}
 footer{padding:22px 0 44px;font-size:13.5px;color:var(--mute)}
 footer ul{padding-left:1.2em}
+/* dialysis mode */
+.dial{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.dial>span{font-size:14px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:14px var(--body);padding:5px 12px;border:0;background:#fff;color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+#hdDays[hidden],#dayOther[hidden]{display:none}
+#dayOther{width:7em;font:15px var(--body);padding:5px 8px;border:1px solid var(--line);border-radius:5px}
+td.how{font-size:13.5px}
+td.how b{color:var(--accent)}
+.dnote{background:var(--accent-soft);border-left:4px solid var(--accent);padding:8px 12px;margin:10px 0 0;font-size:14px}
+.dnote[hidden]{display:none}
+body.dmode #slider{opacity:.35;pointer-events:none}
 @media (max-width:560px){header.top h1{font-size:27px}}
 /* phones: no sideways scrolling, each drug becomes a small card */
 @media (max-width:640px){
@@ -85,11 +99,11 @@ footer ul{padding-left:1.2em}
 <header class="top"><div class="wrap">
   <div class="crumb"><a href="../../">ycjacademy</a>／<a href="../">門診實務</a>／<a href="./">工具箱</a>／腎劑量</div>
   <h1>常見藥物腎劑量</h1>
-  <p>家醫門診常用藥，依 CrCl 或 eGFR 看要不要減量、停用。</p>
+  <p>家醫門診常用藥，依 CrCl 或 eGFR 看要不要減量、停用；洗腎病人看劑量和洗腎日怎麼吃。</p>
 </div></header>
 
 <main class="wrap">
-<div class="draft"><b>v0.1 草稿，最後核對 2026-11-14。</b>依美國 FDA 仿單、KDIGO 2024、Beers 2023 與常見藥物手冊整理，未逐項對照台灣仿單與院內處方集；同成分不同劑型（如緩釋劑）規定可能不同。校對前請勿當臨床依據。</div>
+<div class="draft"><b>v0.2 草稿，最後核對 2026-12-15（新增 ESRD 透析）。</b>依美國 FDA 仿單、KDIGO 2024、Beers 2023 與常見藥物手冊整理，未逐項對照台灣仿單與院內處方集；同成分不同劑型（如緩釋劑）規定可能不同。校對前請勿當臨床依據。</div>
 
 <section class="tool" aria-labelledby="calcH">
   <h2 id="calcH">先算腎功能</h2>
@@ -101,6 +115,12 @@ footer ul{padding-left:1.2em}
     <label class="num">Cr mg/dL<input type="number" id="cr" step="0.01" value="1.4" inputmode="decimal"></label>
   </div>
   <div class="res" id="res" role="group" aria-label="用哪一個數字查表"></div>
+  <div class="dial" role="group" aria-label="透析">
+    <span>透析（ESRD）</span>
+    <span class="seg" id="dmode"><button type="button" data-v="" aria-pressed="true">沒有</button><button type="button" data-v="hd" aria-pressed="false">血液透析 HD</button><button type="button" data-v="pd" aria-pressed="false">腹膜透析 PD</button></span>
+    <span class="seg" id="hdDays" hidden><button type="button" data-v="一、三、五" aria-pressed="true">一三五</button><button type="button" data-v="二、四、六" aria-pressed="false">二四六</button><button type="button" data-v="other" aria-pressed="false">其他</button></span>
+    <input id="dayOther" hidden placeholder="例：一、四">
+  </div>
   <p class="hint">點一個數字帶入下面的表。<b>仿單多用 Cockcroft-Gault CrCl</b>（DOAC 一定要用 CrCl）；老人、低體重時 CrCl 常比 eGFR 低很多，邊界值選較保守的那個。</p>
 </section>
 
@@ -110,12 +130,23 @@ footer ul{padding-left:1.2em}
   <input type="search" id="q" placeholder="搜尋藥名、商品名或中文（例：痛風、Lyrica、抗凝）" aria-label="搜尋藥物">
   <div class="chips" id="cats" role="group" aria-label="藥物類別"></div>
   <div class="row2"><label><input type="checkbox" id="onlyAdj">只看要調整或避免的</label></div>
+  <div class="dnote" id="dnote" hidden></div>
 </div>
 
 <div class="scroll"><table>
-  <thead><tr><th>藥物</th><th>一般劑量</th><th id="colV">腎功能 —</th><th>注意</th></tr></thead>
+  <thead><tr><th>藥物</th><th>一般劑量</th><th id="colV">腎功能 —</th><th id="colHow" hidden>怎麼吃（配合洗腎）</th><th>注意</th></tr></thead>
   <tbody id="tb"></tbody>
 </table></div>
+
+<h3>洗腎病人吃藥的時間</h3>
+<ul>
+  <li><b>會被洗掉的藥</b>（多數抗生素、抗病毒藥、gabapentin、levetiracetam、allopurinol 等）：洗腎日那一劑放到<b>洗腎結束後</b>吃，否則剛吃的藥會被洗掉。</li>
+  <li><b>每週三次的藥</b>（例如 atenolol、famciclovir、oseltamivir、fluconazole）：只在洗腎日、洗腎後吃。</li>
+  <li><b>降血壓藥</b>：洗腎中容易低血壓的人，洗腎日早上那一劑可延到洗腎後；洗腎前高血壓的人照常吃。和腎臟科的透析處方一起看。</li>
+  <li><b>磷結合劑</b>隨餐吃；<b>鐵劑、鈣片</b>和 levothyroxine、quinolone、tetracycline 間隔 2–4 小時。</li>
+  <li>腹膜透析：藥物移除少且連續，劑量大多同 CrCl &lt;10，不需配合時間；腹膜炎抗生素依腎臟科（腹腔給藥）。</li>
+  <li>透析病人新開 statin 沒有心血管益處（4D、AURORA）；已在用的可以續用。</li>
+</ul>
 
 <h3>不論劑量，CKD 病人先想到的</h3>
 <ul>
@@ -130,7 +161,8 @@ footer ul{padding-left:1.2em}
 <footer><div class="wrap">
   <p>主要來源</p>
   <ul>
-    <li>各藥美國 FDA 仿單（Renal impairment／Dosage and administration）。</li>
+    <li>各藥美國 FDA 仿單（Renal impairment／Dosage and administration／Hemodialysis）。</li>
+    <li>透析劑量與給藥時間：Lexicomp、Sanford Guide 腎劑量表；4D（NEJM 2005）、AURORA（NEJM 2009）。</li>
     <li>KDIGO 2024 CKD 指引；KDIGO 2022 糖尿病合併 CKD。</li>
     <li>American Geriatrics Society 2023 Beers Criteria：依腎功能應避免或減量的藥物。</li>
     <li>Cockcroft DW, Gault MH. Nephron 1976；CKD-EPI 2021（不分種族）。</li>
@@ -268,32 +300,138 @@ const D=[
  ['other','Zoledronic acid','aclasta 骨鬆','5 mg 每年',e=>e>=35?ok():['禁用','s'],'打前驗 Cr',true],
  ['other','Denosumab','prolia 骨鬆','60 mg 每半年',e=>e>=30?ok():['不調整；嚴重低血鈣風險','a'],'補鈣與維生素 D'],
 ];
+
+/* ---------- ESRD 血液透析：[劑量, flag, 服用時間]
+   服用時間：'n' 不受洗腎影響；'a' 洗腎日那一劑放到洗腎後；'o' 只在洗腎日洗腎後吃（每週三次）；
+   's' 每天照常、洗腎日洗腎後再補一劑；'x' 不用；其他字串直接顯示（{d} 換成洗腎日）。
+   依美國 FDA 仿單（hemodialysis 段落）、Lexicomp／Sanford 腎劑量整理。 */
+const HD={
+ 'Metformin':['禁用','s','x'],
+ 'Empagliflozin／dapagliflozin':['透析後停用（沒有降糖效果）','s','x'],
+ 'Sitagliptin':['25 mg qd','a','n'],
+ 'Linagliptin':['5 mg qd，不調整','','n'],
+ 'Vildagliptin':['50 mg qd（小心使用）','a','n'],
+ 'Saxagliptin':['2.5 mg qd','a','a'],
+ 'Alogliptin':['6.25 mg qd','a','n'],
+ 'Gliclazide MR':['避免（低血糖）','s','x'],
+ 'Glimepiride':['避免（低血糖）','s','x'],
+ 'Glibenclamide':['禁用','s','x'],
+ 'Repaglinide':['0.5 mg 餐前起，慢加','a','n'],
+ 'Acarbose':['避免','s','x'],
+ 'Pioglitazone':['不調整；水腫、心衰竭小心','a','n'],
+ 'GLP-1 RA':['不調整，經驗有限；腸胃副作用、脫水','a','每週針劑固定星期幾打，不必配合洗腎'],
+ '胰島素':['需求下降約 50%','a','洗腎日容易低血糖：洗腎前後各測一次血糖，必要時洗腎日減量'],
+ 'Enalapril':['2.5 mg qd 起','a','a'],
+ 'Lisinopril':['2.5 mg qd 起','a','a'],
+ 'Ramipril':['1.25 mg qd 起，上限 5 mg','a','a'],
+ 'ARB（losartan、valsartan 等）':['不調整；驗 K','','n'],
+ 'Atenolol':['每次洗腎後 25–50 mg','a','o'],
+ 'Bisoprolol':['2.5 mg qd 起，上限 10 mg','a','n'],
+ 'Hydrochlorothiazide':['無效，不用','s','x'],
+ 'Chlorthalidone':['無尿時無效','s','x'],
+ 'Spironolactone':['避免（高血鉀）','s','x'],
+ 'Finerenone':['不建議','s','x'],
+ 'Digoxin':['原則避免；必要時 0.0625 mg 每週 3 次，驗濃度','s','不會被洗掉：洗腎後不用補；洗腎後低鉀時毒性增加'],
+ 'Rosuvastatin':['5 mg 起，上限 10 mg；不新開','a','n'],
+ 'Atorvastatin':['不調整；不新開','','n'],
+ 'Fenofibrate':['避免','s','x'],
+ 'Apixaban（AF）':['5 mg bid（≥80 歲或 ≤60 kg 時 2.5 mg）；美國仿單允許，證據少','a','n'],
+ 'Rivaroxaban（AF）':['避免（美國仿單 15 mg qd 只依藥動資料）','s','x'],
+ 'Dabigatran（AF）':['禁用','s','x'],
+ 'Edoxaban（AF）':['避免','s','x'],
+ 'Enoxaparin（治療）':['避免，改用 heparin','s','x'],
+ 'Warfarin':['不調整；INR 較不穩、出血風險高','a','n'],
+ 'Acetaminophen':['不調整（≤3 g/日）','','n'],
+ 'NSAID（含 COX-2）':['避免（保留殘餘尿量）','s','x'],
+ 'Tramadol':['50 mg q12h，上限 200 mg/日','a','a'],
+ 'Morphine、codeine':['避免；改 hydromorphone 或 fentanyl 低劑量','s','x'],
+ 'Gabapentin':['100–300 mg，每次洗腎後吃','a','o'],
+ 'Pregabalin':['25–75 mg qd','a','每天照常吃；洗腎日（週{d}）洗腎後再補 1 劑（25–150 mg，依每天劑量）'],
+ 'Duloxetine':['避免','s','x'],
+ 'Baclofen':['避免（腦病變）','s','x'],
+ 'Allopurinol':['50 mg qd 起（或每次洗腎後 100 mg），慢加到尿酸目標','a','a'],
+ 'Febuxostat':['40 mg qd（資料有限）','a','n'],
+ 'Benzbromarone':['無效，不用','s','x'],
+ 'Colchicine':['預防：0.25–0.3 mg 每週 2 次；急性：單次 0.5 mg，2 週內不重複','a','不會被洗掉：洗腎後不用補'],
+ 'Amoxicillin':['250–500 mg q24h','a','a'],
+ 'Amoxicillin/clavulanate':['500/125 mg q24h','a','洗腎日（週{d}）：洗腎中與洗腎結束時各再加 1 劑（仿單）'],
+ 'Cephalexin':['250–500 mg q24h','a','a'],
+ 'Cefuroxime（口服）':['250–500 mg q48h','a','每次洗腎（週{d}）結束後再補 1 劑'],
+ 'Levofloxacin':['500 方案：首劑後 250 mg q48h；750 方案：首劑後 500 mg q48h','a','不會被洗掉：洗腎後不用補；和鈣片、磷結合劑間隔 2 小時'],
+ 'Ciprofloxacin':['250–500 mg q24h','a','a'],
+ 'Clarithromycin':['250 mg bid 或 500 mg qd','a','a'],
+ 'Azithromycin、doxycycline、metronidazole':['不調整','','metronidazole 會被洗掉：洗腎日那一劑放到洗腎後；其他不受影響'],
+ 'Nitrofurantoin':['禁用','s','x'],
+ 'TMP-SMX':['原則避免；必要時半量','s','a'],
+ 'Valacyclovir（帶狀疱疹）':['500 mg q24h','a','a'],
+ 'Acyclovir（帶狀疱疹）':['800 mg q12h','a','a'],
+ 'Famciclovir（帶狀疱疹）':['每次洗腎後 250 mg','a','o'],
+ 'Oseltamivir（治療）':['30 mg 立即，之後每次洗腎後 30 mg（共 5 天）','a','o'],
+ 'Fluconazole':['依適應症全劑量，每次洗腎後吃','a','o'],
+ 'Terbinafine':['不建議','s','x'],
+ 'Levetiracetam':['500–1000 mg qd','a','s'],
+ 'Memantine':['上限 5 mg bid（資料少）','a','n'],
+ 'Pramipexole（IR）':['避免','s','x'],
+ 'Paroxetine':['10 mg 起，上限 40 mg','a','n'],
+ 'Escitalopram、sertraline':['小心使用，慢加','a','n'],
+ 'Bupropion':['減量並延長間隔（資料少）','a','n'],
+ 'Varenicline':['0.5 mg qd','a','n'],
+ 'Lithium':['避免；必要時由精神科在洗腎後給、驗濃度','s','o'],
+ 'Famotidine':['10–20 mg qd','a','a'],
+ 'Metoclopramide':['半量','a','n'],
+ 'PPI':['不調整','','n'],
+ '氧化鎂（MgO）':['避免（高鎂）','s','x'],
+ '磷酸鹽灌腸、磷酸鈉清腸':['禁用','s','x'],
+ 'Cetirizine':['5 mg qd','a','n'],
+ 'Levocetirizine':['禁用','s','x'],
+ 'Fexofenadine':['60 mg qd','a','n'],
+ 'Solifenacin':['上限 5 mg（資料少）','a','n'],
+ 'Tolterodine':['不建議','s','x'],
+ 'Alendronate':['不建議','s','x'],
+ 'Zoledronic acid':['禁用','s','x'],
+ 'Denosumab':['不調整；嚴重低血鈣風險，與腎臟科討論','a','每半年一針，不必配合洗腎'],
+};
+const HOW={n:'不受洗腎影響，每天固定時間吃',a:'洗腎日（週{d}）那一劑放到<b>洗腎後</b>吃；非洗腎日照常',o:'只在洗腎日（週{d}）<b>洗腎結束後</b>吃',s:'每天照常吃；洗腎日（週{d}）<b>洗腎後再補 1 劑</b>',x:'—'};
 let cat='all';
+let DM='',DAYS='一、三、五';
 $('cats').innerHTML=CATS.map(c=>'<button type="button" class="chip" data-v="'+c[0]+'" aria-pressed="'+(c[0]==='all')+'">'+c[1]+'</button>').join('');
 $('cats').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.v;$('cats').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
 const norm=s=>s.toLowerCase().replace(/[\s\-–／/、,，()（）]/g,'');
 function render(){
-  const e=V;$('cur').textContent=e;$('curSrc').textContent=src?'（'+src+'）':'（手動）';$('colV').textContent='腎功能 '+e;
+  const e=V,dm=DM;document.body.classList.toggle('dmode',!!dm);
+  const lab=dm==='hd'?'血液透析':dm==='pd'?'腹膜透析':'腎功能 '+e;
+  $('cur').textContent=dm?(dm==='hd'?'HD':'PD'):e;$('curSrc').textContent=dm==='hd'?'（ESRD 血液透析，週'+DAYS+'）':dm==='pd'?'（ESRD 腹膜透析）':src?'（'+src+'）':'（手動）';
+  $('colV').textContent=lab;$('colHow').hidden=!dm;
+  $('dnote').hidden=!dm;$('dnote').innerHTML=dm==='hd'?'洗腎日：<b>週'+DAYS+'</b>。「怎麼吃」欄已經換成這幾天；會被洗掉的藥放到洗腎後吃。':dm==='pd'?'腹膜透析：劑量大多同 HD／CrCl &lt;10，藥物移除少，<b>不需要配合時間、也不用補劑</b>。':'';
   const q=norm($('q').value),only=$('onlyAdj').checked;
   let h='',last='',n=0;
   D.forEach(r=>{
     if(cat!=='all'&&r[0]!==cat)return;
     if(q&&!norm(r[1]+r[2]+r[5]+(CATS.find(c=>c[0]===r[0])||['',''])[1]).includes(q))return;
-    const [t,f]=r[4](e);if(only&&!f)return;
-    if(cat==='all'&&r[0]!==last){last=r[0];h+='<tr class="cat"><td colspan="4">'+CATS.find(c=>c[0]===r[0])[1]+'</td></tr>';}
+    let t,f,how='';
+    if(dm){const h=HD[r[1]];if(h){t=h[0];f=h[1];const k=h[2];how=dm==='pd'?(k==='x'?'—':'不需配合時間'):(HOW[k]||k).replace(/\{d\}/g,DAYS);}else{t='資料不足，查仿單';f='a';how='—';}}
+    else [t,f]=r[4](e);
+    if(only&&!f)return;
+    if(cat==='all'&&r[0]!==last){last=r[0];h+='<tr class="cat"><td colspan="'+(dm?5:4)+'">'+CATS.find(c=>c[0]===r[0])[1]+'</td></tr>';}
     n++;
-    h+='<tr class="'+(f==='s'?'s':'')+'"><th>'+r[1]+(r[6]?'<span class="pill" title="仿單以 Cockcroft-Gault CrCl 定義">CrCl</span>':'')+'</th><td data-l="一般">'+r[3]+'</td><td data-l="腎功能 '+e+'" class="v '+(f||'ok')+'">'+t+'</td>'+(r[5]?'<td data-l="注意">'+r[5]+'</td>':'<td></td>')+'</tr>';
+    h+='<tr class="'+(f==='s'?'s':'')+'"><th>'+r[1]+(r[6]?'<span class="pill" title="仿單以 Cockcroft-Gault CrCl 定義">CrCl</span>':'')+'</th><td data-l="一般">'+r[3]+'</td><td data-l="'+lab+'" class="v '+(f||'ok')+'">'+t+'</td>'+(dm?'<td data-l="怎麼吃" class="how">'+how+'</td>':'')+(r[5]?'<td data-l="注意">'+r[5]+'</td>':'<td></td>')+'</tr>';
   });
-  $('tb').innerHTML=h||'<tr><td colspan="4" class="empty">找不到符合的藥物。</td></tr>';
+  $('tb').innerHTML=h||'<tr><td colspan="'+(dm?5:4)+'" class="empty">找不到符合的藥物。</td></tr>';
 }
 ['age','sex','wt','ht','cr'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
 $('slider').addEventListener('input',()=>{V=+$('slider').value;src='';$('res').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));render();});
 $('q').addEventListener('input',render);$('onlyAdj').addEventListener('change',render);
-/* #45 in the URL sets the kidney function directly (e.g. linked from a topic page) */
-const hv=parseInt(location.hash.slice(1),10);
+function seg(id,v){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}
+function setDM(v){DM=v;seg('dmode',v);$('hdDays').hidden=v!=='hd';$('dayOther').hidden=!(v==='hd'&&$('hdDays').querySelector('[aria-pressed="true"]').dataset.v==='other');render();}
+$('dmode').querySelectorAll('button').forEach(b=>b.onclick=()=>setDM(b.dataset.v));
+$('hdDays').querySelectorAll('button').forEach(b=>b.onclick=()=>{seg('hdDays',b.dataset.v);const o=b.dataset.v==='other';$('dayOther').hidden=!o;DAYS=o?($('dayOther').value.trim()||'＿'):b.dataset.v;if(o)$('dayOther').focus();render();});
+$('dayOther').addEventListener('input',()=>{DAYS=$('dayOther').value.trim().replace(/[\s,，]+/g,'、')||'＿';render();});
+/* #45 in the URL sets the kidney function directly (e.g. linked from a topic page); #hd135、#hd246、#pd 開啟透析模式 */
+const hs=location.hash.slice(1),hv=parseInt(hs,10);
 calc();
+if(/^hd(135|246)?$/.test(hs)){if(hs==='hd246'){seg('hdDays','二、四、六');DAYS='二、四、六';}setDM('hd');}else if(hs==='pd')setDM('pd');
 if(hv>=5&&hv<=120){V=hv;src='';$('slider').value=hv;$('res').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));render();}
-window.__rd={count:D.length};
+window.__rd={count:D.length,hd:Object.keys(HD).length,missing:D.filter(r=>!HD[r[1]]).map(r=>r[1])};
 })();
 </script>
 </body>
