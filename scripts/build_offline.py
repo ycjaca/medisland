@@ -106,6 +106,10 @@ def main():
         if f.endswith(".html"):
             t = re.search(r"<title>([^<]*)", open(os.path.join(OUT, "clinic", "toolbox", f), encoding="utf-8").read())
             toc.append(("　工具箱｜" + (t.group(1) if t else f), "clinic/toolbox/" + f))
+    for f in sorted(os.listdir(os.path.join(OUT, "ebm"))):
+        if f.endswith(".html"):
+            t = re.search(r"<title>([^<]*)", open(os.path.join(OUT, "ebm", f), encoding="utf-8").read())
+            toc.append(("EBM｜" + (t.group(1) if t else f), "ebm/" + f))
     li = "\n".join('<li><a href="%s">%s</a></li>' % (h, n) for n, h in toc)
     open(os.path.join(OUT, "目錄.html"), "w", encoding="utf-8").write(
         '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'

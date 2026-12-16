@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安眠藥會害人失智嗎？EBM 報告</title>
+<meta name="claude:search" content="A desktop-first scroll-driven EBM presentation in Traditional Chinese on whether sedative-hypnotics cause dementia in a 72-year-old with insomnia, whether hypnotics protect against cardiovascular events, and dependence risk by drug class; with PICO, PubMed search, forest plots, journal-club cards, speaker notes and a translucent side navigation rail.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#0a1230;--bg2:#111c48;--ink:#eef3ff;--mute:#a4b3da;--line:#2c3c78;--teal:#3fd6c6;--coral:#ff6f61;--sky:#8fd3ff;--yel:#f2c94c;--card:rgba(17,28,72,.72);--glass:rgba(28,40,92,.38);--gl:rgba(255,255,255,.14);--rail:96px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;font-size:clamp(15px,.62vw + 8px,21px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans TC","PingFang TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.bgglow{position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 50vh at 85% 10%,rgba(143,211,255,.10),transparent 70%),radial-gradient(50vw 50vh at 5% 90%,rgba(180,140,255,.09),transparent 70%),var(--bg)}
+h1,h2,h3{font-weight:900;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+a{color:var(--sky)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.c{color:var(--coral);font-weight:700}
+.tag{display:inline-block;font-size:.8rem;color:var(--mute);border:1px solid var(--gl);background:rgba(255,255,255,.05);border-radius:999px;padding:2px 12px;margin-bottom:12px;letter-spacing:.04em}
+.src{font-size:.72rem;color:var(--mute);margin-top:14px;opacity:.85}
+.tw{max-width:1280px;overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:12px}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;max-width:1280px;align-items:start}
+.band,.hero,.step{scroll-snap-align:start}
+.band{border-top:1px solid rgba(255,255,255,.06)}
+.slide{min-height:100vh;display:flex;align-items:center;padding:5vh calc(var(--rail) + 40px) 5vh 5vw}
+.slide>.in{width:100%;max-width:1320px;margin:0 auto}
+.ev{background:transparent}
+.slide h2,.ev h2{font-size:clamp(28px,2.35vw,48px);max-width:none}
+.jc.slide{display:block;padding-top:6vh}
+.jc.slide>*{max-width:1320px;margin-left:auto;margin-right:auto}
+.jc.slide .two{max-width:1320px}
+.pv.slide,.pc.slide{display:block;padding-top:7vh}
+.pv.slide>*,.pc.slide>*{max-width:1320px;margin-left:auto;margin-right:auto}
+
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:4vw;padding:6vh calc(var(--rail) + 40px) 6vh 6vw}
+.hero h1{font-size:clamp(48px,5.6vw,108px);line-height:1.05;margin:.1em 0 .35em}
+.hero .kicker{color:var(--teal);font-weight:700;letter-spacing:.12em;margin:0}
+.hero .sub{font-size:clamp(18px,1.45vw,28px);color:var(--mute);max-width:30em;margin:0 0 28px}
+.hint{display:flex;flex-wrap:wrap;gap:10px 18px;color:var(--mute);font-size:.85rem}
+.hint kbd{border:1px solid var(--gl);background:rgba(255,255,255,.06);border-radius:7px;padding:1px 8px;font:inherit;color:var(--ink)}
+.hero-art svg{width:100%;max-height:70vh}
+.clock{fill:rgba(255,255,255,.04);stroke:rgba(143,211,255,.5);stroke-width:3}
+.hand{stroke-linecap:round}.hand.h{stroke:#eef3ff;stroke-width:9;transform:rotate(-90deg) rotate(90deg)}
+.hand.h{transform:rotate(0deg)}
+.hand.m{stroke:#eef3ff;stroke-width:6}
+.hand.s{stroke:#ff6f61;stroke-width:2.5;animation:sec 60s steps(60) infinite;transform-origin:0 0}
+@keyframes sec{to{transform:rotate(360deg)}}
+.zz{fill:var(--sky);font-weight:900;font-size:40px;opacity:0;animation:zz 3.6s ease-in-out infinite}
+.z2{font-size:30px;animation-delay:.6s}.z3{font-size:22px;animation-delay:1.2s}
+@keyframes zz{0%{opacity:0;transform:translateY(10px)}30%{opacity:.9}80%{opacity:0;transform:translateY(-24px)}100%{opacity:0}}
+#stars circle{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+
+/* scrolly */
+.scrolly{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 3vw;padding:0 calc(var(--rail) + 40px) 0 4vw;border-top:1px solid rgba(255,255,255,.06)}
+.stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;padding:4vh 0}
+.stage svg{width:100%;height:100%;max-height:86vh}
+.step{min-height:100vh;display:flex;align-items:center}
+.card{background:var(--card);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--gl);border-radius:22px;padding:28px 30px;max-width:32em;opacity:.35;transition:opacity .5s,transform .5s;transform:translateY(12px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.step.on .card{opacity:1;transform:none}
+.card h2{font-size:clamp(26px,2.1vw,40px)}
+.card p{margin:.5em 0}
+.card .ana{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 14px;color:var(--mute)}
+ol.fix{padding-left:1.3em;margin:.4em 0}ol.fix li{margin:.35em 0}
+#svg [data-sc]{opacity:0;transition:opacity .6s;pointer-events:none}
+#svg [data-sc].vis{opacity:1}
+#svg .st{fill:var(--mute);font-size:22px}
+#svg .lb{fill:var(--ink);font-size:22px;font-weight:700}
+#svg .lb.dk{fill:#0a1230}
+#svg .sm{fill:var(--mute);font-size:18px}
+#svg .sm .em{fill:var(--coral);font-weight:900}
+#svg .vs{fill:var(--yel);font-size:34px;font-weight:900}
+#svg .tk line{stroke:#a4b3da;stroke-width:2}#svg .tk text{fill:var(--mute);font-size:17px;text-anchor:middle}
+#svg .fx rect{fill:rgba(255,255,255,.04);stroke:var(--c);stroke-width:2.5}
+#svg .vis .grow{animation:grow 1.4s ease-out both;transform-origin:100px 0}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#svg .vis .fadein{animation:fi .6s ease-out both}
+#svg .vis .d1{animation-delay:.9s}#svg .vis .d2{animation-delay:1.5s}#svg .vis .d3{animation-delay:2.1s}#svg .vis .d4{animation-delay:2.7s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#svg .fadein{opacity:0}
+
+/* rail */
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:30;width:62px;padding:14px 0 12px;border-radius:31px;background:var(--glass);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--gl);box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);opacity:.62;transition:opacity .35s,width .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;align-items:stretch;gap:10px;overflow:hidden}
+.rail:hover,.rail.show,.rail:focus-within{opacity:1;width:176px}
+.rtop{text-align:right;padding:0 20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rtop b{font-size:1.1rem}.rtop span{color:var(--mute);font-size:.75rem}.rtop i{font-style:normal}
+.rtrack{position:relative;height:56vh;cursor:pointer;touch-action:none;margin:4px 0}
+.rline{position:absolute;right:30px;top:0;bottom:0;width:3px;border-radius:2px;background:rgba(255,255,255,.12)}
+.rfill{position:absolute;left:0;top:0;width:100%;border-radius:2px;background:linear-gradient(var(--sky),var(--teal));height:0;transition:height .3s}
+#rch button{position:absolute;right:27px;transform:translateY(-50%);display:flex;align-items:center;gap:10px;border:0;background:none;padding:2px 0;cursor:pointer;white-space:nowrap;color:var(--mute);font-size:.78rem}
+#rch button span{opacity:0;transition:opacity .25s;letter-spacing:.02em}
+.rail:hover #rch button span,.rail.show #rch button span,.rail:focus-within #rch button span{opacity:1}
+#rch button i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);transition:all .25s;flex:none}
+#rch button.done i{background:var(--sky)}
+#rch button.on{color:var(--ink);font-weight:700}
+#rch button.on i{width:15px;height:15px;margin-right:-3px;background:var(--teal);box-shadow:0 0 0 4px rgba(63,214,198,.22)}
+#rch button:hover{color:var(--ink)}
+.rknob{position:absolute;right:26px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 12px rgba(143,211,255,.9);transform:translateY(-50%);transition:top .3s;pointer-events:none}
+.rbtns{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding:0 9px}
+.rbtns button{width:44px;height:36px;border-radius:18px;border:1px solid var(--gl);background:rgba(255,255,255,.06);cursor:pointer;transition:background .2s;display:grid;place-items:center;padding:0}
+.rbtns svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rbtns button:hover{background:rgba(255,255,255,.16)}
+.rbtns button[aria-pressed=true]{background:rgba(63,214,198,.25);border-color:var(--teal)}
+.pill{position:fixed;right:96px;z-index:31;transform:translateY(-50%);padding:6px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--gl);font-size:.85rem;font-weight:700;opacity:0;transition:opacity .4s,top .3s;pointer-events:none;white-space:nowrap}
+.pill.on{opacity:1}
+.notes{position:fixed;left:20px;bottom:20px;z-index:29;width:min(560px,calc(100% - 140px));background:rgba(13,22,64,.6);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--gl);border-radius:20px;padding:16px 20px;font-size:.88rem;line-height:1.75;display:none;max-height:46vh;overflow:auto;box-shadow:0 16px 50px rgba(0,0,0,.4);white-space:pre-line}
+.notes.open{display:block}
+.notes b{color:var(--teal);font-size:.75rem;display:block;margin-bottom:4px;white-space:normal}
+@media(max-width:900px){.hero,.scrolly{grid-template-columns:minmax(0,1fr)}.stage{height:50vh;top:0;z-index:1}.slide,.hero,.scrolly{padding-right:80px}}
+</style>
+<style>
+.pch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:6px}
+.pch h2{margin:0}
+.pcn{display:inline-block;border:2px solid var(--teal);color:var(--teal);border-radius:999px;padding:3px 14px;font-weight:900;font-size:18px;white-space:nowrap}
+.pico5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:1200px;margin:14px 0 10px}
+.pico5 div{border-radius:12px;padding:12px 14px;background:#111c48;border-top:5px solid var(--c);display:flex;gap:10px;align-items:flex-start}
+.pico5 i{font-style:normal;font-size:34px;font-weight:900;line-height:1;color:var(--c)}
+.pico5 span{font-size:16px;line-height:1.5}
+.pcmeta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);margin:0 0 16px;font-size:15px}
+.pcs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;max-width:1200px;align-items:start}
+.pcs pre{margin:0;white-space:pre-wrap;font-size:14px;line-height:1.55;background:#060c24;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:#cfe0ff}
+.pcs pre b{color:var(--teal)}
+.fun{width:100%;max-width:560px;height:auto;display:block}
+.fun .fs{fill:var(--mute);font-size:15px}.fun .fl2{fill:var(--ink);font-size:17px;font-weight:700}.fun .fn{font-size:22px;font-weight:900}.fun .fb{fill:#0a1230;font-size:18px;font-weight:900}
+/* waffle removed */.wgrid2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.waf2{width:100%;max-width:520px;height:auto}
+.waf2 rect{transition:opacity .2s}.waf2.dim rect{opacity:.15}.waf2.dim rect.hi{opacity:1}
+.leg2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:4px 12px;font-size:15px}
+.leg2 li{display:flex;align-items:center;gap:8px;cursor:default;padding:2px 4px;border-radius:6px}
+.leg2 li:hover{background:#16245a}
+.leg2 i{width:14px;height:14px;border-radius:3px;flex:none}
+.leg2 b{min-width:2em;text-align:right}
+.vcard{border-radius:16px;padding:18px 20px;background:var(--bg2);border:2px solid var(--coral);margin-bottom:14px}
+.vcard .vb{display:inline-block;background:var(--coral);color:#0a1230;font-weight:900;font-size:22px;border-radius:10px;padding:4px 14px}
+.vcard .meter{display:flex;align-items:center;gap:6px;margin:12px 0 6px;color:var(--mute)}
+.vcard .meter i{width:28px;height:12px;border-radius:3px;background:#2c3c78}.vcard .meter i.on{background:var(--yel)}
+.vcard .meter b{color:var(--yel);margin-left:6px}
+.vcard ul{margin:.3em 0 0;padding-left:1.2em}
+@media(max-width:600px){.pcs pre{white-space:pre;overflow-x:auto;font-size:12px}}
+@media(max-width:900px){.pico5{grid-template-columns:repeat(2,minmax(0,1fr))}.pcs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;max-width:1200px;margin:8px 0 20px}
+.pk div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg2)}
+.pk b{display:block;font-size:19px;margin-bottom:4px}
+.pico4{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;max-width:1200px;margin:14px 0}
+.pico4 div{border-radius:12px;padding:12px 14px;background:#111c48;border-top:5px solid var(--c)}
+.pico4 i{font-style:normal;font-size:34px;font-weight:900;color:var(--c);margin-right:8px}
+.qry{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:14px;max-width:1200px}
+.qry pre{margin:0;white-space:pre-wrap;font-size:14px;line-height:1.55;background:#060c24;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:#cfe0ff}
+.qry pre b{color:var(--teal)}
+tr.gr td{background:#16245a;color:var(--sky);font-weight:700;padding-top:12px}
+.fp{width:100%;max-width:1000px;height:auto;display:block}
+.fp .fl{fill:var(--ink);font-size:21px;font-weight:700}.fp .fs{fill:var(--mute);font-size:16px}.fp .ax{fill:var(--mute);font-size:16px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:10px;max-width:1200px;counter-reset:w}
+.tl div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2);position:relative}
+.tl div::before{counter-increment:w;content:"第 " counter(w) " 週";display:block;color:var(--teal);font-weight:700;font-size:14px}
+.tl b{display:block;font-size:18px;margin:2px 0 4px}
+.tl p{margin:0;font-size:15px;color:var(--mute)}
+.ty{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:12px;max-width:1200px}
+.ty div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg2)}
+.ty h3{font-size:20px;margin:0 0 2px}.ty .f{color:var(--mute);font-size:14px;margin:0 0 8px}
+.ty .big{font-size:26px;font-weight:900;color:var(--teal);line-height:1.2}
+.ty ul{margin:.4em 0 0;padding-left:1.1em;font-size:15px}
+.ty .m{float:right;color:var(--yel);letter-spacing:2px;font-size:15px}
+.ladder{display:grid;gap:10px;max-width:1200px}
+.ladder div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;align-items:start;border-radius:12px;padding:14px 16px;background:var(--bg2);border-left:6px solid var(--c)}
+.ladder b{font-size:20px;color:var(--c)}
+.ladder ul{margin:0;padding-left:1.1em}
+@media(max-width:600px){.ladder div{grid-template-columns:minmax(0,1fr)}}
+</style><style>
+.h3s{font-size:22px;margin:18px 0 8px}
+.apr td.ap span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#0a1230;font-weight:900;font-size:18px}
+.concl{background:#16245a;border-left:5px solid var(--yel);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.p100{width:100%;max-width:240px;height:auto}
+.pp{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.pp .fs,.p100 .fs{fill:var(--mute);font-size:15px}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1200px;margin:10px 0 18px}
+.chain>div{border-radius:14px;padding:16px;background:var(--bg2);border-top:6px solid var(--c);position:relative}
+.chain .role{font-size:14px;font-weight:900;color:var(--c);letter-spacing:.05em}
+.chain h3{font-size:21px;margin:4px 0 6px}
+.chain .q{font-size:15px;color:var(--mute);margin:0 0 8px}
+.chain .gap{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}
+.chain .gap b{color:var(--coral)}
+.chain>div:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:44%;font-size:26px;color:var(--yel);font-weight:900}
+.bigk{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.bigk div{background:#16245a;border-radius:12px;padding:10px 14px;min-width:8.5em}
+.bigk b{display:block;font-size:30px;font-weight:900;color:var(--teal);line-height:1.15}
+.bigk span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.chain{grid-template-columns:minmax(0,1fr)}.chain>div:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-26px}}
+
+.strip{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.strip div{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:4.6em}
+.strip i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-style:normal;font-weight:900;font-size:22px;color:#0a1230}
+.strip span{font-size:14px;color:var(--mute)}
+.strip em{font-style:normal;font-size:15px;font-weight:700;color:var(--ink);align-self:center;margin-left:6px}
+.one{font-size:20px;font-weight:800;margin:14px 0 0;padding:10px 16px;border-radius:10px;background:#16245a;border-left:6px solid var(--yel)}
+.cov{width:100%;max-width:820px;height:auto;display:block;margin-top:6px}
+.cov .fs{fill:var(--mute);font-size:15px}.cov .fl2{fill:var(--ink);font-size:17px;font-weight:700}
+</style>
+<style>
+.jc{max-width:1200px}
+.jc .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.jc .ttl{font-size:17px;font-style:italic;color:var(--mute);margin:2px 0 10px}
+.jc .kq{border-left:4px solid var(--sky);background:#111c48;padding:10px 14px;border-radius:6px;font-style:italic;margin:0 0 14px}
+.jc .lab{font-size:12px;letter-spacing:.1em;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:4px;margin:14px 0 8px;font-weight:700}
+.jc .dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jc .dg div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px}
+.jc .dg b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.jc .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.jc .st div{background:#16245a;border-radius:8px;padding:8px;text-align:center}
+.jc .st b{display:block;font-size:26px;font-weight:900;color:var(--teal)}
+.jc .st span{font-size:13px;color:var(--mute)}
+.jc .hl{border-radius:10px;padding:10px 14px;margin:0 0 10px;border:2px solid var(--c);background:#111c48}
+.jc .hl b{font-size:30px;font-weight:900;color:var(--c);margin-right:10px}
+.jc table{width:100%;border-collapse:collapse;font-size:15px}
+.jc th{background:#16245a;color:var(--sky);text-align:left;padding:6px 8px}
+.jc td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.jc .g{color:var(--teal);font-weight:700}.jc .x{color:var(--coral);font-weight:700}
+.jc .pb{font-size:12px;border-radius:999px;padding:1px 8px;background:#2c3c78}.jc .pb.s{background:var(--teal);color:#0a1230}
+.jc ul.lim{list-style:none;padding:0;margin:0}
+.jc ul.lim li{padding-left:28px;position:relative;margin:4px 0;font-size:15px}
+.jc ul.lim li::before{content:"!";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--coral);color:#0a1230;font-weight:900;text-align:center;line-height:20px;font-size:13px}
+.jc .tk{background:#0d2b45;border:1px solid var(--sky);border-radius:10px;padding:10px 14px;margin-top:12px;font-weight:700}
+@media(max-width:700px){.jc .dg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>/* overrides after widget CSS */
+.pico5 div,.pk div,.chain>div,.jc .dg div,.vcard{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1)}
+.pico5 div{backdrop-filter:blur(8px)}
+.pico5 span{font-size:.95rem}
+.pcs pre{background:rgba(4,8,28,.7);font-size:.78rem}
+.cq{font-size:1.15rem;font-weight:700;margin:4px 0 10px;padding:10px 16px;border-left:5px solid var(--teal);background:rgba(63,214,198,.07);border-radius:10px;max-width:1280px}
+.one{font-size:1.05rem;font-weight:700;margin:20px 0 0;padding:12px 18px;border-radius:14px;background:rgba(242,201,76,.08);border:1px solid rgba(242,201,76,.35);border-left:6px solid var(--yel)}
+.one.sm{font-size:.92rem;margin-top:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw;align-items:start}
+.grid2.mid{align-items:center}
+.fp .fv{font-size:18px;font-weight:800}
+.fp .fl{font-size:20px}.fp .fs{font-size:15px}
+.fpw{max-width:1180px}
+/* case */
+.pt{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.pt .av{width:76px;height:76px;border-radius:50%;background:rgba(143,211,255,.12);border:1px solid var(--gl);display:grid;place-items:center}
+.pt .av svg{width:62px}
+.pt b{display:block;font-size:1.3rem}.pt span{color:var(--mute)}
+ul.tl2{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ul.tl2 li{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;position:relative;padding-left:30px;color:var(--mute);font-size:.9rem}
+ul.tl2 i{position:absolute;left:12px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ul.tl2 b{color:var(--ink);font-size:1.05rem}
+blockquote.q{margin:0;padding:16px 20px;border-radius:16px;background:rgba(143,211,255,.07);border-left:5px solid var(--sky);font-size:1.05rem;line-height:1.7}
+.worry{display:grid;gap:12px}
+.worry div{border-radius:18px;padding:16px 20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-left:7px solid var(--c);display:grid;grid-template-columns:auto 1fr;column-gap:14px}
+.worry em{grid-row:span 2;font-style:normal;color:var(--c);font-weight:900;font-size:.85rem;writing-mode:vertical-rl;letter-spacing:.1em}
+.worry b{font-size:1.35rem}.worry span{color:var(--mute);font-size:.88rem}
+.assume{margin-top:14px;border:1px dashed rgba(242,201,76,.5);border-radius:14px;padding:10px 14px;color:var(--mute);font-size:.88rem}
+.assume b{color:var(--yel);margin-right:10px}
+/* old */
+.study{border-radius:16px;padding:12px 16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.study em{display:block;font-style:normal;font-size:.75rem;color:var(--teal);letter-spacing:.06em}
+.study b{display:block;font-size:1.1rem}.study span{color:var(--mute);font-size:.86rem}
+.bigk div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.bigk b{font-size:2rem}
+.media{display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(255,111,97,.12);border:1px solid rgba(255,111,97,.4);font-weight:700}
+.fun{max-width:640px}
+/* chain */
+.chain{max-width:1320px}
+.chain .bigk div{min-width:0;padding:8px 10px}.chain .bigk b{font-size:1.5rem}
+.cov{max-width:860px}
+/* VA dose */
+.dose{display:flex;gap:22px;align-items:flex-end;height:240px;margin-top:16px;padding:0 10px;border-bottom:2px solid var(--line)}
+.dose div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.dose div::before{content:"";width:70%;height:var(--h);background:linear-gradient(var(--yel),rgba(242,201,76,.35));border-radius:12px 12px 0 0;order:2}
+.dose b{order:1;font-size:1.8rem;color:var(--yel)}
+.dose span{position:absolute;bottom:-30px;color:var(--mute);font-size:.88rem}
+ul.big{font-size:1.15rem;line-height:1.8;padding-left:1.2em}
+ul.big li{margin:.35em 0}
+.mrd{width:100%}.mrd .gbox{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.2)}
+.mrd .fl2{fill:var(--ink);font-size:21px;font-weight:700}.mrd .fs{fill:var(--mute);font-size:15px}
+/* verdict */
+.vcard.vt{border-color:var(--teal)}.vcard.vt .vb{background:var(--teal)}
+.vcard.vx{border-color:var(--coral)}
+.vcard ul{font-size:1rem;line-height:1.7}
+table.ap3{width:100%;border-collapse:collapse;font-size:.92rem}
+table.ap3 th{background:rgba(143,211,255,.1);color:var(--sky);text-align:left;padding:8px 12px}
+table.ap3 td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ok{color:var(--teal);font-weight:800}.bad{color:var(--coral);font-weight:800}.pt2{color:var(--yel);font-weight:800}
+td.ck{text-align:center;font-size:1.15rem}
+.scale{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pan{border-radius:18px;padding:16px 18px;border:2px solid}
+.pan.l{border-color:var(--teal);background:rgba(63,214,198,.07)}.pan.r{border-color:var(--coral);background:rgba(255,111,97,.07)}
+.pan b{font-size:1.2rem}.pan.l b{color:var(--teal)}.pan.r b{color:var(--coral)}
+.pan ul{padding-left:1.1em;margin:.4em 0 0;font-size:1rem}
+/* kpi */
+.kpi{border-radius:22px;padding:24px 28px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-top:6px solid var(--c)}
+.kpi em{display:block;font-style:normal;color:var(--mute);font-size:.85rem}
+.kpi b{display:block;font-size:clamp(48px,4.6vw,90px);font-weight:900;color:var(--c);line-height:1.1;margin:6px 0}
+.kpi span{display:block;font-size:1.1rem;font-weight:700}
+.kpi small{display:block;color:var(--mute);margin-top:8px;font-size:.82rem}
+.sm2{color:var(--mute);font-size:.85rem;margin:8px 0 0}
+.del{border-radius:14px;padding:12px 16px;background:rgba(255,111,97,.08);border:1px dashed rgba(255,111,97,.6);color:#ffb3aa;font-size:.9rem;margin-top:14px}
+.del.big2{font-size:1rem}.del.big2 b{display:block;color:var(--coral);margin-bottom:6px;font-size:1.1rem}
+.del ul{margin:0;padding-left:1.2em;line-height:1.9}
+/* dependence */
+.vs2{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:stretch;max-width:1200px}
+.vs2>div:not(.mid2){border-radius:22px;padding:22px 26px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-top:6px solid var(--c)}
+.vs2 em{display:block;font-style:normal;color:var(--c);font-weight:700;font-size:.85rem;letter-spacing:.04em}
+.vs2 b{display:block;font-size:1.7rem;margin:4px 0 6px}
+.vs2 ul{padding-left:1.1em;margin:0;line-height:1.9;font-size:1.02rem}
+.mid2{align-self:center;font-size:3.4rem;font-weight:900;color:var(--mute)}
+table.dept{width:100%;border-collapse:collapse;font-size:.88rem}
+table.dept th{background:rgba(143,211,255,.1);color:var(--sky);text-align:left;padding:10px 12px;white-space:nowrap}
+table.dept td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+table.dept tr.hi td{background:rgba(63,214,198,.07)}
+table.dept td:first-child b{font-size:1rem}
+.mtr{display:flex;gap:3px;margin-bottom:4px}.mtr i{width:14px;height:8px;border-radius:3px;background:rgba(255,255,255,.14)}
+.mtr i.on{background:var(--coral)}
+.steps4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;max-width:1280px;margin-top:10px}
+.steps4 div{border-radius:22px;padding:22px 16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);text-align:center;border-bottom:5px solid var(--c)}
+.steps4 b{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;background:var(--c);color:#0a1230;font-size:1.3rem}
+.steps4 span{font-size:1.02rem;line-height:1.5}
+/* bottom line */
+.bl{background:linear-gradient(180deg,rgba(13,26,82,.65),rgba(10,18,48,0))}
+.bth{font-size:clamp(34px,3.4vw,60px)!important}
+.bl blockquote{margin:0 0 26px;font-size:clamp(20px,1.65vw,32px);font-weight:700;line-height:1.6;border-left:7px solid var(--teal);padding:4px 0 4px 26px}
+.bl blockquote b{color:var(--teal)}
+.ans3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ans3 div{border-radius:20px;padding:18px 22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-top:6px solid var(--c)}
+.ans3 em{display:block;font-style:normal;color:var(--mute);font-weight:700}
+.ans3 b{display:block;font-size:1.5rem;color:var(--c);margin:4px 0}
+.ans3 span{color:var(--mute);font-size:.88rem}
+.bl .meta{margin-top:20px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.9rem}
+.bl .meta b{color:var(--yel)}
+/* talk */
+.grid2.talk{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.say p{margin:0 0 14px;padding:14px 18px;border-radius:18px;background:rgba(143,211,255,.06);border:1px solid rgba(143,211,255,.18);font-size:1.02rem;line-height:1.75}
+.say em{display:inline-block;font-style:normal;font-size:.75rem;font-weight:900;color:#0a1230;background:var(--sky);border-radius:999px;padding:1px 10px;margin-right:8px}
+.rx4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rx4 div{border-radius:20px;padding:18px 20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-top:6px solid var(--c)}
+.rx4 b{font-size:1.25rem;color:var(--c)}
+.rx4 ul{padding-left:1.1em;margin:.5em 0 0;line-height:1.85;font-size:.98rem}
+.audit3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.audit3 div{border-radius:16px;padding:14px 18px;background:rgba(63,214,198,.06);border:1px solid rgba(63,214,198,.25);color:var(--mute);font-size:.92rem}
+.audit3 b{display:block;font-size:1.3rem;color:var(--teal)}
+ol.refl{columns:2;column-gap:40px;padding-left:1.4em;color:var(--mute);font-size:.74rem;line-height:1.55}
+ol.refl li{margin:0 0 .5em;break-inside:avoid}ol.refl span{color:var(--ink)}
+ol.refl a{overflow-wrap:anywhere}
+.jc .hl b{font-size:1.9rem}
+.jc table{font-size:.86rem}
+.jc .tk{background:rgba(143,211,255,.08)}
+.jc .st div{background:rgba(255,255,255,.06)}
+.jc .kq{background:rgba(143,211,255,.06)}
+.jc .fp{max-width:640px;margin-top:10px}
+@media(max-width:1100px){.grid2,.vs2,.ans3,.rx4,.steps4,.scale,.grid2.talk{grid-template-columns:minmax(0,1fr)}.mid2{display:none}ol.refl{columns:1}}
+
+section.jc.slide{max-width:none;padding-top:4vh;padding-bottom:3vh}
+.jc .pb{white-space:nowrap}
+.jc .two{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px}
+.jc .lab{margin:10px 0 6px}
+.jc .tk{margin-top:10px}
+.jc .fp .fl{font-size:17px}.jc .fp .fs,.jc .fp .ax{font-size:13px}.jc .fp .fv{font-size:15px}
+.jc .ttl{margin:0 0 8px}.jc .kq{margin:0 0 8px;padding:8px 14px}
+
+.pv.slide,.pc.slide,section.jc.slide{display:flex!important;flex-direction:column;justify-content:center}
+.pv.slide>*,.pc.slide>*,section.jc.slide>*{width:100%;max-width:1320px;margin-inline:auto!important}
+.pv .vcard ul{font-size:1.12rem}
+.pv .vcard .vb{font-size:1.6rem}
+.pv .fp{margin-top:16px}
+.pv .two{gap:40px}
+table.ap3{font-size:1rem}
+.rtop{text-align:center;padding:0}
+.rtop span{display:none}
+.rail:hover .rtop span,.rail.show .rtop span{display:inline}
+
+.pv.slide>.in,.pc.slide>.in,section.jc.slide>.in{max-width:1320px;margin-inline:auto}
+section.jc.slide>.in>*,.pv.slide>.in>*,.pc.slide>.in>*{max-width:1320px}
+.slide>.in>.src:last-child{margin-bottom:0}
+
+.grid2.within{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+table.wt td{vertical-align:top;font-size:.92rem}
+.bias2{display:grid;gap:12px}
+.bias2 div{border-radius:16px;padding:14px 18px;background:rgba(242,201,76,.06);border:1px solid rgba(242,201,76,.3)}
+.bias2 b{display:block;color:var(--c);font-size:1.05rem}.bias2 span{color:var(--mute);font-size:.92rem}.bias2 span b{display:inline;color:var(--coral)}
+.need{margin-top:14px;border-radius:16px;padding:14px 18px;background:rgba(143,211,255,.06);border:1px solid rgba(143,211,255,.25)}
+.need>b{color:var(--sky);font-size:1.05rem}.need ul{margin:.4em 0 0;padding-left:1.1em;font-size:.92rem;line-height:1.75}
+
+.grid2.h2h{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.fp .fv{paint-order:stroke;stroke:#0a1230;stroke-width:6px;stroke-linejoin:round}
+</style>
+<style>
+.back{position:absolute;left:20px;top:16px;z-index:20;padding:7px 14px;border-radius:999px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--glass);border:1px solid var(--gl);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.back:hover,.back:focus-visible{border-color:var(--teal)}
+</style>
+</head><body>
+<a class="back" href="../">← ycjacademy 花園</a>
+<div class="bgglow" aria-hidden="true"></div>
+<section class="hero" id="hero" data-step data-scene="hero" data-ch="hero" data-note="【順序】① 先講：全場先看那個凌晨三點的時鐘，問：「有多少人的病人凌晨三點還醒著？」　② 再講：今天從一位 72 歲伯伯的一句話出發：想吃安眠藥，但怕失智、怕上癮。　③ 最後：三個擔憂 → 三個問題：會不會失智、有沒有好處（能不能護心）、會不會上癮。
+【必提數字】72 歲；3 個問題
+【轉場】→ 先認識陳伯伯。">
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 520 420"><defs><radialGradient id="mg" cx=".4" cy=".4"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#c9d6ff"/></radialGradient></defs>
+<g id="stars"></g>
+<circle cx="400" cy="90" r="46" fill="url(#mg)"/><circle cx="420" cy="78" r="44" fill="#0a1230"/>
+<g transform="translate(200,230)"><circle r="130" class="clock"/><circle r="122" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+<g id="ticks"></g><line x1="0" y1="0" x2="62" y2="0" class="hand h"/><line x1="0" y1="0" x2="0" y2="-96" class="hand m"/><line x1="0" y1="18" x2="0" y2="-108" class="hand s"/><circle r="7" fill="#3fd6c6"/></g>
+<text x="372" y="300" class="zz z1">Z</text><text x="404" y="262" class="zz z2">z</text><text x="430" y="230" class="zz z3">z</text>
+</svg></div>
+<div class="hero-tx">
+<p class="kicker">EBM 臨床報告・家庭醫學科</p>
+<h1>安眠藥<br>會害人<span class="c">失智</span>嗎？</h1>
+<p class="sub">「醫師，我想拿安眠藥，但聽說吃久了會變失智、又會上癮，是真的嗎？」<br>三個擔憂，用實證醫學逐一檢驗。</p>
+<div class="hint"><span><kbd>↓</kbd> <kbd>空白鍵</kbd> 下一頁</span><span><kbd>N</kbd> 講稿</span><span><kbd>F</kbd> 全螢幕</span><span><kbd>1</kbd>–<kbd>0</kbd> 跳章</span><span>右側滑軌可拖曳</span></div>
+</div></section>
+<section class="band slide " id="case" data-step data-scene="none" data-ch="case" data-note="【順序】① 先講：介紹陳伯伯：72 歲，入睡困難、半夜醒，白天精神差，主動想拿藥。　② 再講：指著右邊三張卡：他的三個擔憂，分別變成三個臨床問題。　③ 最後：左下角假設：無失智、無其他鎮靜藥、還沒評估 OSA，這會影響最後的處置。
+【必提數字】72 歲
+【轉場】→ 這個「安眠藥會失智」的說法，是從哪裡來的？
+【可能被問】Q：為什麼不先做 CBT-I 就好？／A：會，CBT-I 是第一線；但病人今天就問藥，我們要能回答他的擔憂。"><div class="in">
+<span class="tag">臨床情境</span><h2>72 歲陳伯伯：睡不好，想吃藥，又怕吃藥</h2>
+<div class="grid2">
+ <div>
+  <div class="pt"><div class="av"><svg viewBox="0 0 80 80"><circle cx="40" cy="30" r="16" fill="#8fd3ff"/><path d="M12 76c2-18 14-26 28-26s26 8 28 26" fill="#8fd3ff"/><path d="M26 22c4-8 24-8 28 0" stroke="#eef3ff" stroke-width="3" fill="none"/></svg></div>
+   <div><b>陳伯伯・72 歲・男</b><span>家醫科門診</span></div></div>
+  <ul class="tl2">
+   <li><i style="--c:var(--coral)"></i><b>入睡困難</b>躺很久睡不著</li>
+   <li><i style="--c:var(--coral)"></i><b>半夜易醒</b>醒來就睡不回去</li>
+   <li><i style="--c:var(--yel)"></i><b>白天精神差</b>影響生活</li>
+   <li><i style="--c:var(--sky)"></i><b>主動要求</b>希望開助眠藥</li>
+  </ul>
+  <blockquote class="q">「我睡不好真的很痛苦，想吃安眠藥；可是新聞跟鄰居都說吃安眠藥會得失智症，而且吃久了會上癮戒不掉……」</blockquote>
+ </div>
+ <div>
+  <div class="worry"><div style="--c:var(--coral)"><em>擔憂 1</em><b>會不會失智？</b><span>PICO ①・危害 Harm</span></div>
+  <div style="--c:var(--teal)"><em>擔憂 2</em><b>吃了有什麼好處？能護心嗎？</b><span>PICO ②・治療 Therapy</span></div>
+  <div style="--c:var(--yel)"><em>擔憂 3</em><b>會不會上癮？</b><span>依賴性比較・危害</span></div></div>
+  <div class="assume"><b>假設（待確認）</b>無失智・未用其他鎮靜藥・未評估 OSA・高血壓／夜尿未知</div>
+ </div>
+</div></div></section>
+<section class="band slide " id="old" data-step data-scene="none" data-ch="old" data-note="【順序】① 先講：這個說法不是空穴來風，2009–2014 年幾篇大型資料庫研究都看到關聯。　② 再講：左邊：魁北克 BMJ 2014，曾用 BZD 的阿茲海默症 OR 1.51，累積超過 180 天份 OR 1.84，還有劑量反應。右邊：台灣健保 Wu 2011，正在吃的人 aOR 2.71。　③ 最後：埋一個伏筆：右邊這條線是停藥越久風險越低，停超過 3 年就不顯著了——「正在吃的人風險最高」，其實更像是快要失智的人才剛開始吃藥。
+【必提數字】OR 1.51、1.84；aOR 2.71 → 1.08
+【轉場】→ 為什麼學界後來打上問號？
+【可能被問】Q：Billioti 不是已經設 5 年 lag 了？／A：是，但阿茲海默症前驅期可達 10–20 年，5 年不一定夠；作者自己也說 BZD 可能是早期標記。"><div class="in">
+<span class="tag">問題 1・警鐘從哪裡來</span><h2>2009–2014：大數據看到「吃藥的人比較常失智」</h2>
+<div class="grid2">
+ <div>
+  <div class="study"><em>加拿大魁北克健保・病例對照</em><b>Billioti de Gage, BMJ 2014</b><span>1,796 名阿茲海默症 vs 7,184 名對照；只算確診 ≥5 年前開始的 BZD</span></div>
+  <div class="bigk"><div><b style="color:var(--coral)">OR 1.51</b><span>曾用 BZD（1.36–1.69）</span></div><div><b style="color:var(--coral)">OR 1.84</b><span>累積 &gt;180 天份（1.62–2.08）</span></div><div><b style="color:var(--coral)">OR 1.70</b><span>長效型</span></div></div>
+  <div class="study"><em>台灣健保・巢式病例對照</em><b>Wu CS, Am J Geriatr Psychiatry 2009／2011</b><span>2009：779 名失智個案，累積劑量較高、用得較久<br>2011：8,434 名失智 vs 16,706 名對照</span></div>
+  <div class="media">📰 媒體下標：「安眠藥傷腦致失智」</div>
+ </div>
+ <div><svg viewBox="0 0 620 350" class="fun" role="img" aria-label="停藥越久失智風險越低"><text x="0" y="16" class="fs">台灣健保（Wu 2011）：失智 aOR vs 停藥時間</text><line x1="60" x2="600" y1="261" y2="261" stroke="#eef3ff" stroke-width="1.6"/><text x="50" y="266" text-anchor="end" class="fs">1</text><line x1="60" x2="600" y1="214" y2="214" stroke="#2c3c78" stroke-width="1"/><text x="50" y="219" text-anchor="end" class="fs">1.5</text><line x1="60" x2="600" y1="167" y2="167" stroke="#2c3c78" stroke-width="1"/><text x="50" y="172" text-anchor="end" class="fs">2</text><line x1="60" x2="600" y1="120" y2="120" stroke="#2c3c78" stroke-width="1"/><text x="50" y="125" text-anchor="end" class="fs">2.5</text><line x1="60" x2="600" y1="73" y2="73" stroke="#2c3c78" stroke-width="1"/><text x="50" y="78" text-anchor="end" class="fs">3</text><line x1="60" x2="60" y1="124" y2="74" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/><text x="60" y="304" text-anchor="middle" class="fs" style="font-size:13px">目前使用</text><line x1="137" x2="137" y1="169" y2="81" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/><text x="137" y="304" text-anchor="middle" class="fs" style="font-size:13px">停 <1 月</text><line x1="214" x2="214" y1="198" y2="146" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/><text x="214" y="304" text-anchor="middle" class="fs" style="font-size:13px">1–3 月</text><line x1="291" x2="291" y1="235" y2="192" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/><text x="291" y="304" text-anchor="middle" class="fs" style="font-size:13px">3–6 月</text><line x1="369" x2="369" y1="238" y2="201" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/><text x="369" y="304" text-anchor="middle" class="fs" style="font-size:13px">6–12 月</text><line x1="446" x2="446" y1="253" y2="224" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/><text x="446" y="304" text-anchor="middle" class="fs" style="font-size:13px">1–2 年</text><line x1="523" x2="523" y1="256" y2="224" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/><text x="523" y="304" text-anchor="middle" class="fs" style="font-size:13px">2–3 年</text><line x1="600" x2="600" y1="263" y2="242" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/><text x="600" y="304" text-anchor="middle" class="fs" style="font-size:13px">>3 年</text><path d="M60 101 L137 130 L214 174 L291 215 L369 221 L446 240 L523 241 L600 254" fill="none" stroke="var(--yel)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="60" cy="101" r="8" fill="var(--coral)"/><text x="60" y="64" text-anchor="middle" class="fv" style="fill:var(--coral);font-size:15px">2.71</text><circle cx="137" cy="130" r="8" fill="var(--coral)"/><text x="137" y="71" text-anchor="middle" class="fv" style="fill:var(--coral);font-size:15px">2.4</text><circle cx="214" cy="174" r="8" fill="var(--coral)"/><text x="214" y="136" text-anchor="middle" class="fv" style="fill:var(--coral);font-size:15px">1.93</text><circle cx="291" cy="215" r="8" fill="var(--coral)"/><text x="291" y="182" text-anchor="middle" class="fv" style="fill:var(--coral);font-size:15px">1.49</text><circle cx="369" cy="221" r="8" fill="var(--coral)"/><text x="369" y="191" text-anchor="middle" class="fv" style="fill:var(--coral);font-size:15px">1.43</text><circle cx="446" cy="240" r="8" fill="var(--coral)"/><text x="446" y="214" text-anchor="middle" class="fv" style="fill:var(--coral);font-size:15px">1.23</text><circle cx="523" cy="241" r="8" fill="var(--coral)"/><text x="523" y="214" text-anchor="middle" class="fv" style="fill:var(--coral);font-size:15px">1.22</text><circle cx="600" cy="254" r="8" fill="var(--teal)"/><text x="600" y="232" text-anchor="middle" class="fv" style="fill:var(--teal);font-size:15px">1.08</text><text x="330" y="342" text-anchor="middle" class="fs">正在吃的人風險最高 → 停越久越接近 1</text></svg></div>
+</div>
+<p class="one">💡 伏筆：<b>正在吃</b>的人風險最高、停越久越接近 1 → 更像「快失智的人才剛開始吃藥」</p>
+<p class="src">Billioti de Gage S, BMJ 2014 doi:10.1136/bmj.g5205；Wu CS, AJGP 2009 doi:10.1097/JGP.0b013e3181a65210；Wu CS, AJGP 2011 doi:10.1097/JGP.0b013e3181e049ca</p></div></section>
+<div class="scrolly" id="biasrun"><div class="stage" aria-hidden="true"><svg viewBox="0 0 900 600" id="svg" data-sub="a">
+<defs><linearGradient id="path" x1="0" x2="1"><stop offset="0" stop-color="#b48cff" stop-opacity=".15"/><stop offset="1" stop-color="#b48cff"/></linearGradient>
+<marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#a4b3da"/></marker></defs>
+<g data-sc="a">
+ <text x="40" y="70" class="st">時間軸：腦部病變 → 失眠 → 吃藥 → 確診</text>
+ <line x1="60" y1="420" x2="850" y2="420" stroke="#a4b3da" stroke-width="3" marker-end="url(#ar2)"/>
+ <g class="tk"><line x1="100" x2="100" y1="410" y2="430"/><text x="100" y="458">−20 年</text><line x1="320" x2="320" y1="410" y2="430"/><text x="320" y="458">−10 年</text><line x1="540" x2="540" y1="410" y2="430"/><text x="540" y="458">−5 年</text><line x1="790" x2="790" y1="410" y2="430"/><text x="790" y="458">確診</text></g>
+ <rect x="100" y="140" width="690" height="56" rx="12" fill="url(#path)" class="grow"/><text x="116" y="176" class="lb">腦部類澱粉／tau 病變悄悄累積</text>
+ <rect x="380" y="220" width="410" height="50" rx="12" fill="rgba(242,201,76,.85)" class="fadein d1"/><text x="396" y="252" class="lb dk fadein d1">失眠、焦慮（前驅症狀）</text>
+ <g class="fadein d2"><rect x="540" y="296" width="250" height="50" rx="25" fill="#3fd6c6"/><rect x="540" y="296" width="125" height="50" rx="25" fill="#8fd3ff"/><text x="665" y="328" text-anchor="middle" class="lb dk">開始吃安眠藥</text></g>
+ <g class="fadein d3"><line x1="790" y1="120" x2="790" y2="410" stroke="#ff6f61" stroke-width="4" stroke-dasharray="8 6"/><rect x="730" y="80" width="120" height="40" rx="10" fill="#ff6f61"/><text x="790" y="107" text-anchor="middle" class="lb dk">失智確診</text></g>
+ <g class="fadein d4"><rect x="540" y="486" width="250" height="44" rx="10" fill="none" stroke="#ff6f61" stroke-width="2" stroke-dasharray="6 5"/><text x="665" y="514" text-anchor="middle" class="lb" style="fill:#ff6f61">早期研究回溯的窗口</text></g>
+</g>
+<g data-sc="b">
+ <text x="40" y="70" class="st">比較對象不公平</text>
+ <g transform="translate(80,130)"><rect width="740" height="150" rx="20" fill="rgba(255,111,97,.1)" stroke="#ff6f61"/><text x="24" y="40" class="lb" style="fill:#ff6f61">吃藥組</text><g id="pplA"></g><text x="520" y="92" class="lb">失眠 ＋ 焦慮 ＋ 憂鬱</text><text x="520" y="122" class="sm">→ 本身就和失智相關</text></g>
+ <text x="450" y="318" text-anchor="middle" class="vs">vs</text>
+ <g transform="translate(80,350)"><rect width="740" height="150" rx="20" fill="rgba(63,214,198,.08)" stroke="#3fd6c6"/><text x="24" y="40" class="lb" style="fill:#3fd6c6">未吃藥組</text><g id="pplB"></g><text x="520" y="92" class="lb">好睡、心情穩定</text><text x="520" y="122" class="sm">→ 起跑點本來就比較好</text></g>
+</g>
+<g data-sc="c">
+ <text x="40" y="70" class="st">誰比較早被診斷？</text>
+ <g transform="translate(80,140)"><text x="0" y="20" class="lb" style="fill:#ff6f61">吃藥組：每月回診</text><g id="calA"></g><text x="0" y="150" class="sm">醫師常看到 → 記憶問題<tspan class="em">早</tspan>被發現</text></g>
+ <g transform="translate(80,360)"><text x="0" y="20" class="lb" style="fill:#3fd6c6">未吃藥組：一年一次</text><g id="calB"></g><text x="0" y="150" class="sm">很少看醫師 → 失智<tspan class="em">晚</tspan>被診斷</text></g>
+ <g transform="translate(700,250)"><circle r="70" fill="none" stroke="#f2c94c" stroke-width="10"/><line x1="50" y1="50" x2="110" y2="110" stroke="#f2c94c" stroke-width="16" stroke-linecap="round"/><text x="0" y="12" text-anchor="middle" class="lb" style="fill:#f2c94c;font-size:30px">🔍</text></g>
+</g>
+<g data-sc="d">
+ <text x="40" y="70" class="st">三個漏洞 → 四種解法</text>
+ <g class="fx" transform="translate(40,110)">
+  <g><rect width="380" height="96" rx="18" style="--c:#b48cff"/><text x="24" y="40" class="lb">反向因果</text><text x="24" y="72" class="sm">漏洞一</text></g>
+  <g transform="translate(0,124)"><rect width="380" height="96" rx="18" style="--c:#f2c94c"/><text x="24" y="40" class="lb">適應症干擾</text><text x="24" y="72" class="sm">漏洞二</text></g>
+  <g transform="translate(0,248)"><rect width="380" height="96" rx="18" style="--c:#8fd3ff"/><text x="24" y="40" class="lb">偵測偏差</text><text x="24" y="72" class="sm">漏洞三</text></g>
+  <g transform="translate(450,0)"><rect width="370" height="72" rx="18" style="--c:#3fd6c6"/><text x="22" y="44" class="lb">① Lag time</text></g>
+  <g transform="translate(450,92)"><rect width="370" height="72" rx="18" style="--c:#3fd6c6"/><text x="22" y="44" class="lb">② 活性對照</text></g>
+  <g transform="translate(450,184)"><rect width="370" height="72" rx="18" style="--c:#3fd6c6"/><text x="22" y="44" class="lb">③ 統合分析（嚴謹版）</text></g>
+  <g transform="translate(450,276)"><rect width="370" height="72" rx="18" style="--c:#3fd6c6"/><text x="22" y="44" class="lb">④ 孟德爾隨機化</text></g>
+  <g stroke="#a4b3da" stroke-width="2.5" fill="none" marker-end="url(#ar2)"><path d="M380 48 C 415 48, 415 36, 446 36"/><path d="M380 48 C 420 80, 420 300, 446 310"/><path d="M380 172 C 415 172, 415 128, 446 128"/><path d="M380 172 C 415 190, 415 220, 446 220"/><path d="M380 296 C 410 240, 410 50, 446 40"/></g>
+  <text x="0" y="400" class="sm">偵測偏差 → Gray 2016 每 2 年幫所有人做認知測驗</text>
+ </g>
+</g>
+</svg></div><div class="steps"><div class="step" data-step data-scene="bias" data-sub="a" data-ch="bias" data-note="【順序】① 先講：左邊時間軸：紫色是腦部病變，比確診早 10 到 20 年就開始。　② 再講：中段開始失眠（黃），接著開始吃藥（藥丸），最後才確診。　③ 最後：研究只回溯確診前幾年，抓到的藥其實是「症狀的治療」，不是病因。救護車比喻。
+【必提數字】10–20 年前驅期
+【轉場】→ 第二個漏洞：比較對象不公平。"><div class="card"><span class="tag">漏洞一</span><h2>前驅期反向因果</h2><p>阿茲海默症在明顯健忘前 <b>10–20 年</b>，腦部病變就開始；睡眠常是最早受影響的功能。</p><p>→ 很多長輩是<b class="c">大腦已在退化、才開始失眠、才去拿藥</b>。</p><p class="ana">🚑 就像看到急診門口很多救護車，就說「救護車害人生病」。</p></div></div><div class="step" data-step data-scene="bias" data-sub="b" data-note="【順序】① 先講：左邊兩群人：上面是失眠吃藥的，下面是好睡沒吃藥的。　② 再講：兩群人起跑點就不同：失眠焦慮本身就是失智相關因子。　③ 最後：資料庫沒有失眠嚴重度，統計校正不乾淨。
+【必提數字】—
+【轉場】→ 第三個漏洞：誰比較容易被診斷。"><div class="card"><span class="tag">漏洞二</span><h2>適應症干擾</h2><p>早期研究拿<b>「失眠焦慮而吃藥的人」</b>比<b>「完全好睡的人」</b>。</p><p>失眠、焦慮、憂鬱本身就和失智相關；健保資料<b class="c">沒有失眠嚴重度</b>，無法把「病」和「藥」切開。</p></div></div><div class="step" data-step data-scene="bias" data-sub="c" data-note="【順序】① 先講：左邊：吃藥的人每個月回診，醫師多看幾眼就發現記憶問題。　② 再講：沒吃藥的人很少看醫師，失智被診斷得晚。　③ 最後：結果：吃藥組「看起來」比較多失智。
+【必提數字】—
+【轉場】→ 那要怎麼把這三個洞補起來？"><div class="card"><span class="tag">漏洞三</span><h2>偵測偏差</h2><p>常回診拿藥的長輩<b>看醫師次數多</b>，記憶問題較早被發現、被診斷。</p><p>→ 帳面上的失智率被<b class="c">放大</b>。</p></div></div><div class="step" data-step data-scene="bias" data-sub="d" data-note="【順序】① 先講：對應三個漏洞，學界發展出四種方法。　② 再講：①時間安全距離加主動篩檢，處理反向因果與偵測偏差；②活性對照處理適應症干擾；③統合分析分版本重算；④用基因當自然實驗。　③ 最後：接下來用 PICO 正式檢索，逐一看這些研究。
+【必提數字】4 種方法
+【轉場】→ PICO ①。"><div class="card"><span class="tag">解法</span><h2>四種方法補漏洞</h2><ol class="fix"><li><b>Lag time</b>＋主動篩檢 → Gray 2016</li><li><b>活性對照</b> → 韓國 2019</li><li><b>統合分析</b>分粗略／嚴謹 → BJCP 2022、Drugs 2026</li><li><b>孟德爾隨機化</b> → Neurology 2024</li></ol></div></div></div></div>
+<section class="band slide " id="p1" data-step data-scene="none" data-ch="p1" data-note="【順序】① 先講：PICO ①是危害問題：≥65 歲無失智長者，用 BZD 或 Z-drugs，跟沒用或用其他藥的人比，會不會增加失智。　② 再講：危害問題的長期結果，RCT 不可行，最佳設計是世代研究的系統性回顧。右邊檢索式 SR/MA 37 篇，再補三個針對方法學的檢索。　③ 最後：漏斗：最後挑三篇深入評讀、五篇補充。
+【必提數字】37 篇 SR/MA；3 篇深讀
+【轉場】→ 三篇怎麼挑。
+【可能被問】Q：為什麼不找 RCT？／A：失智要追 10 年以上，不可能隨機分派長者吃 10 年 BZD。"><div class="in">
+<div class="pch"><span class="pcn">PICO ①</span><h2>安眠藥會增加失智風險嗎？</h2></div>
+<div class="pico5">
+ <div style="--c:var(--sky)"><i>P</i><span>≥65 歲、無失智長者（失眠／焦慮就醫）</span></div>
+ <div style="--c:var(--teal)"><i>I</i><span>BZD 或 Z-drugs（長期、累積劑量）</span></div>
+ <div style="--c:var(--yel)"><i>C</i><span>未使用者；或<b>活性對照</b>（用其他精神科藥）</span></div>
+ <div style="--c:var(--coral)"><i>O</i><span>新發失智症／阿茲海默症；認知退化速度</span></div>
+ <div style="--c:#b48cff"><i>T</i><span>≥5 年追蹤，含 lag time</span></div>
+</div>
+<p class="cq">失智前的長者使用 BZD／Z-drugs，比起不用，日後失智風險會增加嗎？</p>
+<div class="pcmeta"><span>問題類型：<b>危害 Harm</b></span><span>最佳研究設計：<b>前瞻性世代／世代研究的 SR</b>（RCT 不可行；CEBM Level 2–3）</span><span>檢索：<b>PubMed，2026-12-14</b></span></div>
+<div class="pcs"><pre><b>#1</b> ("Benzodiazepines"[Mesh] OR benzodiazepine*[tiab]
+    OR "Hypnotics and Sedatives"[Mesh] OR z-drug*[tiab] OR zolpidem[tiab])
+<b>#2</b> ("Dementia"[Mesh] OR dementia[tiab] OR "Alzheimer Disease"[Mesh])
+<b>#3</b> (aged[mh] OR elderly[tiab] OR older[tiab])
+<b>#4</b> #1 AND #2 AND #3
+    AND (systematic review[pt] OR meta-analysis[pt])   → <b>37</b>
+<b>補充</b> "active comparator" → 4；protopathic bias → 2；
+    insomnia AND Alzheimer AND mendelian randomization → 22</pre><svg viewBox="0 0 560 250" class="fun" role="img" aria-label="檢索漏斗"><text x="0" y="18" class="fs">每一步剩下幾篇</text><text x="0" y="60" class="fl2">PubMed SR/MA</text><rect x="250" y="40" width="250" height="30" rx="6" fill="var(--sky)"/><text x="510" y="62" class="fn" style="fill:var(--sky)">37</text><text x="0" y="114" class="fl2">方法學補充檢索</text><rect x="250" y="94" width="217" height="30" rx="6" fill="var(--sky)"/><text x="477" y="116" class="fn" style="fill:var(--sky)">28</text><text x="0" y="168" class="fl2">深入評讀</text><rect x="250" y="148" width="71" height="30" rx="6" fill="var(--yel)"/><text x="331" y="170" class="fn" style="fill:var(--yel)">3</text><text x="0" y="222" class="fl2">補充引用</text><rect x="250" y="202" width="92" height="30" rx="6" fill="var(--teal)"/><text x="352" y="224" class="fn" style="fill:var(--teal)">5</text></svg></div></div></section>
+<section class="band slide " id="trio" data-step data-scene="none" data-note="【順序】① 先講：三篇互相補洞：Drugs 2026 看全貌、韓國 2019 用活性對照、Gray 2016 做主動認知篩檢。　② 再講：下面的矩陣：每一列都至少有一篇實心。Drugs 2026 樣本最大但都是觀察性；韓國補適應症干擾；Gray 補偵測偏差與劑量反應。　③ 最後：反方 CNS Drugs 2018 沒有選為深讀，但會放進「同一把尺」那頁正反並陳。
+【必提數字】72 萬、61.6 萬、3,434 人
+【轉場】→ 逐篇看，先看 Gray。"><div class="in">
+<span class="tag">PICO ① 選文</span><h2>三篇互補：全貌 × 公平對照 × 主動篩檢</h2>
+<div class="chain">
+ <div style="--c:var(--sky)"><div class="role">① 全貌</div><h3>Drugs 2026 SR/MA</h3><p class="q">13 篇、721,354 人</p><div class="bigk"><div><b>OR 1.29</b><span>粗略合併</span></div><div><b style="color:var(--teal)">HR 1.17</b><span>世代研究 NS</span></div></div><div class="gap"><b>缺口</b>：全是觀察性，無法排除干擾</div></div>
+ <div style="--c:var(--teal)"><div class="role">② 公平對照</div><h3>韓國健保 JAMDA 2019</h3><p class="q">616,256 人・活性對照</p><div class="bigk"><div><b>HR 1.23</b><span>vs 未使用</span></div><div><b style="color:var(--teal)">HR 1.01</b><span>vs 抗憂鬱劑</span></div></div><div class="gap"><b>缺口</b>：健保診斷碼，無認知測驗</div></div>
+ <div style="--c:var(--yel)"><div class="role">③ 主動篩檢</div><h3>Gray, BMJ 2016</h3><p class="q">3,434 人・每 2 年 CASI</p><div class="bigk"><div><b>HR 1.25</b><span>少量使用</span></div><div><b style="color:var(--teal)">HR 1.07</b><span>最多使用 NS</span></div></div><div class="gap"><b>缺口</b>：樣本小、只排除 1 年</div></div>
+</div>
+<svg viewBox="0 0 860 370" class="cov" role="img" aria-label="三篇互補"><text x="393.0" y="30" text-anchor="middle" class="fl2" style="fill:var(--sky)">Drugs 2026</text><text x="579.0" y="30" text-anchor="middle" class="fl2" style="fill:var(--teal)">韓國 2019</text><text x="765.0" y="30" text-anchor="middle" class="fl2" style="fill:var(--yel)">Gray 2016</text><rect x="0" y="56" width="860" height="40" rx="8" fill="rgba(255,255,255,.04)"/><text x="12" y="84" class="fl2" style="font-size:16px">樣本夠大（>50 萬人）</text><circle cx="393.0" cy="78" r="13" fill="var(--sky)"/><circle cx="579.0" cy="78" r="13" fill="var(--teal)"/><circle cx="765.0" cy="78" r="12" fill="none" stroke="#3a4a86" stroke-width="2"/><rect x="0" y="102" width="860" height="40" rx="8" fill="none"/><text x="12" y="130" class="fl2" style="font-size:16px">主動認知篩檢（消偵測偏差）</text><circle cx="393.0" cy="124" r="12" fill="none" stroke="#3a4a86" stroke-width="2"/><circle cx="579.0" cy="124" r="12" fill="none" stroke="#3a4a86" stroke-width="2"/><circle cx="765.0" cy="124" r="13" fill="var(--yel)"/><rect x="0" y="148" width="860" height="40" rx="8" fill="rgba(255,255,255,.04)"/><text x="12" y="176" class="fl2" style="font-size:16px">活性對照（消適應症干擾）</text><circle cx="393.0" cy="170" r="12" fill="none" stroke="#3a4a86" stroke-width="2"/><circle cx="579.0" cy="170" r="13" fill="var(--teal)"/><circle cx="765.0" cy="170" r="12" fill="none" stroke="#3a4a86" stroke-width="2"/><rect x="0" y="194" width="860" height="40" rx="8" fill="none"/><text x="12" y="222" class="fl2" style="font-size:16px">劑量反應分析</text><circle cx="393.0" cy="216" r="12" fill="none" stroke="#3a4a86" stroke-width="2"/><circle cx="579.0" cy="216" r="12" fill="none" stroke="#3a4a86" stroke-width="2"/><circle cx="765.0" cy="216" r="13" fill="var(--yel)"/><rect x="0" y="240" width="860" height="40" rx="8" fill="rgba(255,255,255,.04)"/><text x="12" y="268" class="fl2" style="font-size:16px">高齡（≥75 歲）資料</text><circle cx="393.0" cy="262" r="13" fill="var(--sky)"/><circle cx="579.0" cy="262" r="12" fill="none" stroke="var(--teal)" stroke-width="3"/><path d="M579.0 250 A12 12 0 0 1 579.0 274z" fill="var(--teal)"/><circle cx="765.0" cy="262" r="12" fill="none" stroke="var(--yel)" stroke-width="3"/><path d="M765.0 250 A12 12 0 0 1 765.0 274z" fill="var(--yel)"/><rect x="0" y="286" width="860" height="40" rx="8" fill="none"/><text x="12" y="314" class="fl2" style="font-size:16px">綜合多篇研究</text><circle cx="393.0" cy="308" r="13" fill="var(--sky)"/><circle cx="579.0" cy="308" r="12" fill="none" stroke="#3a4a86" stroke-width="2"/><circle cx="765.0" cy="308" r="12" fill="none" stroke="#3a4a86" stroke-width="2"/><circle cx="20" cy="356" r="8" fill="#eef3ff"/><text x="34" y="361" class="fs">有</text><circle cx="90" cy="356" r="7" fill="none" stroke="#eef3ff" stroke-width="2"/><path d="M90 349 A7 7 0 0 1 90 363z" fill="#eef3ff"/><text x="104" y="361" class="fs">部分</text><circle cx="170" cy="356" r="7" fill="none" stroke="#3a4a86" stroke-width="2"/><text x="184" y="361" class="fs">沒有 → 每一列至少一篇補上</text></svg></div></section>
+<section class="band slide ev jc" id="gray" data-step data-scene="none" data-note="【順序】① 先講：第一篇 Gray 2016，BMJ，前瞻性世代：3,434 名 65 歲以上、無失智的長者，平均追 7.3 年。　② 再講：關鍵設計：每 2 年幫所有人做 CASI 認知測驗——不管有沒有吃藥都一樣被篩，消除偵測偏差；並排除最近 1 年的用藥。右邊圖：少量使用 HR 1.25，最多使用反而 1.07、不顯著。　③ 最後：沒有劑量反應，認知退化也沒有變快。作者結論：不支持因果。
+【必提數字】HR 1.25 → 1.31 → 1.07；797 人失智
+【轉場】→ 方法二：換一個公平的對照組。
+【可能被問】Q：參考資料寫 5 年 lag、HR 1.03？／A：原文是排除最近 1 年，最高用量 ≥121 TSDDs HR 1.07。">
+  <div class="pch"><span class="pcn">方法 1</span><div><div class="eyebrow">Prospective cohort · Lag + active screening</div><h2 style="margin:0">Gray SL, et al. <i>BMJ</i> 2016</h2></div></div>
+  <p class="ttl">Benzodiazepine use and risk of incident dementia or cognitive decline: prospective population based study.</p>
+  <p class="kq">Key Question：≥65 歲無失智長者，BZD 累積用量越高，失智風險與認知退化是否越高？</p>
+  <div class="two">
+    <div>
+      <div class="lab">研究方法 Methods</div><div class="dg"><div><b>設計</b>前瞻性族群世代（Seattle）</div><div><b>族群</b>3,434 名 ≥65 歲、無失智</div><div><b>暴露</b>10 年滾動視窗累積 TSDDs；<b>排除最近 1 年</b></div><div><b>終點</b>失智、AD；<b>每 2 年全員 CASI</b></div></div><div class="st"><div><b>3,434</b><span>收案</span></div><div><b>7.3 年</b><span>平均追蹤</span></div><div><b>797</b><span>發生失智（23.2%）</span></div></div>
+      <div class="lab">研究限制 Limitations</div><ul class="lim"><li><b>只排除最近 1 年</b>——前驅期可能更長，殘餘反向因果</li><li><b>單一醫療體系、白人為主</b>——外推台灣 △</li><li><b>暴露用藥局紀錄</b>——無法確認實際服用</li></ul>
+    </div>
+    <div>
+      <div class="lab">結果 Results</div><div class="hl" style="--c:var(--teal)"><b>HR 1.07</b>最高用量（≥121 TSDDs）vs 未使用（0.82–1.39）</div>
+      <div class="tw"><table><thead><tr><th>指標</th><th>介入</th><th>對照</th><th>p</th></tr></thead><tbody><tr><td>1–30 TSDDs</td><td class="x">HR 1.25（1.03–1.51）</td><td>未使用 1.00</td><td><span class="pb s">顯著</span></td></tr><tr><td>31–120 TSDDs</td><td>HR 1.31（1.00–1.71）</td><td>未使用 1.00</td><td><span class="pb">邊緣</span></td></tr><tr><td>≥121 TSDDs</td><td class="g">HR 1.07（0.82–1.39）</td><td>未使用 1.00</td><td><span class="pb">NS</span></td></tr><tr><td>認知退化速度</td><td class="g">未加速</td><td>—</td><td><span class="pb">NS</span></td></tr></tbody></table></div>
+      <svg viewBox="0 0 620 280" class="fp" role="img" aria-label="累積用量 vs 失智 HR"><text x="0" y="20" class="fs">累積用量 vs 失智 HR</text><line x1="170" x2="170" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="170" y="242" text-anchor="middle" class="ax">0.5</text><line x1="293" x2="293" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="293" y="242" text-anchor="middle" class="ax">0.75</text><line x1="380" x2="380" y1="44" y2="218" stroke="#eef3ff" stroke-width="2"/><text x="380" y="242" text-anchor="middle" class="ax">1</text><line x1="503" x2="503" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="503" y="242" text-anchor="middle" class="ax">1.5</text><line x1="590" x2="590" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="590" y="242" text-anchor="middle" class="ax">2</text><rect x="0" y="46" width="620" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="68" class="fl">1–30 TSDDs</text><text x="12" y="90" class="fs">少量</text><line x1="389" x2="505" y1="74" y2="74" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="440" y="66" width="16" height="16" fill="var(--coral)" transform="rotate(45 448 74)"/><text x="377" y="80" class="fv" text-anchor="end" style="fill:var(--coral)">1.25（1.03–1.51）</text><text x="12" y="126" class="fl">31–120 TSDDs</text><text x="12" y="148" class="fs">中量</text><line x1="380" x2="543" y1="132" y2="132" stroke="var(--yel)" stroke-width="6" stroke-linecap="round"/><rect x="454" y="124" width="16" height="16" fill="var(--yel)" transform="rotate(45 462 132)"/><text x="368" y="138" class="fv" text-anchor="end" style="fill:var(--yel)">1.31（1.00–1.71）</text><rect x="0" y="162" width="620" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="184" class="fl">≥121 TSDDs</text><text x="12" y="206" class="fs">最多</text><line x1="320" x2="480" y1="190" y2="190" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="392" y="182" width="16" height="16" fill="var(--teal)" transform="rotate(45 400 190)"/><text x="308" y="196" class="fv" text-anchor="end" style="fill:var(--teal)">1.07（0.82–1.39）</text><text x="380" y="272" text-anchor="middle" class="fs">← 較低風險　HR / OR（對數尺度）　較高風險 →</text></svg>
+      <p style="margin:8px 0 0;font-size:15px">用越多 ≠ 風險越高：<b>沒有劑量反應</b>；少量使用者風險反而較高 → 符合「前驅期才開始吃」。</p>
+    </div>
+  </div>
+  <div class="tk">臨床意義 Takeaway：主動篩檢＋劑量分析下，長期使用沒有增加失智風險。</div>
+  <p class="src">doi:10.1136/bmj.i90</p>
+</section>
+<section class="band slide ev jc" id="korea" data-step data-scene="none" data-note="【順序】① 先講：第二篇：韓國全國健保，61.6 萬名 50 歲以上 BZD 新使用者，傾向分數配對。　② 再講：先跟未使用者比：5 年 lag HR 1.23，延長到 7 年 lag 1.17；然後換成抗憂鬱劑新使用者當對照，HR 1.01，完全消失。　③ 最後：白話：同樣是因為精神症狀就醫的人，用 BZD 跟用抗憂鬱劑，失智風險一樣。
+【必提數字】HR 1.23 → 1.17 → 1.01
+【轉場】→ 補一篇美國退伍軍人研究看劑量反應，再看所有統合分析。
+【可能被問】Q：抗憂鬱劑族群也有憂鬱，會不會低估？／A：會，這是活性對照的限制；但它正好說明「病」本身在驅動關聯。">
+  <div class="pch"><span class="pcn">方法 2</span><div><div class="eyebrow">Retrospective cohort · New-user · Active comparator</div><h2 style="margin:0">韓國全國健保世代 <i>J Am Med Dir Assoc</i> 2019</h2></div></div>
+  <p class="ttl">Uncertain Association Between Benzodiazepine Use and the Risk of Dementia: A Cohort Study.</p>
+  <p class="kq">Key Question：≥50 歲 BZD 新使用者，相較「抗憂鬱劑新使用者」，失智風險是否較高？</p>
+  <div class="two">
+    <div>
+      <div class="lab">研究方法 Methods</div><div class="dg"><div><b>設計</b>回溯世代、新使用者、PS 1:1 配對</div><div><b>族群</b>≥50 歲，韓國健保 2002–2016</div><div><b>對照</b>未使用者／<b>抗憂鬱劑新使用者</b></div><div><b>終點</b>新發失智；5 → 7 年 lag</div></div><div class="st"><div><b>616,256</b><span>配對後人數</span></div><div><b>5.5 年</b><span>平均追蹤</span></div><div><b>7 年</b><span>最長 lag</span></div></div>
+      <div class="lab">研究限制 Limitations</div><ul class="lim"><li><b>抗憂鬱劑族群也有前驅症狀</b>——可能低估真實風險</li><li><b>健保診斷碼定義失智</b>——誤分類</li><li><b>摘要未報告絕對事件率</b>——無法算 NNH</li></ul>
+    </div>
+    <div>
+      <div class="lab">結果 Results</div><div class="hl" style="--c:var(--teal)"><b>HR 1.01</b>vs 抗憂鬱劑新使用者（0.81–1.27）</div>
+      <div class="tw"><table><thead><tr><th>指標</th><th>介入</th><th>對照</th><th>p</th></tr></thead><tbody><tr><td>vs 未使用（5 年 lag）</td><td class="x">HR 1.23（1.14–1.32）</td><td>1.00</td><td><span class="pb s">顯著</span></td></tr><tr><td>vs 未使用（7 年 lag）</td><td class="x">HR 1.17（1.04–1.30）</td><td>1.00</td><td><span class="pb s">顯著</span></td></tr><tr><td>vs 抗憂鬱劑</td><td class="g">HR 1.01（0.81–1.27）</td><td>1.00</td><td><span class="pb">NS</span></td></tr></tbody></table></div>
+      <svg viewBox="0 0 620 280" class="fp" role="img" aria-label="對照組越公平 → 越接近 1"><text x="0" y="20" class="fs">對照組越公平 → 越接近 1</text><line x1="170" x2="170" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="170" y="242" text-anchor="middle" class="ax">0.5</text><line x1="293" x2="293" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="293" y="242" text-anchor="middle" class="ax">0.75</text><line x1="380" x2="380" y1="44" y2="218" stroke="#eef3ff" stroke-width="2"/><text x="380" y="242" text-anchor="middle" class="ax">1</text><line x1="503" x2="503" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="503" y="242" text-anchor="middle" class="ax">1.5</text><line x1="590" x2="590" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="590" y="242" text-anchor="middle" class="ax">2</text><rect x="0" y="46" width="620" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="68" class="fl">vs 未使用</text><text x="12" y="90" class="fs">5 年 lag</text><line x1="420" x2="464" y1="74" y2="74" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="435" y="66" width="16" height="16" fill="var(--coral)" transform="rotate(45 443 74)"/><text x="408" y="80" class="fv" text-anchor="end" style="fill:var(--coral)">1.23（1.14–1.32）</text><text x="12" y="126" class="fl">vs 未使用</text><text x="12" y="148" class="fs">7 年 lag</text><line x1="392" x2="459" y1="132" y2="132" stroke="var(--yel)" stroke-width="6" stroke-linecap="round"/><rect x="420" y="124" width="16" height="16" fill="var(--yel)" transform="rotate(45 428 132)"/><text x="380" y="138" class="fv" text-anchor="end" style="fill:var(--yel)">1.17（1.04–1.30）</text><rect x="0" y="162" width="620" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="184" class="fl">vs 抗憂鬱劑</text><text x="12" y="206" class="fs">活性對照</text><line x1="316" x2="452" y1="190" y2="190" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="375" y="182" width="16" height="16" fill="var(--teal)" transform="rotate(45 383 190)"/><text x="304" y="196" class="fv" text-anchor="end" style="fill:var(--teal)">1.01（0.81–1.27）</text><text x="380" y="272" text-anchor="middle" class="fs">← 較低風險　HR / OR（對數尺度）　較高風險 →</text></svg>
+      <p style="margin:8px 0 0;font-size:15px">換成<b>同樣因精神症狀就醫</b>的人當對照，關聯就消失。</p>
+    </div>
+  </div>
+  <div class="tk">臨床意義 Takeaway：公平的對照組下，BZD 與失智沒有關聯。</div>
+  <p class="src">doi:10.1016/j.jamda.2019.08.017</p>
+</section>
+<section class="band slide " id="va" data-step data-scene="none" data-note="【順序】① 先講：補充一篇美國退伍軍人研究，52.8 萬名 65 歲以上，有校正抗膽鹼負擔。　② 再講：低、中、高累積劑量 HR 都是 1.05 到 1.06，雖然勉強顯著，但吃 10 倍風險一樣。　③ 最後：毒物應該越吃越傷，這裡沒有劑量反應，不支持直接毒性。
+【必提數字】HR 1.06／1.05／1.05
+【轉場】→ 把所有研究放在同一把尺上。
+【可能被問】Q：這篇有用活性對照嗎？／A：沒有，是跟未使用者比；參考資料把它寫成活性對照，要更正。"><div class="in">
+<span class="tag">補充・劑量反應</span><h2>多吃 10 倍，風險還是一樣</h2>
+<div class="grid2 mid">
+ <div><div class="study"><em>美國退伍軍人世代・校正抗膽鹼負擔</em><b>Gerlach LB, J Gerontol A 2022</b><span>528,006 名 ≥65 歲；10 年基期 → 追 5 年；vs 未使用者</span></div>
+ <div class="dose"><div style="--h:36%"><b>1.06</b><span>低劑量</span></div><div style="--h:34%"><b>1.05</b><span>中劑量</span></div><div style="--h:34%"><b>1.05</b><span>高劑量</span></div></div></div>
+ <div><ul class="big">
+  <li>三組 HR 都只有 <b>1.05–1.06</b>（勉強顯著）</li>
+  <li><b class="c">沒有劑量反應</b> → 不像「毒物越吃越傷腦」</li>
+  <li>⚠ 這篇是 <b>vs 未使用者</b>，不是活性對照</li></ul></div>
+</div>
+<p class="one">劑量反應是因果的重要條件；Gray 2016 與 VA 2022 都沒有看到</p>
+<p class="src">Gerlach LB, et al. J Gerontol A Biol Sci Med Sci 2022;77:1035-41. doi:10.1093/gerona/glab241</p></div></section>
+<section class="band slide ev jc" id="d26" data-step data-scene="none" data-note="【順序】① 先講：第三篇：全貌。Drugs 2026 系統性回顧，13 篇、72 萬人，有 PROSPERO 註冊、ROBINS-E 和 GRADE。　② 再講：粗略合併 OR 1.29，是顯著的；但只合併世代研究 HR 1.17，不顯著；75 歲以上、用臨床診斷標準，也都不顯著；用 ICD 碼定義反而最高 1.47。　③ 最後：越嚴謹越不顯著；但這篇不是「全數不顯著」，報告時要講清楚。GRADE very low 到 moderate。
+【必提數字】OR 1.29；HR 1.17；≥75 歲 OR 1.14；I² 86.5%
+【轉場】→ 把所有數字放在同一把尺。
+【可能被問】Q：參考資料說 2026 研究 BZD OR 1.14、Z OR 1.29 都不顯著？／A：那是 BJCP 2022 的 lag 分析；Drugs 2026 的粗略 OR 1.29 是顯著的。">
+  <div class="pch"><span class="pcn">全貌</span><div><div class="eyebrow">SR / MA · PROSPERO CRD420251141623</div><h2 style="margin:0">da Silva AMP, et al. <i>Drugs</i> 2026</h2></div></div>
+  <p class="ttl">Use of Sedative-Hypnotic Drugs and the Risk of Developing Alzheimer&#x27;s Disease: A Systematic Review, Meta-Analysis and Meta-Regression.</p>
+  <p class="kq">Key Question：無失智成人使用 BZD／Z-drugs，阿茲海默症發生風險是否增加？</p>
+  <div class="two">
+    <div>
+      <div class="lab">研究方法 Methods</div><div class="dg"><div><b>納入研究</b>13 篇（世代＋巢式病例對照）</div><div><b>總人數</b>721,354</div><div><b>品質評估</b>ROBINS-E、GRADE</div><div><b>異質性</b>I² 86.5%（OR）／73.1%（HR）</div></div><div class="st"><div><b>13</b><span>研究</span></div><div><b>72 萬</b><span>人</span></div><div><b>very low–mod</b><span>GRADE</span></div></div>
+      <div class="lab">研究限制 Limitations</div><ul class="lim"><li><b>全為觀察性</b>——殘餘干擾、反向因果</li><li><b>I² 高</b>——合併值不穩</li><li><b>摘要未依 lag 分組</b>——無法直接回答前驅期問題</li></ul>
+    </div>
+    <div>
+      <div class="lab">結果 Results</div><div class="hl" style="--c:var(--teal)"><b>HR 1.17</b>只合併世代研究（0.87–1.58）不顯著</div>
+      <div class="tw"><table><thead><tr><th>指標</th><th>介入</th><th>對照</th><th>p</th></tr></thead><tbody><tr><td>整體（OR）</td><td class="x">1.29（1.10–1.53）</td><td>—</td><td><span class="pb s">顯著</span></td></tr><tr><td>只合併 HR</td><td class="g">1.17（0.87–1.58）</td><td>—</td><td><span class="pb">NS</span></td></tr><tr><td>≥75 歲</td><td class="g">1.14（0.61–2.11）</td><td>—</td><td><span class="pb">NS</span></td></tr><tr><td>臨床診斷標準</td><td class="g">1.13（0.84–1.52）</td><td>—</td><td><span class="pb">NS</span></td></tr><tr><td>ICD 碼定義</td><td class="x">1.47（1.16–1.86）</td><td>—</td><td><span class="pb s">顯著</span></td></tr></tbody></table></div>
+      <svg viewBox="0 0 620 366" class="fp" role="img" aria-label="同一篇統合分析，不同切法"><text x="0" y="20" class="fs">同一篇統合分析，不同切法</text><line x1="170" x2="170" y1="44" y2="304" stroke="#2c3c78" stroke-width="1"/><text x="170" y="328" text-anchor="middle" class="ax">0.5</text><line x1="276" x2="276" y1="44" y2="304" stroke="#2c3c78" stroke-width="1"/><text x="276" y="328" text-anchor="middle" class="ax">0.75</text><line x1="351" x2="351" y1="44" y2="304" stroke="#eef3ff" stroke-width="2"/><text x="351" y="328" text-anchor="middle" class="ax">1</text><line x1="457" x2="457" y1="44" y2="304" stroke="#2c3c78" stroke-width="1"/><text x="457" y="328" text-anchor="middle" class="ax">1.5</text><line x1="532" x2="532" y1="44" y2="304" stroke="#2c3c78" stroke-width="1"/><text x="532" y="328" text-anchor="middle" class="ax">2</text><rect x="0" y="46" width="620" height="48" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="68" class="fl">整體 OR</text><text x="12" y="90" class="fs">粗略</text><line x1="376" x2="462" y1="74" y2="74" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="409" y="66" width="16" height="16" fill="var(--coral)" transform="rotate(45 417 74)"/><text x="364" y="80" class="fv" text-anchor="end" style="fill:var(--coral)">1.29（1.10–1.53）</text><text x="12" y="120" class="fl">ICD 碼定義</text><text x="12" y="142" class="fs"></text><line x1="390" x2="513" y1="126" y2="126" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="443" y="118" width="16" height="16" fill="var(--coral)" transform="rotate(45 451 126)"/><text x="378" y="132" class="fv" text-anchor="end" style="fill:var(--coral)">1.47（1.16–1.86）</text><rect x="0" y="150" width="620" height="48" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="172" class="fl">只合併 HR</text><text x="12" y="194" class="fs">世代研究</text><line x1="315" x2="470" y1="178" y2="178" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="384" y="170" width="16" height="16" fill="var(--teal)" transform="rotate(45 392 178)"/><text x="303" y="184" class="fv" text-anchor="end" style="fill:var(--teal)">1.17（0.87–1.58）</text><text x="12" y="224" class="fl">≥75 歲</text><text x="12" y="246" class="fs"></text><line x1="222" x2="546" y1="230" y2="230" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="377" y="222" width="16" height="16" fill="var(--teal)" transform="rotate(45 385 230)"/><text x="210" y="236" class="fv" text-anchor="end" style="fill:var(--teal)">1.14（0.61–2.11）</text><rect x="0" y="254" width="620" height="48" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="276" class="fl">臨床診斷</text><text x="12" y="298" class="fs"></text><line x1="305" x2="460" y1="282" y2="282" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="375" y="274" width="16" height="16" fill="var(--teal)" transform="rotate(45 383 282)"/><text x="293" y="288" class="fv" text-anchor="end" style="fill:var(--teal)">1.13（0.84–1.52）</text><text x="351" y="358" text-anchor="middle" class="fs">← 較低風險　HR / OR（對數尺度）　較高風險 →</text></svg>
+      <p style="margin:8px 0 0;font-size:15px"><b>越嚴謹（世代、臨床診斷、高齡）越不顯著</b>；用 ICD 碼反而最高。</p>
+    </div>
+  </div>
+  <div class="tk">臨床意義 Takeaway：有小幅關聯，但嚴謹分析下不顯著；證據確定性低。</div>
+  <p class="src">doi:10.1007/s40265-026-02335-9</p>
+</section>
+<section class="band slide " id="ruler" data-step data-scene="none" data-note="【順序】① 先講：把所有數字放在同一把尺：上面是早期、粗略的研究，越往下設計越嚴謹。　② 再講：紅色都在 1 的右邊；越往下，綠色的信賴區間都跨過 1。但注意第三列：CNS Drugs 2018，lag 5 年以上仍然 OR 1.30，這是反方證據。　③ 最後：結論：關聯被偏差放大，但不是完全歸零；證據強度低。
+【必提數字】2.71 → 1.01；反方 1.30
+【轉場】→ 方法四：用基因當自然實驗。
+【可能被問】Q：為什麼兩篇 lag 統合分析結果不同？／A：納入研究和 lag 定義不同；BJCP 只看有 lag 的少數研究，信賴區間寬。"><div class="in">
+<span class="tag">方法 3・同一把尺</span><h2>設計越嚴謹，關聯越小——但沒有完全歸零</h2>
+<div class="fpw"><svg viewBox="0 0 1000 686" class="fp" role="img" aria-label="由上到下：設計越來越嚴謹"><text x="0" y="20" class="fs">由上到下：設計越來越嚴謹</text><line x1="380" x2="380" y1="44" y2="624" stroke="#2c3c78" stroke-width="1"/><text x="380" y="648" text-anchor="middle" class="ax">0.5</text><line x1="514" x2="514" y1="44" y2="624" stroke="#2c3c78" stroke-width="1"/><text x="514" y="648" text-anchor="middle" class="ax">0.75</text><line x1="608" x2="608" y1="44" y2="624" stroke="#eef3ff" stroke-width="2"/><text x="608" y="648" text-anchor="middle" class="ax">1</text><line x1="742" x2="742" y1="44" y2="624" stroke="#2c3c78" stroke-width="1"/><text x="742" y="648" text-anchor="middle" class="ax">1.5</text><line x1="836" x2="836" y1="44" y2="624" stroke="#2c3c78" stroke-width="1"/><text x="836" y="648" text-anchor="middle" class="ax">2</text><line x1="970" x2="970" y1="44" y2="624" stroke="#2c3c78" stroke-width="1"/><text x="970" y="648" text-anchor="middle" class="ax">3</text><rect x="0" y="46" width="1000" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="68" class="fl">Wu 2011 台灣</text><text x="12" y="90" class="fs">目前使用者・病例對照</text><line x1="905" x2="969" y1="74" y2="74" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="929" y="66" width="16" height="16" fill="var(--coral)" transform="rotate(45 937 74)"/><text x="893" y="80" class="fv" text-anchor="end" style="fill:var(--coral)">2.71（2.46–2.99）</text><text x="12" y="126" class="fl">Billioti 2014</text><text x="12" y="148" class="fs">曾用 BZD・病例對照</text><line x1="709" x2="781" y1="132" y2="132" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="736" y="124" width="16" height="16" fill="var(--coral)" transform="rotate(45 744 132)"/><text x="793" y="138" class="fv" style="fill:var(--coral)">1.51（1.36–1.69）</text><rect x="0" y="162" width="1000" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="184" class="fl">CNS Drugs 2018 ⚠反方</text><text x="12" y="206" class="fs">lag ≥5 年仍顯著</text><line x1="651" x2="737" y1="190" y2="190" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="687" y="182" width="16" height="16" fill="var(--coral)" transform="rotate(45 695 190)"/><text x="749" y="196" class="fv" style="fill:var(--coral)">1.30（1.14–1.48）</text><text x="12" y="242" class="fl">Drugs 2026</text><text x="12" y="264" class="fs">整體 OR</text><line x1="640" x2="748" y1="248" y2="248" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="684" y="240" width="16" height="16" fill="var(--coral)" transform="rotate(45 692 248)"/><text x="760" y="254" class="fv" style="fill:var(--coral)">1.29（1.10–1.53）</text><rect x="0" y="278" width="1000" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="300" class="fl">韓國 2019</text><text x="12" y="322" class="fs">vs 未使用（7 年 lag）</text><line x1="621" x2="695" y1="306" y2="306" stroke="var(--yel)" stroke-width="6" stroke-linecap="round"/><rect x="652" y="298" width="16" height="16" fill="var(--yel)" transform="rotate(45 660 306)"/><text x="707" y="312" class="fv" style="fill:var(--yel)">1.17（1.04–1.30）</text><text x="12" y="358" class="fl">BJCP 2022</text><text x="12" y="380" class="fs">lag 後・Z-drugs</text><line x1="526" x2="857" y1="364" y2="364" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="684" y="356" width="16" height="16" fill="var(--teal)" transform="rotate(45 692 364)"/><text x="514" y="370" class="fv" text-anchor="end" style="fill:var(--teal)">1.29（0.78–2.13）</text><rect x="0" y="394" width="1000" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="416" class="fl">BJCP 2022</text><text x="12" y="438" class="fs">lag 後・BZD</text><line x1="543" x2="759" y1="422" y2="422" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="643" y="414" width="16" height="16" fill="var(--teal)" transform="rotate(45 651 422)"/><text x="771" y="428" class="fv" style="fill:var(--teal)">1.14（0.82–1.58）</text><text x="12" y="474" class="fl">Drugs 2026</text><text x="12" y="496" class="fs">只合併世代 HR</text><line x1="562" x2="759" y1="480" y2="480" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="652" y="472" width="16" height="16" fill="var(--teal)" transform="rotate(45 660 480)"/><text x="771" y="486" class="fv" style="fill:var(--teal)">1.17（0.87–1.58）</text><rect x="0" y="510" width="1000" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="532" class="fl">Gray 2016</text><text x="12" y="554" class="fs">最多用量・主動篩檢</text><line x1="543" x2="717" y1="538" y2="538" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="623" y="530" width="16" height="16" fill="var(--teal)" transform="rotate(45 631 538)"/><text x="729" y="544" class="fv" style="fill:var(--teal)">1.07（0.82–1.39）</text><text x="12" y="590" class="fl">韓國 2019</text><text x="12" y="612" class="fs">vs 抗憂鬱劑（活性對照）</text><line x1="539" x2="687" y1="596" y2="596" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="604" y="588" width="16" height="16" fill="var(--teal)" transform="rotate(45 612 596)"/><text x="699" y="602" class="fv" style="fill:var(--teal)">1.01（0.81–1.27）</text><text x="608" y="678" text-anchor="middle" class="fs">← 較低風險　HR / OR（對數尺度）　較高風險 →</text></svg></div>
+<p class="one">越往下越接近 1；<b style="color:var(--coral)">反方 CNS Drugs 2018</b> lag ≥5 年仍 OR 1.30 → 正反並陳，證據強度：低</p>
+<p class="src">BJCP 2022 doi:10.1111/bcp.15113；CNS Drugs 2018 doi:10.1007/s40263-018-0535-3；其餘見各頁</p></div></section>
+<section class="band slide " id="mr" data-step data-scene="none" data-note="【順序】① 先講：方法四：孟德爾隨機化。基因出生就決定，不會因為 70 歲快失智就改變，所以可以當自然實驗。　② 再講：看圖：天生容易失眠的基因 → 中風 OR 1.31，有因果；→ 阿茲海默症，兩篇 MR 都沒有因果證據。　③ 最後：白話：失眠比較像阿茲海默症的早期症狀，不是病因；但失眠可能真的傷血管——這就是 PICO ②要問的。
+【必提數字】OR 1.31；UK Biobank 50 萬人
+【轉場】→ PICO ①總結。
+【可能被問】Q：MR 看的是失眠，不是安眠藥？／A：對，MR 回答的是「失眠→失智」是不是因果；它支持「失眠是前驅症狀」，間接解釋了安眠藥的關聯。"><div class="in">
+<span class="tag">方法 4・孟德爾隨機化</span><h2>拿「天生基因」當自然實驗</h2>
+<div class="grid2 mid w12"><div><svg viewBox="0 0 900 360" class="mrd" role="img" aria-label="孟德爾隨機化">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#a4b3da"/></marker>
+<marker id="arT" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#3fd6c6"/></marker></defs>
+<g class="dna" transform="translate(30,120)"><rect width="190" height="120" rx="22" class="gbox"/>
+<path d="M40 30 C 70 60, 110 0, 150 30 M40 90 C 70 60, 110 120, 150 90" stroke="#b48cff" stroke-width="5" fill="none"/>
+<line x1="60" y1="40" x2="60" y2="80" stroke="#b48cff" stroke-width="3"/><line x1="95" y1="52" x2="95" y2="68" stroke="#b48cff" stroke-width="3"/><line x1="130" y1="40" x2="130" y2="80" stroke="#b48cff" stroke-width="3"/>
+<text x="95" y="150" text-anchor="middle" class="fl2">天生失眠基因</text><text x="95" y="174" text-anchor="middle" class="fs">出生就決定・不受疾病影響</text></g>
+<line x1="230" y1="180" x2="345" y2="180" stroke="#a4b3da" stroke-width="3" marker-end="url(#ar)"/>
+<g transform="translate(355,130)"><rect width="170" height="100" rx="22" class="gbox"/><text x="85" y="46" text-anchor="middle" class="fl2">失眠傾向</text><text x="85" y="74" text-anchor="middle" class="fs">（暴露）</text></g>
+<path d="M530 160 C 600 120, 620 80, 690 70" stroke="#3fd6c6" stroke-width="4" fill="none" marker-end="url(#arT)"/>
+<path d="M530 200 C 600 240, 620 280, 690 290" stroke="#ff6f61" stroke-width="4" fill="none" stroke-dasharray="10 8"/>
+<g transform="translate(700,30)"><rect width="180" height="84" rx="20" fill="rgba(63,214,198,.14)" stroke="#3fd6c6" stroke-width="2"/><text x="90" y="36" text-anchor="middle" class="fl2" style="fill:#3fd6c6">中風 ✓</text><text x="90" y="64" text-anchor="middle" class="fs">OR 1.31（1.13–1.51）</text></g>
+<g transform="translate(700,248)"><rect width="180" height="84" rx="20" fill="rgba(255,111,97,.12)" stroke="#ff6f61" stroke-width="2"/><text x="90" y="36" text-anchor="middle" class="fl2" style="fill:#ff6f61">阿茲海默 ✗</text><text x="90" y="64" text-anchor="middle" class="fs">無因果證據</text></g>
+<text x="610" y="190" text-anchor="middle" class="fs" style="font-size:14px">Neurology 2024・IJE 2020</text>
+</svg></div>
+<div><ul class="big"><li>基因出生就決定，<b>不會被疾病改變</b> → 沒有反向因果</li><li>Neurology 2024：UK Biobank 502,383 人＋GWAS</li><li>IJE 2020：多種睡眠特徵 → AD，證據很有限</li></ul></div></div>
+<p class="one">失眠是阿茲海默症的<b>早期症狀</b>而非病因；但失眠可能真的<b style="color:var(--teal)">傷血管</b> → 銜接 PICO ②</p>
+<p class="src">Neurology 2024 doi:10.1212/WNL.0000000000209141；Int J Epidemiol 2020 doi:10.1093/ije/dyaa183</p></div></section>
+<section class="band slide ev pv" id="p1v" data-step data-scene="none" data-note="【順序】① 先講：PICO ①判定：目前沒有可信證據顯示短期適當使用會造成失智，證據強度低。　② 再講：左邊三個理由；右邊外推：年齡、失眠型態符合，認知未評估、族群、藥物打三角。　③ 最後：措辭很重要：不能說已證實不會，要說目前沒有可信證據。
+【必提數字】證據強度：低
+【轉場】→ 換 PICO ②：既然不怕失智，吃藥有什麼好處？能護心嗎？">
+  <div class="pch"><span class="pcn">PICO ①</span><h2>安眠藥會害人失智嗎？</h2></div>
+  <div class="two">
+    <div>
+      <div class="vcard vt"><div class="vb">目前沒有可信證據</div><div class="meter">證據強度 <i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><b>低</b></div><ul><li>嚴謹設計（主動篩檢、活性對照、MR）都指向「關聯被偏差放大」</li><li>沒有劑量反應（Gray 2016、VA 2022）</li><li>⚠ 不是完全歸零：部分統合分析仍有小幅關聯 → 不建議長期使用</li></ul></div>
+      <p class="one sm">不能說「已證實不會失智」；可以說「目前沒有可信證據顯示短期適當使用會造成失智」</p>
+    </div>
+    <div><div class="tw"><table class="ap3"><thead><tr><th>項目</th><th>研究</th><th>陳伯伯</th><th></th></tr></thead><tbody>
+<tr><td>年齡</td><td>≥50–65 歲</td><td>72 歲</td><td class="ok ck">✓</td></tr>
+<tr><td>認知</td><td>收案時無失智</td><td>未評估（假設正常）</td><td class="pt2 ck">△</td></tr>
+<tr><td>失眠型態</td><td>不一</td><td>入睡困難＋易醒</td><td class="ok ck">✓</td></tr>
+<tr><td>藥物</td><td>多為 BZD/Z-drugs</td><td>首次用藥，可選 DORA</td><td class="pt2 ck">△</td></tr>
+<tr><td>族群</td><td>北美、韓國、英國</td><td>台灣</td><td class="pt2 ck">△</td></tr>
+<tr><td>≥75 歲資料</td><td>次群少、不顯著</td><td>72 歲</td><td class="ok ck">✓</td></tr></tbody></table></div></div>
+  </div>
+  <p class="src">研究 vs 陳伯伯外推：✓ 符合、△ 部分符合</p>
+</section>
+<section class="band slide " id="p2" data-step data-scene="none" data-ch="p2" data-note="【順序】① 先講：PICO ②：慢性失眠成人，吃安眠藥 vs 不吃，能不能減少心血管事件。　② 再講：這是治療問題，最佳設計是 RCT 的系統性回顧；主要結果要用硬結果 MACE 和死亡，夜間血壓只是替代指標。　③ 最後：檢索 141 篇；結果先講：沒有任何一篇 RCT 用 MACE 當終點，只能用世代研究和血壓 RCT。
+【必提數字】141 篇；硬結果 RCT 0 篇
+【轉場】→ 先確認：失眠本身真的傷心嗎？
+【可能被問】Q：參考資料說安眠藥能降夜間血壓？／A：查到 2025 年 RCT 統合分析，不顯著。"><div class="in">
+<div class="pch"><span class="pcn">PICO ②</span><h2>吃安眠藥能保護心血管嗎？</h2></div>
+<div class="pico5">
+ <div style="--c:var(--sky)"><i>P</i><span>慢性失眠成人（含高血壓者）</span></div>
+ <div style="--c:var(--teal)"><i>I</i><span>安眠藥：BZD、Z-drugs、DORA、trazodone</span></div>
+ <div style="--c:var(--yel)"><i>C</i><span>未使用安眠藥／安慰劑</span></div>
+ <div style="--c:var(--coral)"><i>O</i><span><b>主要</b>：MACE、死亡<br><b>次要</b>：夜間血壓、睡眠品質</span></div>
+ <div style="--c:#b48cff"><i>T</i><span>≥1 年（硬結果）；≥1 週（血壓）</span></div>
+</div>
+<p class="cq">慢性失眠者使用安眠藥，相較不用，能降低重大心血管事件嗎？</p>
+<div class="pcmeta"><span>問題類型：<b>治療 Therapy</b></span><span>最佳研究設計：<b>RCT 的 SR</b>（CEBM Level 1）</span><span>實際找到：<b>硬結果 RCT 0 篇</b> → 退而用 PS-matched 世代</span></div>
+<div class="pcs"><pre><b>#1</b> ("Sleep Initiation and Maintenance Disorders"[Mesh] OR insomnia[tiab])
+<b>#2</b> ("Hypnotics and Sedatives"[Mesh] OR hypnotic*[tiab]
+    OR benzodiazepine*[tiab] OR z-drug*[tiab]
+    OR "Orexin Receptor Antagonists"[Mesh])
+<b>#3</b> ("Cardiovascular Diseases"[Mesh] OR cardiovascular[tiab]
+    OR "blood pressure"[tiab] OR stroke[tiab])
+<b>#4</b> #1 AND #2 AND #3，2016–2026            → <b>141</b>
+<b>補充</b> hypnotics nocturnal blood pressure RCT MA → 1</pre><svg viewBox="0 0 560 250" class="fun" role="img" aria-label="檢索漏斗"><text x="0" y="18" class="fs">每一步剩下幾篇</text><text x="0" y="60" class="fl2">PubMed 命中</text><rect x="250" y="40" width="250" height="30" rx="6" fill="var(--sky)"/><text x="510" y="62" class="fn" style="fill:var(--sky)">141</text><text x="0" y="114" class="fl2">MACE 為終點的 RCT</text><rect x="250" y="94" width="250" height="30" rx="6" fill="none" stroke="var(--coral)" stroke-dasharray="6 6"/><text x="260" y="116" class="fn" style="fill:var(--coral)">0</text><text x="0" y="168" class="fl2">深入評讀</text><rect x="250" y="148" width="21" height="30" rx="6" fill="var(--yel)"/><text x="281" y="170" class="fn" style="fill:var(--yel)">1</text><text x="0" y="222" class="fl2">補充引用</text><rect x="250" y="202" width="47" height="30" rx="6" fill="var(--teal)"/><text x="307" y="224" class="fn" style="fill:var(--teal)">5</text></svg></div></div></section>
+<section class="band slide " id="insom" data-step data-scene="none" data-note="【順序】① 先講：先確認前提：失眠本身會不會傷心血管？會。　② 再講：左邊 Sofi 2014：13 篇前瞻世代、12 萬人，失眠者心血管疾病發生或死亡 RR 1.45，異質性低。右邊 MR：基因預測的失眠 → 中風 OR 1.31。　③ 最後：所以失眠值得治療——但下一頁要問的是：吃安眠藥能不能把這個風險降回來？
+【必提數字】RR 1.45；OR 1.31
+【轉場】→ 直接回答 PICO ②的研究。"><div class="in">
+<span class="tag">前提</span><h2>失眠本身傷心血管——這部分是真的</h2>
+<div class="grid2 mid">
+ <div class="kpi" style="--c:var(--coral)"><em>Sofi, Eur J Prev Cardiol 2014</em><b>RR 1.45</b><span>失眠 → 心血管疾病發生或死亡（1.29–1.62）</span><small>13 篇前瞻世代・122,501 人・追 3–20 年・I² 19%</small></div>
+ <div class="kpi" style="--c:var(--coral)"><em>Neurology 2024・孟德爾隨機化</em><b>OR 1.31</b><span>基因預測的失眠 → 中風（1.13–1.51）</span><small>UK Biobank 502,383 人＋GWAS</small></div>
+</div>
+<p class="one">失眠值得治療 → 但「<b>吃安眠藥</b>能把風險降回來嗎？」是另一個問題</p>
+<p class="src">Sofi F, Eur J Prev Cardiol 2014 doi:10.1177/2047487312460020；Neurology 2024 doi:10.1212/WNL.0000000000209141</p></div></section>
+<section class="band slide ev jc" id="vamace" data-step data-scene="none" data-note="【順序】① 先講：唯一直接回答 PICO ②的研究：美國退伍軍人，新診斷失眠 16,064 人，傾向分數配對 3,912 對，中位追 4.8 年。　② 再講：結果：非致死 MACE，所有藥物類別都沒有差異；全死因死亡 BZD HR 1.47、Z-drugs 1.20，反而較高；trazodone 這類 SARI 0.79，較低。　③ 最後：安眠藥沒有護心；BZD 和 Z-drugs 甚至可能有害。SARI 的保護要小心選擇偏差。
+【必提數字】HR 1.47、1.20、0.79
+【轉場】→ 替代指標：血壓。
+【可能被問】Q：trazodone 可以當護心藥嗎？／A：不行，單一觀察性研究，可能是選擇偏差；只能說它不像 BZD 有訊號。">
+  <div class="pch"><span class="pcn">直接回答</span><div><div class="eyebrow">PS-matched cohort · Sleep Health 2023</div><h2 style="margin:0">美國退伍軍人新診斷失眠世代 <i>Sleep Health</i> 2023</h2></div></div>
+  <p class="ttl">The risk of major adverse cardiovascular events associated with the use of hypnotics in patients with insomnia.</p>
+  <p class="kq">Key Question：新診斷失眠者使用安眠藥，相較未使用，能否減少 MACE？</p>
+  <div class="two">
+    <div>
+      <div class="lab">研究方法 Methods</div><div class="dg"><div><b>設計</b>回溯世代，PS 1:1 配對</div><div><b>族群</b>VA 2010–2019 新診斷失眠 16,064 人</div><div><b>暴露</b>BZD、Z-drugs、SARI 等 vs 未使用</div><div><b>終點</b>Extended MACE（全死因＋非致死 MACE）</div></div><div class="st"><div><b>3,912</b><span>配對組數</span></div><div><b>4.8 年</b><span>中位追蹤</span></div><div><b>2,791</b><span>複合事件</span></div></div>
+      <div class="lab">研究限制 Limitations</div><ul class="lim"><li><b>退伍軍人、男性為主</b>——外推女性與台灣 △</li><li><b>觀察性</b>——SARI 的「保護」可能是選擇偏差</li><li><b>摘要未報告絕對事件率</b>——無法算 NNH</li></ul>
+    </div>
+    <div>
+      <div class="lab">結果 Results</div><div class="hl" style="--c:var(--coral)"><b>MACE ✗</b>非致死 MACE：所有安眠藥類別皆無差異</div>
+      <div class="tw"><table><thead><tr><th>指標</th><th>介入</th><th>對照</th><th>p</th></tr></thead><tbody><tr><td>非致死 MACE</td><td class="x">各類無差異</td><td>未使用</td><td><span class="pb">NS</span></td></tr><tr><td>死亡：BZD</td><td class="x">HR 1.47（1.17–1.88）</td><td>1.00</td><td><span class="pb s">顯著</span></td></tr><tr><td>死亡：Z-drugs</td><td class="x">HR 1.20（1.03–1.39）</td><td>1.00</td><td><span class="pb s">顯著</span></td></tr><tr><td>死亡：SARI（trazodone）</td><td class="g">HR 0.79（0.69–0.91）</td><td>1.00</td><td><span class="pb s">顯著</span></td></tr></tbody></table></div>
+      <svg viewBox="0 0 620 280" class="fp" role="img" aria-label="安眠藥 vs 未使用：全死因死亡 HR"><text x="0" y="20" class="fs">安眠藥 vs 未使用：全死因死亡 HR</text><line x1="170" x2="170" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="170" y="242" text-anchor="middle" class="ax">0.5</text><line x1="293" x2="293" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="293" y="242" text-anchor="middle" class="ax">0.75</text><line x1="380" x2="380" y1="44" y2="218" stroke="#eef3ff" stroke-width="2"/><text x="380" y="242" text-anchor="middle" class="ax">1</text><line x1="503" x2="503" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="503" y="242" text-anchor="middle" class="ax">1.5</text><line x1="590" x2="590" y1="44" y2="218" stroke="#2c3c78" stroke-width="1"/><text x="590" y="242" text-anchor="middle" class="ax">2</text><rect x="0" y="46" width="620" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="68" class="fl">BZD</text><text x="12" y="90" class="fs">全死因死亡</text><line x1="428" x2="571" y1="74" y2="74" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="489" y="66" width="16" height="16" fill="var(--coral)" transform="rotate(45 497 74)"/><text x="416" y="80" class="fv" text-anchor="end" style="fill:var(--coral)">1.47（1.17–1.88）</text><text x="12" y="126" class="fl">Z-drugs</text><text x="12" y="148" class="fs">全死因死亡</text><line x1="389" x2="480" y1="132" y2="132" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="427" y="124" width="16" height="16" fill="var(--coral)" transform="rotate(45 435 132)"/><text x="377" y="138" class="fv" text-anchor="end" style="fill:var(--coral)">1.20（1.03–1.39）</text><rect x="0" y="162" width="620" height="54" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="184" class="fl">SARI</text><text x="12" y="206" class="fs">trazodone 類</text><line x1="268" x2="351" y1="190" y2="190" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="301" y="182" width="16" height="16" fill="var(--teal)" transform="rotate(45 309 190)"/><text x="363" y="196" class="fv" style="fill:var(--teal)">0.79（0.69–0.91）</text><text x="380" y="272" text-anchor="middle" class="fs">← 較少死亡　HR / OR（對數尺度）　較多死亡 →</text></svg>
+      <p style="margin:8px 0 0;font-size:15px">安眠藥<b>沒有減少</b>心血管事件；BZD、Z-drugs 死亡率反而 ↑。</p>
+    </div>
+  </div>
+  <div class="tk">臨床意義 Takeaway：安眠藥不護心；若要用，避開 BZD。</div>
+  <p class="src">doi:10.1016/j.sleh.2023.05.006</p>
+</section>
+<section class="band slide " id="within" data-step data-scene="none" data-note="【順序】① 先講：台下最可能問的問題：失眠本身傷心，那應該拿「失眠有吃藥」比「失眠沒吃藥」才公平。　② 再講：答案：已經比過了。三篇都只收失眠的人：VA 新診斷失眠、UK Biobank 失眠參與者、WHI 失眠量表 9 分以上的停經女性。結果都沒有看到好處，BZD、Z-drugs 甚至較差。　③ 最後：但要誠實說兩個偏差：越嚴重的失眠越會拿到藥，會讓藥看起來比較差；而且「有處方」不等於「睡好了」。所以結論是「沒看到好處」，不是「證實有害」。真正要回答需要 RCT，目前沒有。
+【必提數字】VA HR 1.47；WHI HR 1.35；UKB BZD ↑
+【轉場】→ 替代指標：血壓。
+【可能被問】Q：所以 BZD 的害處可能被高估？／A：可能，但偏差要大到把 1.47 翻成小於 1，可能性不高。"><div class="in">
+<span class="tag">台下一定會問</span><h2>「拿失眠吃藥的人，比失眠不吃藥的人」——已經比過了</h2>
+<div class="grid2 within">
+ <div><div class="tw"><table class="ap3 wt"><thead><tr><th>研究（只收失眠者）</th><th>規模</th><th>吃藥 vs 不吃藥</th></tr></thead><tbody>
+ <tr><td><b>VA</b> Sleep Health 2023<br><span class="sm2">新診斷失眠・PS 配對</span></td><td>3,912 對・4.8 年</td><td>MACE <b class="pt2">無差異</b><br>死亡 BZD <b class="bad">1.47</b>・Z <b class="bad">1.20</b>・trazodone 類 <b class="ok">0.79</b></td></tr>
+ <tr><td><b>UK Biobank</b> EJPC 2024<br><span class="sm2">失眠參與者・PS 配對</span></td><td>中位 14.3 年</td><td>BZD：冠心病、心衰竭、CV 死亡 <b class="bad">↑</b><br>Z-drugs：<b class="pt2">中性</b></td></tr>
+ <tr><td><b>WHI</b> Sleep Med 2021<br><span class="sm2">停經女性・失眠量表 ≥9</span></td><td>40,728 人・14 年</td><td>Z-drugs：CVD <b class="bad">1.35</b>（1.02–1.79）<br>死亡 <b class="bad">1.38</b>（1.13–1.69）</td></tr>
+ </tbody></table></div>
+ <p class="one sm">三篇方向一致：<b>沒有看到長期護心</b>；BZD／Z-drugs 甚至較差</p></div>
+ <div>
+  <div class="bias2"><div style="--c:var(--yel)"><b>⚖ 偏差 1：嚴重度</b><span>越嚴重的失眠越會拿到藥 → 藥看起來<b>比較差</b>（可能高估害處）</span></div>
+  <div style="--c:var(--yel)"><b>⚖ 偏差 2：有處方 ≠ 睡好了</b><span>沒測治療後睡眠是否改善 → 若沒真的治好，本來就不會護心</span></div></div>
+  <div class="need"><b>真正能回答的設計</b><ul><li><b>RCT</b>：失眠者隨機分配治療 vs 不治療，MACE 為終點 → <span class="bad">目前沒有</span></li><li>CBT-I 試驗：睡眠 ↑，但血壓、CV 終點無明確好處</li><li>次佳：target trial emulation＋活性對照＋測量睡眠改善</li></ul></div>
+ </div>
+</div>
+<p class="one">結論：「失眠 → 傷心」有因果；「吃安眠藥 → 護心」在失眠族群內比過，<b>沒看到好處</b>——是「未證實」，不是「已證實有害」</p>
+<p class="src">Sleep Health 2023 doi:10.1016/j.sleh.2023.05.006；Eur J Prev Cardiol 2024 doi:10.1093/eurjpc/zwae263；Sleep Med 2021 doi:10.1016/j.sleep.2021.04.032；J Sleep Res 2026 doi:10.1111/jsr.70299</p></div></section>
+<section class="band slide " id="bp" data-step data-scene="none" data-note="【順序】① 先講：替代指標：夜間血壓。2025 年統合分析，8 篇 RCT、414 人。　② 再講：夜間收縮壓差 −3.24，信賴區間 −8.55 到 2.06，跨過 0；舒張壓也不顯著；BZD 還會讓心跳變快。右邊 UK Biobank：BZD 冠心病、心衰竭、心血管死亡都上升，Z-drugs 中性。　③ 最後：作者結論：安眠藥對血壓大致中性，目前不應用來治療高血壓。
+【必提數字】−3.24 mmHg（NS）；8 篇 414 人
+【轉場】→ 安眠藥到底有什麼好處？看睡眠本身。
+【可能被問】Q：那 Z-drugs 不是可能降 24 小時血壓？／A：只有 2 篇 RCT，證據極低。"><div class="in">
+<span class="tag">替代指標＋藥物分類</span><h2>夜間血壓：沒有降；BZD 反而有訊號</h2>
+<div class="grid2 mid">
+ <div><div class="study"><em>SR/MA of RCTs・Blood Pressure 2025</em><b>Hung ATW, et al.</b><span>8 篇 RCT・414 人・7/8 篇偏差風險 unclear–high</span></div><svg viewBox="0 0 640 230" class="fun" role="img" aria-label="安眠藥對夜間血壓"><text x="0" y="16" class="fs">安眠藥 vs 安慰劑：夜間血壓差（mmHg），8 篇 RCT、414 人</text><line x1="40" x2="40" y1="34" y2="166" stroke="#2c3c78" stroke-width="1"/><text x="40" y="186" text-anchor="middle" class="fs">-10</text><line x1="120" x2="120" y1="34" y2="166" stroke="#2c3c78" stroke-width="1"/><text x="120" y="186" text-anchor="middle" class="fs">-8</text><line x1="200" x2="200" y1="34" y2="166" stroke="#2c3c78" stroke-width="1"/><text x="200" y="186" text-anchor="middle" class="fs">-6</text><line x1="280" x2="280" y1="34" y2="166" stroke="#2c3c78" stroke-width="1"/><text x="280" y="186" text-anchor="middle" class="fs">-4</text><line x1="360" x2="360" y1="34" y2="166" stroke="#2c3c78" stroke-width="1"/><text x="360" y="186" text-anchor="middle" class="fs">-2</text><line x1="440" x2="440" y1="34" y2="166" stroke="#eef3ff" stroke-width="2"/><text x="440" y="186" text-anchor="middle" class="fs">0</text><line x1="520" x2="520" y1="34" y2="166" stroke="#2c3c78" stroke-width="1"/><text x="520" y="186" text-anchor="middle" class="fs">2</text><line x1="600" x2="600" y1="34" y2="166" stroke="#2c3c78" stroke-width="1"/><text x="600" y="186" text-anchor="middle" class="fs">4</text><text x="40" y="56" class="fl2" style="font-size:15px">夜間收縮壓</text><text x="310" y="56" text-anchor="middle" class="fv" style="fill:var(--yel);font-size:16px;font-weight:800">-3.24（-8.55 ~ 2.06）</text><line x1="98" x2="522" y1="72" y2="72" stroke="var(--yel)" stroke-width="7" stroke-linecap="round"/><rect x="301" y="63" width="18" height="18" fill="var(--yel)"/><text x="40" y="118" class="fl2" style="font-size:15px">夜間舒張壓</text><text x="401" y="118" text-anchor="middle" class="fv" style="fill:var(--yel);font-size:16px;font-weight:800">-0.97（-2.79 ~ 0.85）</text><line x1="328" x2="474" y1="134" y2="134" stroke="var(--yel)" stroke-width="7" stroke-linecap="round"/><rect x="392" y="125" width="18" height="18" fill="var(--yel)"/><text x="440" y="216" text-anchor="middle" class="fs">← 安眠藥血壓較低　跨過 0 ＝ 沒有差異</text></svg><p class="sm2">BZD：心跳 ↑；Z-drugs 或可降 24h SBP（僅 2 篇 RCT）</p></div>
+ <div><div class="study"><em>UK Biobank・PS-matched＋drug-target MR</em><b>Eur J Prev Cardiol 2024</b><span>失眠者・中位追蹤 14.3 年</span></div>
+ <div class="tw"><table class="ap3"><thead><tr><th>藥物</th><th>冠心病</th><th>心衰竭</th><th>心血管死亡</th></tr></thead><tbody>
+ <tr><td><b>BZD</b></td><td class="bad">↑</td><td class="bad">↑</td><td class="bad">↑</td></tr>
+ <tr><td><b>Z-drugs</b></td><td class="ok">—</td><td>—</td><td class="ok">—</td></tr></tbody></table></div>
+ <p class="sm2">J Sleep Res 2026 回顧：「治療失眠能逆轉心血管風險」尚缺證據</p></div>
+</div>
+<p class="one">安眠藥對血壓<b>中性</b>，不能用來「護心」；BZD 可能有害</p>
+<p class="src">Hung ATW, Blood Press 2025 doi:10.1080/08037051.2025.2591457；Eur J Prev Cardiol 2024 doi:10.1093/eurjpc/zwae263；J Sleep Res 2026 doi:10.1111/jsr.70299</p></div></section>
+<section class="band slide " id="sleep" data-step data-scene="none" data-note="【順序】① 先講：安眠藥真正的好處：睡得比較好。Lancet 2022 網絡統合分析，154 篇雙盲 RCT、4.4 萬人。　② 再講：急性期多數藥都贏安慰劑，自評睡眠品質 SMD 0.36 到 0.83；長期只有 eszopiclone 和 lemborexant 有資料。褪黑激素和 ramelteon 整體沒有明顯好處。右邊：DORA 實際多睡約 20 分鐘。　③ 最後：參考資料寫的「多睡 30–50 分鐘、焦慮下降」摘要裡沒有，已刪。
+【必提數字】SMD 0.36–0.83；約 +20 分鐘
+【轉場】→ PICO ②判定。
+【可能被問】Q：20 分鐘有意義嗎？／A：統計顯著，臨床上中等；所以 CBT-I 仍是第一線。"><div class="in">
+<span class="tag">安眠藥的好處</span><h2>真正的好處：睡得比較好（但沒有想像中多）</h2>
+<div class="grid2 mid">
+ <div><div class="study"><em>Network MA・154 篇雙盲 RCT・44,089 人</em><b>De Crescenzo F, Lancet 2022</b><span>主要結果：自評睡眠品質</span></div>
+ <div class="tw"><table class="ap3"><thead><tr><th>時期</th><th>優於安慰劑</th></tr></thead><tbody>
+ <tr><td>急性期</td><td>BZD、eszopiclone、<b>lemborexant</b>、zolpidem、zopiclone、doxylamine…<br><span class="ok">SMD 0.36–0.83</span></td></tr>
+ <tr><td>長期</td><td><b>eszopiclone、lemborexant</b>（證據 very low）</td></tr>
+ <tr><td>無明顯好處</td><td class="bad">melatonin、ramelteon</td></tr></tbody></table></div></div>
+ <div><div class="kpi" style="--c:var(--teal)"><em>DORA 實際多睡多少？</em><b>≈ +20 分</b><span>daridorexant 50 mg 自評總睡眠時間</span><small>Kishi 2025 NMA：三種 DORA 皆優於安慰劑（8 篇 RCT、5,198 人）</small></div>
+ <div class="del">✂ 刪除：「入睡快 15–30 分、多睡 30–50 分」「焦慮分數下降」——摘要未報告</div></div>
+</div>
+<p class="one">作者綜合：<b>eszopiclone 與 lemborexant</b> 整體表現較佳；melatonin／ramelteon 效果不明顯</p>
+<p class="src">De Crescenzo F, Lancet 2022 doi:10.1016/S0140-6736(22)00878-9；Kishi T, Transl Psychiatry 2025 doi:10.1038/s41398-025-03439-8；Kunz D, CNS Drugs 2023 doi:10.1007/s40263-022-00980-8</p></div></section>
+<section class="band slide ev pv" id="p2v" data-step data-scene="none" data-note="【順序】① 先講：PICO ②判定：沒有證據，證據強度低。　② 再講：左邊：失眠傷心是真的，但吃安眠藥沒有把風險降回來，BZD 死亡率反而高。右邊：可以說／不能說。　③ 最後：這是參考資料最需要改的地方。
+【必提數字】RR 1.45；HR 1.47
+【轉場】→ 最後一個擔憂：會不會上癮？">
+  <div class="pch"><span class="pcn">PICO ②</span><h2>吃安眠藥能保護心血管嗎？</h2></div>
+  <div class="two">
+    <div>
+      <div class="vcard vx"><div class="vb">沒有證據</div><div class="meter">證據強度 <i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><b>低</b></div><ul><li>失眠本身 ↑ 心血管風險（RR 1.45；MR 中風 OR 1.31）</li><li>安眠藥：MACE 無減少、夜間血壓無差異</li><li>BZD 死亡率 ↑（HR 1.47）；Z-drugs 1.20</li></ul></div>
+      <p class="one sm">衛教話術要刪掉「保護心血管」「血壓在半夜降下來」</p>
+    </div>
+    <div><div class="scale"><div class="pan l"><b>✓ 可以說</b><ul><li>失眠要治療</li><li>安眠藥能改善睡眠品質</li></ul></div><div class="pan r"><b>✗ 不能說</b><ul><li>吃安眠藥保護心血管</li><li>降夜間血壓、減少中風</li></ul></div></div><svg viewBox="0 0 760 314" class="fp" role="img" aria-label="失眠傷心，但吃安眠藥沒有把風險降回來"><text x="0" y="20" class="fs">失眠傷心，但吃安眠藥沒有把風險降回來</text><line x1="240" x2="240" y1="44" y2="252" stroke="#2c3c78" stroke-width="1"/><text x="240" y="276" text-anchor="middle" class="ax">0.5</text><line x1="383" x2="383" y1="44" y2="252" stroke="#2c3c78" stroke-width="1"/><text x="383" y="276" text-anchor="middle" class="ax">0.75</text><line x1="485" x2="485" y1="44" y2="252" stroke="#eef3ff" stroke-width="2"/><text x="485" y="276" text-anchor="middle" class="ax">1</text><line x1="628" x2="628" y1="44" y2="252" stroke="#2c3c78" stroke-width="1"/><text x="628" y="276" text-anchor="middle" class="ax">1.5</text><line x1="730" x2="730" y1="44" y2="252" stroke="#2c3c78" stroke-width="1"/><text x="730" y="276" text-anchor="middle" class="ax">2</text><rect x="0" y="46" width="760" height="48" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="68" class="fl">失眠本身</text><text x="12" y="90" class="fs">→ 心血管疾病（Sofi）</text><line x1="575" x2="656" y1="74" y2="74" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="608" y="66" width="16" height="16" fill="var(--coral)" transform="rotate(45 616 74)"/><text x="563" y="80" class="fv" text-anchor="end" style="fill:var(--coral)">1.45（1.29–1.62）</text><text x="12" y="120" class="fl">BZD</text><text x="12" y="142" class="fs">→ 全死因死亡（VA）</text><line x1="540" x2="708" y1="126" y2="126" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="613" y="118" width="16" height="16" fill="var(--coral)" transform="rotate(45 621 126)"/><text x="528" y="132" class="fv" text-anchor="end" style="fill:var(--coral)">1.47（1.17–1.88）</text><rect x="0" y="150" width="760" height="48" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="172" class="fl">Z-drugs</text><text x="12" y="194" class="fs">→ 全死因死亡（VA）</text><line x1="495" x2="601" y1="178" y2="178" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="541" y="170" width="16" height="16" fill="var(--coral)" transform="rotate(45 549 178)"/><text x="483" y="184" class="fv" text-anchor="end" style="fill:var(--coral)">1.20（1.03–1.39）</text><text x="12" y="224" class="fl">SARI</text><text x="12" y="246" class="fs">trazodone 類（VA）</text><line x1="354" x2="452" y1="230" y2="230" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="394" y="222" width="16" height="16" fill="var(--teal)" transform="rotate(45 402 230)"/><text x="464" y="236" class="fv" style="fill:var(--teal)">0.79（0.69–0.91）</text><text x="485" y="306" text-anchor="middle" class="fs">← 較低風險　HR / OR（對數尺度）　較高風險 →</text></svg></div>
+  </div>
+  <p class="src">Sofi 2014；Sleep Health 2023；Blood Press 2025；Eur J Prev Cardiol 2024</p>
+</section>
+<section class="band slide " id="dep1" data-step data-scene="none" data-ch="dep" data-note="【順序】① 先講：陳伯伯的第三個擔憂：會不會上癮。先分清兩個概念。　② 再講：生理依賴是受體適應，驟停會反彈、戒斷，慢慢減量就能度過——像每天喝咖啡突然不喝會頭痛。成癮是強迫覓藥、自行加量、明知有害仍控制不了。　③ 最後：按醫囑使用的高齡失眠族群，真正成癮少見；常見的是心理依賴和停太快的反彈。
+【必提數字】—
+【轉場】→ 各類藥物比較。"><div class="in">
+<span class="tag">問題 5・依賴</span><h2>「依賴」不等於「上癮」</h2>
+<div class="vs2">
+ <div style="--c:var(--yel)"><em>生理依賴 physical dependence</em><b>大腦受體的適應</b><ul><li>驟停 → 反彈性失眠、焦慮、戒斷</li><li>☕ 像每天喝咖啡，突然不喝會頭痛</li><li>✓ <b>慢慢減量</b>通常能度過</li></ul></div>
+ <div class="mid2">≠</div>
+ <div style="--c:var(--coral)"><em>成癮 addiction／SUD</em><b>行為失控</b><ul><li>強迫性覓藥、自行加量</li><li>明知有害仍無法控制</li><li>按醫囑使用的高齡失眠族群<b>較少見</b></li></ul></div>
+</div>
+<div class="assume" style="max-width:1100px"><b>臨床更常見</b>心理依賴（沒看到藥就不敢睡）＋停藥太快造成的反彈 → 被誤以為「一輩子戒不掉」</div></div></section>
+<section class="band slide " id="dep2" data-step data-scene="none" data-note="【順序】① 先講：五類助眠藥的依賴與反彈風險。　② 再講：BZD 中到高，指引建議連續使用以 2 到 4 週為限；Z-drugs 中；DORA 低，統合分析找不到耐受、戒斷、反彈的證據，daridorexant 12 個月延伸試驗停藥也沒有，但美國仍列管制藥；ramelteon 極低，但療效不明顯；trazodone 低，但要注意姿勢性低血壓。　③ 最後：最右欄是長者特別要注意的：Beers 2023 長者避免 BZD 和 Z-drugs。
+【必提數字】DORA：12 個月無反彈
+【轉場】→ 怎麼減藥。
+【可能被問】Q：DORA 為什麼還是管制藥？／A：高劑量時有濫用潛力，和 zolpidem 相近；但臨床劑量下依賴證據低。"><div class="in">
+<span class="tag">依賴性比較</span><h2>選對藥，依賴風險差很多</h2>
+<div class="tw"><table class="dept"><thead><tr><th>類別</th><th>代表藥物</th><th>依賴／反彈</th><th>實證重點</th><th>長者注意</th></tr></thead><tbody>
+<tr><td><b>BZD</b></td><td>lorazepam、alprazolam、clonazepam、estazolam</td><td><span class="mtr"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>中–高</td><td>指引：連續使用以 2–4 週為限；驟停戒斷最明顯</td><td class="bad">Beers 避免；跌倒、譫妄；死亡 ↑</td></tr>
+<tr><td><b>Z-drugs</b></td><td>zolpidem、zopiclone、eszopiclone</td><td><span class="mtr"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>中</td><td>短期較 BZD 低；長期高劑量仍可能依賴</td><td class="bad">Beers 避免；夢遊等複雜行為</td></tr>
+<tr class="hi"><td><b>DORA</b></td><td>lemborexant、suvorexant、daridorexant</td><td><span class="mtr"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>低</td><td>NMA：無耐受、戒斷、反彈證據；12 個月延伸試驗停藥亦無</td><td>美國仍列 Schedule IV；嗜睡；猝睡症禁用</td></tr>
+<tr><td><b>褪黑激素受體</b></td><td>ramelteon（台灣有許可證）</td><td><span class="mtr"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>極低</td><td>美國唯一非管制處方安眠藥</td><td class="pt2">療效不明顯（Lancet NMA）</td></tr>
+<tr><td><b>鎮靜型抗憂鬱劑</b></td><td>低劑量 trazodone、mirtazapine</td><td><span class="mtr"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>低</td><td>無典型成癮；停藥可能睡眠波動</td><td class="pt2">trazodone 姿勢性低血壓；mirtazapine 體重 ↑</td></tr>
+</tbody></table></div>
+<p class="src">Kishi T, Transl Psychiatry 2025 doi:10.1038/s41398-025-03439-8；Kunz D, CNS Drugs 2023 doi:10.1007/s40263-022-00980-8；2023 AGS Beers Criteria；De Crescenzo F, Lancet 2022</p></div></section>
+<section class="band slide " id="h2h" data-step data-scene="none" data-note="【順序】① 先講：既然要開藥，哪一類對長者最安全？這頁是直接比較的研究。　② 再講：左圖：日本 target trial emulation，lemborexant 對 Z-drugs 髖骨骨折 HR 0.31；suvorexant 0.57 不顯著。TriNetX 失智合併失眠、平均 83.5 歲，DORA 對 BZD/Z：跌倒 0.35、譫妄 0.39、住院 0.31，死亡沒有差異。右圖：住院病人跌倒，BZD 1.8 最高，Z-drugs 1.5，trazodone 和 diphenhydramine 1.2。RCT：半夜起身時 zolpidem 身體晃動明顯較大，lemborexant 不影響。　③ 最後：提醒：都是觀察性，部分研究由原廠資助；trazodone 在 MarketScan 跌倒反而最高，不是安全牌。
+【必提數字】HR 0.31、0.35、0.39；BZD 1.8
+【轉場】→ 怎麼減藥。
+【可能被問】Q：DORA 死亡率也比較低嗎？／A：沒有，HR 0.77 不顯著；DORA 的優勢在跌倒、骨折、譫妄。"><div class="in">
+<span class="tag">直接比較・長者安全性</span><h2>新藥 vs 傳統安眠藥：跌倒、骨折、譫妄都比較少</h2>
+<div class="grid2 h2h">
+ <div><svg viewBox="0 0 760 406" class="fp" role="img" aria-label="新藥 vs 傳統安眠藥（HR）"><text x="0" y="20" class="fs">新藥 vs 傳統安眠藥（HR）</text><line x1="397" x2="397" y1="44" y2="344" stroke="#2c3c78" stroke-width="1"/><text x="397" y="368" text-anchor="middle" class="ax">0.25</text><line x1="508" x2="508" y1="44" y2="344" stroke="#2c3c78" stroke-width="1"/><text x="508" y="368" text-anchor="middle" class="ax">0.5</text><line x1="573" x2="573" y1="44" y2="344" stroke="#2c3c78" stroke-width="1"/><text x="573" y="368" text-anchor="middle" class="ax">0.75</text><line x1="619" x2="619" y1="44" y2="344" stroke="#eef3ff" stroke-width="2"/><text x="619" y="368" text-anchor="middle" class="ax">1</text><line x1="684" x2="684" y1="44" y2="344" stroke="#2c3c78" stroke-width="1"/><text x="684" y="368" text-anchor="middle" class="ax">1.5</text><line x1="730" x2="730" y1="44" y2="344" stroke="#2c3c78" stroke-width="1"/><text x="730" y="368" text-anchor="middle" class="ax">2</text><rect x="0" y="46" width="760" height="46" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="68" class="fl">lemborexant vs Z</text><text x="12" y="90" class="fs">髖骨骨折・日本 TTE</text><line x1="325" x2="534" y1="74" y2="74" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="423" y="66" width="16" height="16" fill="var(--teal)" transform="rotate(45 431 74)"/><text x="546" y="80" class="fv" style="fill:var(--teal)">0.31（0.16–0.59）</text><text x="12" y="118" class="fl">suvorexant vs Z</text><text x="12" y="140" class="fs">髖骨骨折</text><line x1="383" x2="677" y1="124" y2="124" stroke="var(--yel)" stroke-width="6" stroke-linecap="round"/><rect x="521" y="116" width="16" height="16" fill="var(--yel)" transform="rotate(45 529 124)"/><text x="371" y="130" class="fv" text-anchor="end" style="fill:var(--yel)">0.57（0.23–1.44）</text><rect x="0" y="146" width="760" height="46" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="168" class="fl">DORA vs BZD/Z</text><text x="12" y="190" class="fs">跌倒・失智長者</text><line x1="344" x2="564" y1="174" y2="174" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="443" y="166" width="16" height="16" fill="var(--teal)" transform="rotate(45 451 174)"/><text x="576" y="180" class="fv" style="fill:var(--teal)">0.35（0.18–0.71）</text><text x="12" y="218" class="fl">DORA vs BZD/Z</text><text x="12" y="240" class="fs">譫妄</text><line x1="383" x2="550" y1="224" y2="224" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="460" y="216" width="16" height="16" fill="var(--teal)" transform="rotate(45 468 224)"/><text x="562" y="230" class="fv" style="fill:var(--teal)">0.39（0.23–0.65）</text><rect x="0" y="246" width="760" height="46" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="268" class="fl">DORA vs BZD/Z</text><text x="12" y="290" class="fs">住院</text><line x1="369" x2="498" y1="274" y2="274" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><rect x="423" y="266" width="16" height="16" fill="var(--teal)" transform="rotate(45 431 274)"/><text x="510" y="280" class="fv" style="fill:var(--teal)">0.31（0.21–0.47）</text><text x="12" y="318" class="fl">DORA vs BZD/Z</text><text x="12" y="340" class="fs">死亡</text><line x1="517" x2="636" y1="324" y2="324" stroke="var(--yel)" stroke-width="6" stroke-linecap="round"/><rect x="569" y="316" width="16" height="16" fill="var(--yel)" transform="rotate(45 577 324)"/><text x="505" y="330" class="fv" text-anchor="end" style="fill:var(--yel)">0.77（0.53–1.11）</text><text x="619" y="398" text-anchor="middle" class="fs">← 新藥較少　HR / OR（對數尺度）　新藥較多 →</text></svg><p class="sm2">JAGS 2026：≥65 歲新使用者，IPTW＋per-protocol｜Transl Psychiatry 2026：失智＋失眠，PS 配對 734 對</p></div>
+ <div><svg viewBox="0 0 760 290" class="fp" role="img" aria-label="住院跌倒 vs 未使用（aHR），225,498 次住院"><text x="0" y="20" class="fs">住院跌倒 vs 未使用（aHR），225,498 次住院</text><line x1="250" x2="250" y1="44" y2="228" stroke="#2c3c78" stroke-width="1"/><text x="250" y="252" text-anchor="middle" class="ax">0.5</text><line x1="359" x2="359" y1="44" y2="228" stroke="#2c3c78" stroke-width="1"/><text x="359" y="252" text-anchor="middle" class="ax">0.75</text><line x1="436" x2="436" y1="44" y2="228" stroke="#eef3ff" stroke-width="2"/><text x="436" y="252" text-anchor="middle" class="ax">1</text><line x1="544" x2="544" y1="44" y2="228" stroke="#2c3c78" stroke-width="1"/><text x="544" y="252" text-anchor="middle" class="ax">1.5</text><line x1="621" x2="621" y1="44" y2="228" stroke="#2c3c78" stroke-width="1"/><text x="621" y="252" text-anchor="middle" class="ax">2</text><line x1="730" x2="730" y1="44" y2="228" stroke="#2c3c78" stroke-width="1"/><text x="730" y="252" text-anchor="middle" class="ax">3</text><rect x="0" y="46" width="760" height="42" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="68" class="fl">BZD</text><text x="12" y="90" class="fs"></text><line x1="562" x2="608" y1="74" y2="74" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="585" y="66" width="16" height="16" fill="var(--coral)" transform="rotate(45 593 74)"/><text x="550" y="80" class="fv" text-anchor="end" style="fill:var(--coral)">1.80（1.60–1.90）</text><text x="12" y="114" class="fl">Z-drugs</text><text x="12" y="136" class="fs"></text><line x1="506" x2="593" y1="120" y2="120" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><rect x="536" y="112" width="16" height="16" fill="var(--coral)" transform="rotate(45 544 120)"/><text x="494" y="126" class="fv" text-anchor="end" style="fill:var(--coral)">1.50（1.30–1.80）</text><rect x="0" y="138" width="760" height="42" rx="8" fill="rgba(255,255,255,.025)"/><text x="12" y="160" class="fl">trazodone</text><text x="12" y="182" class="fs"></text><line x1="461" x2="544" y1="166" y2="166" stroke="var(--yel)" stroke-width="6" stroke-linecap="round"/><rect x="477" y="158" width="16" height="16" fill="var(--yel)" transform="rotate(45 485 166)"/><text x="556" y="172" class="fv" style="fill:var(--yel)">1.20（1.10–1.50）</text><text x="12" y="206" class="fl">diphenhydramine</text><text x="12" y="228" class="fs"></text><line x1="444" x2="544" y1="212" y2="212" stroke="var(--yel)" stroke-width="6" stroke-linecap="round"/><rect x="477" y="204" width="16" height="16" fill="var(--yel)" transform="rotate(45 485 212)"/><text x="556" y="218" class="fv" style="fill:var(--yel)">1.20（1.03–1.50）</text><text x="436" y="282" text-anchor="middle" class="fs">← 較低風險　HR / OR（對數尺度）　較多跌倒 →</text></svg>
+  <div class="study" style="margin-top:12px"><em>RCT・lemborexant vs zolpidem ER（≥55 歲）</em><b>半夜起身：zolpidem 身體晃動明顯較大</b><span>lemborexant 5 mg 認知、平衡與安慰劑無差異；睡眠指標優於 zolpidem</span></div>
+  <div class="del">⚠ trazodone：MarketScan 2022 跌倒風險三類中最高 → 不是安全牌<br>⚠ 多篇 lemborexant 研究由原廠 Eisai 資助</div>
+ </div>
+</div>
+<p class="one">對長者，DORA 的優勢在<b>跌倒、骨折、譫妄</b>——比「護心」「防失智」的證據都直接；死亡率無差異</p>
+<p class="src">JAGS 2026 doi:10.1111/jgs.70754；Transl Psychiatry 2026 doi:10.1038/s41398-026-04394-8；Sleep 2021 doi:10.1093/sleep/zsab064；JCSM 2020 doi:10.5664/jcsm.8294；Drugs Aging 2024 doi:10.1007/s40266-024-01135-8；Adv Ther 2022 doi:10.1007/s12325-022-02041-4</p></div></section>
+<section class="band slide " id="taper" data-step data-scene="none" data-note="【順序】① 先講：怎麼減藥？2025 年 ASAM 與 9 個學會的聯合指引。　② 再講：四個原則：持續評估利弊、和病人共享決策、可能已依賴的人不要突然停、個人化調整速度、搭配心理社會介入。　③ 最後：參考資料寫「每 2–4 週減 10–25%」，摘要沒有這個數字，報告時說「一小步一小步、依反應調整」，細節以指引全文為準。
+【必提數字】10 個學會
+【轉場】→ 總結論。"><div class="in">
+<span class="tag">減藥原則</span><h2>不驟停、個人化、合併 CBT-I</h2>
+<div class="steps4">
+ <div style="--c:var(--sky)"><b>1</b><span>持續評估<br>利與弊</span></div>
+ <div style="--c:var(--teal)"><b>2</b><span>醫病<br>共享決策</span></div>
+ <div style="--c:var(--coral)"><b>3</b><span>可能依賴者<br><b>不要突然停</b></span></div>
+ <div style="--c:var(--yel)"><b>4</b><span>依反應<br>個人化減量</span></div>
+ <div style="--c:#b48cff"><b>5</b><span>合併<br>心理社會介入</span></div>
+</div>
+<div class="grid2 mid" style="margin-top:22px"><div class="study"><em>Joint Clinical Practice Guideline・ASAM＋9 個學會</em><b>Brunner E, J Gen Intern Med 2025</b><span>modified GRADE＋系統性回顧</span></div>
+<div class="del">⚠ 「每 2–4 週減 10–25%」摘要未載 → 依指引全文核對</div></div>
+<p class="src">Brunner E, et al. J Gen Intern Med 2025;40:2814-59. doi:10.1007/s11606-025-09499-2</p></div></section>
+<section class="band slide bl" id="bl" data-step data-scene="none" data-ch="end" data-note="【順序】① 先講：唸出 Bottom Line。　② 再講：三個問題三個答案：失智——目前沒有可信證據；護心——沒有證據；上癮——選對藥、慢慢減，可以控制。　③ 最後：證據強度低；強效抗膽鹼藥的證據反而比較一致，提醒長者避免第一代抗組織胺成藥。
+【必提數字】證據強度：低
+【轉場】→ 回到診間。
+【可能被問】Q：抗膽鹼那句是什麼意思？／A：Coupland 2019，28 萬人，強效抗膽鹼藥有劑量反應，最高暴露 OR 1.49。"><div class="in">
+<h2 class="bth">Clinical Bottom Line</h2>
+<blockquote>對無失智的 72 歲失眠長者：不必因為害怕失智而拒絕治療失眠。以 <b>CBT-I 為主</b>，必要時短期使用<b>非 BZD 藥物</b>（DORA 或低劑量 trazodone），避免 BZD／Z-drugs，並設定減藥時程。「安眠藥保護心血管」目前沒有證據，不應作為衛教承諾。</blockquote>
+<div class="ans3">
+ <div style="--c:var(--teal)"><em>① 失智？</em><b>目前沒有可信證據</b><span>嚴謹設計下關聯大幅縮小；但未完全歸零</span></div>
+ <div style="--c:var(--coral)"><em>② 護心？</em><b>沒有證據</b><span>失眠傷心是真的；吃藥沒降 MACE，BZD 死亡 ↑</span></div>
+ <div style="--c:var(--yel)"><em>③ 上癮？</em><b>選對藥、慢慢減</b><span>DORA 依賴低；BZD 不驟停</span></div>
+</div>
+<div class="meta"><span>證據強度：<b>低</b></span><span>對照：強效抗膽鹼藥（含第一代抗組織胺）有劑量反應關聯，OR 最高 1.49（Coupland 2019）</span></div>
+</div></section>
+<section class="band slide " id="talk" data-step data-scene="none" data-ch="clinic" data-note="【順序】① 先講：回到診間，怎麼跟陳伯伯說。三段：失智、不治療的代價、上癮。　② 再講：照著唸，注意措辭：「關聯小很多」而不是「平反」；「比較不會依賴」而不是「不會依賴」。　③ 最後：右邊是刪掉的四句話，都是沒有證據支持的承諾。
+【必提數字】—
+【轉場】→ 具體處方。"><div class="in">
+<span class="tag">回到診間・SDM</span><h2>怎麼跟陳伯伯說</h2>
+<div class="grid2 talk">
+ <div class="say">
+  <p><em>失智</em>「以前的研究說吃安眠藥會失智，後來發現很多人是腦袋剛開始退化、睡不好，才去拿藥——時間順序倒過來了。用比較公平的方法重新研究，關聯就小很多。目前沒有可靠證據顯示短期、照醫師指示吃會讓人失智。」</p>
+  <p><em>不治療</em>「睡不好本身就不好受，研究也發現長期失眠的人心血管疾病比較多，所以失眠值得好好處理。」</p>
+  <p><em>上癮</em>「我們選比較不會依賴的新型藥，它是幫大腦關掉『太清醒的開關』；藥只是骨折時暫時用的拐杖，主角是調整睡眠習慣；2 到 4 週回診，睡穩了一步一步慢慢減，不會讓你突然停藥。」</p>
+ </div>
+ <div><div class="del big2"><b>✂ 刪掉的句子</b><ul><li><s>保護好心血管</s>／<s>血壓半夜降下來</s></li><li><s>每晚多睡 40–50 分鐘</s></li><li><s>最新研究已經幫安眠藥平反</s></li><li><s>不會產生生理依賴</s> → 比較不會依賴</li></ul></div></div>
+</div></div></section>
+<section class="band slide " id="rx" data-step data-scene="none" data-note="【順序】① 先講：四步處方。　② 再講：一、先評估：OSA 用 STOP-BANG、憂鬱 PHQ-2、夜尿疼痛、目前用藥有沒有抗組織胺成藥。二、CBT-I 先上。三、短期藥物：lemborexant 5 mg 或低劑量 trazodone。四、防跌與減藥。　③ 最後：下面 Audit：2 週看睡眠日誌和跌倒，4 週決定減藥，3 個月看是否停藥與認知篩檢。
+【必提數字】lemborexant 5 mg；ISI
+【轉場】→ 參考文獻。
+【可能被問】Q：健保有給付 lemborexant 嗎？／A：沒有查到官方資料，請以院內藥局為準。"><div class="in">
+<span class="tag">處方＋Audit</span><h2>四步處方，2–4 週回診</h2>
+<div class="rx4">
+ <div style="--c:var(--sky)"><b>① 先評估</b><ul><li>STOP-BANG（OSA）</li><li>PHQ-2（憂鬱）</li><li>夜尿、疼痛</li><li>停用抗組織胺成藥</li></ul></div>
+ <div style="--c:var(--teal)"><b>② CBT-I 先上</b><ul><li>固定起床時間</li><li>午睡 &lt;30 分鐘</li><li>下午後無咖啡因</li><li>睡不著就離床</li></ul></div>
+ <div style="--c:var(--yel)"><b>③ 短期藥物</b><ul><li><b>lemborexant 5 mg</b> 睡前</li><li>或低劑量 trazodone</li><li>✗ BZD、Z-drugs</li><li>✗ 第一代抗組織胺</li></ul></div>
+ <div style="--c:var(--coral)"><b>④ 防跌＋減藥</b><ul><li>先上廁所再吃藥</li><li>吃完立刻上床</li><li>床邊小夜燈</li><li>睡穩後逐步減量</li></ul></div>
+</div>
+<div class="audit3">
+ <div><b>2 週</b>睡眠日誌・ISI・白天嗜睡・跌倒</div>
+ <div><b>4 週</b>ISI 改善程度・居家血壓 → 決定是否減藥</div>
+ <div><b>3 個月</b>是否停藥・MMSE／MoCA（若主訴記憶）</div>
+</div>
+<p class="src">藥品給付與自費價格請以院內藥局為準（本報告未查證）；Dayvigo、Rozerem 皆有台灣許可證。</p></div></section>
+<section class="band slide refs" id="refs" data-step data-scene="none" data-ch="refs" data-note="【順序】① 先講：參考文獻，DOI 都可以點。　② 再講：全部經 PubMed 原文摘要核對，2026-12-14。　③ 最後：謝謝，開放提問。
+【必提數字】29 篇
+【轉場】→ —"><div class="in"><h2>參考文獻</h2><ol class="refl"><li><span>Billioti de Gage S, et al. Benzodiazepine use and risk of Alzheimer&#x27;s disease: case-control study. BMJ 2014;349:g5205.</span> <a href="https://doi.org/10.1136/bmj.g5205" target="_blank" rel="noopener">doi:10.1136/bmj.g5205</a></li><li><span>Wu CS, et al. The association between dementia and long-term use of benzodiazepine in the elderly. Am J Geriatr Psychiatry 2009;17:614-20.</span> <a href="https://doi.org/10.1097/JGP.0b013e3181a65210" target="_blank" rel="noopener">doi:10.1097/JGP.0b013e3181a65210</a></li><li><span>Wu CS, et al. Effect of benzodiazepine discontinuation on dementia risk. Am J Geriatr Psychiatry 2011;19:151-9.</span> <a href="https://doi.org/10.1097/JGP.0b013e3181e049ca" target="_blank" rel="noopener">doi:10.1097/JGP.0b013e3181e049ca</a></li><li><span>Gray SL, et al. Benzodiazepine use and risk of incident dementia or cognitive decline. BMJ 2016;352:i90.</span> <a href="https://doi.org/10.1136/bmj.i90" target="_blank" rel="noopener">doi:10.1136/bmj.i90</a></li><li><span>Uncertain association between benzodiazepine use and the risk of dementia: a cohort study. J Am Med Dir Assoc 2019.</span> <a href="https://doi.org/10.1016/j.jamda.2019.08.017" target="_blank" rel="noopener">doi:10.1016/j.jamda.2019.08.017</a></li><li><span>Gerlach LB, et al. Use of benzodiazepines and risk of incident dementia. J Gerontol A 2022;77:1035-41.</span> <a href="https://doi.org/10.1093/gerona/glab241" target="_blank" rel="noopener">doi:10.1093/gerona/glab241</a></li><li><span>Use of sedative-hypnotic medications and risk of dementia: SR and MA. Br J Clin Pharmacol 2022.</span> <a href="https://doi.org/10.1111/bcp.15113" target="_blank" rel="noopener">doi:10.1111/bcp.15113</a></li><li><span>da Silva AMP, et al. Use of sedative-hypnotic drugs and the risk of developing Alzheimer&#x27;s disease. Drugs 2026.</span> <a href="https://doi.org/10.1007/s40265-026-02335-9" target="_blank" rel="noopener">doi:10.1007/s40265-026-02335-9</a></li><li><span>Penninkilampi R, Eslick GD. Risk of dementia associated with benzodiazepine use, after controlling for protopathic bias. CNS Drugs 2018.</span> <a href="https://doi.org/10.1007/s40263-018-0535-3" target="_blank" rel="noopener">doi:10.1007/s40263-018-0535-3</a></li><li><span>Sleep characteristics and risk of stroke and dementia: an observational and Mendelian randomization study. Neurology 2024.</span> <a href="https://doi.org/10.1212/WNL.0000000000209141" target="_blank" rel="noopener">doi:10.1212/WNL.0000000000209141</a></li><li><span>Is disrupted sleep a risk factor for Alzheimer&#x27;s disease? Two-sample MR. Int J Epidemiol 2020.</span> <a href="https://doi.org/10.1093/ije/dyaa183" target="_blank" rel="noopener">doi:10.1093/ije/dyaa183</a></li><li><span>De Crescenzo F, et al. Pharmacological interventions for insomnia disorder in adults: SR and NMA. Lancet 2022;400:170-84.</span> <a href="https://doi.org/10.1016/S0140-6736(22)00878-9" target="_blank" rel="noopener">doi:10.1016/S0140-6736(22)00878-9</a></li><li><span>Kishi T, et al. Daridorexant, lemborexant, and suvorexant for insomnia: SR and NMA. Transl Psychiatry 2025;15:211.</span> <a href="https://doi.org/10.1038/s41398-025-03439-8" target="_blank" rel="noopener">doi:10.1038/s41398-025-03439-8</a></li><li><span>Kunz D, et al. Long-term safety and tolerability of daridorexant. CNS Drugs 2023;37:93-106.</span> <a href="https://doi.org/10.1007/s40263-022-00980-8" target="_blank" rel="noopener">doi:10.1007/s40263-022-00980-8</a></li><li><span>Sofi F, et al. Insomnia and risk of cardiovascular disease: a meta-analysis. Eur J Prev Cardiol 2014.</span> <a href="https://doi.org/10.1177/2047487312460020" target="_blank" rel="noopener">doi:10.1177/2047487312460020</a></li><li><span>The risk of MACE associated with the use of hypnotics in patients with insomnia. Sleep Health 2023.</span> <a href="https://doi.org/10.1016/j.sleh.2023.05.006" target="_blank" rel="noopener">doi:10.1016/j.sleh.2023.05.006</a></li><li><span>Hung ATW, et al. Effects of hypnotics on nocturnal blood pressure: SR and MA of RCTs. Blood Press 2025;34:2591457.</span> <a href="https://doi.org/10.1080/08037051.2025.2591457" target="_blank" rel="noopener">doi:10.1080/08037051.2025.2591457</a></li><li><span>Hypnotic use and the risk of cardiovascular diseases in insomnia patients. Eur J Prev Cardiol 2024.</span> <a href="https://doi.org/10.1093/eurjpc/zwae263" target="_blank" rel="noopener">doi:10.1093/eurjpc/zwae263</a></li><li><span>The association of hypnotics with incident cardiovascular disease and mortality in older women with sleep disturbances. Sleep Med 2021.</span> <a href="https://doi.org/10.1016/j.sleep.2021.04.032" target="_blank" rel="noopener">doi:10.1016/j.sleep.2021.04.032</a></li><li><span>Insomnia and cardiovascular disease: untangling a complex relationship. J Sleep Res 2026.</span> <a href="https://doi.org/10.1111/jsr.70299" target="_blank" rel="noopener">doi:10.1111/jsr.70299</a></li><li><span>Brunner E, et al. Joint clinical practice guideline on benzodiazepine tapering. J Gen Intern Med 2025;40:2814-59.</span> <a href="https://doi.org/10.1007/s11606-025-09499-2" target="_blank" rel="noopener">doi:10.1007/s11606-025-09499-2</a></li><li><span>Hip fracture risk of lemborexant and suvorexant in comparison with Z-drugs: a target trial emulation. J Am Geriatr Soc 2026.</span> <a href="https://doi.org/10.1111/jgs.70754" target="_blank" rel="noopener">doi:10.1111/jgs.70754</a></li><li><span>Risk of falls and delirium associated with DORAs versus benzodiazepines and Z-drugs in older adults with dementia. Transl Psychiatry 2026.</span> <a href="https://doi.org/10.1038/s41398-026-04394-8" target="_blank" rel="noopener">doi:10.1038/s41398-026-04394-8</a></li><li><span>Herzig SJ, et al. Risk of in-hospital falls among medications commonly used for insomnia. Sleep 2021;44(9).</span> <a href="https://doi.org/10.1093/sleep/zsab064" target="_blank" rel="noopener">doi:10.1093/sleep/zsab064</a></li><li><span>Effect of lemborexant vs placebo and zolpidem on postural stability and cognition in adults ≥55 years. J Clin Sleep Med 2020.</span> <a href="https://doi.org/10.5664/jcsm.8294" target="_blank" rel="noopener">doi:10.5664/jcsm.8294</a></li><li><span>Efficacy and safety of insomnia treatment with lemborexant in older adults. Drugs Aging 2024.</span> <a href="https://doi.org/10.1007/s40266-024-01135-8" target="_blank" rel="noopener">doi:10.1007/s40266-024-01135-8</a></li><li><span>Amari DT, et al. Fall risk among patients treated for insomnia with zolpidem, trazodone, or benzodiazepines. Adv Ther 2022;39:1324-40.</span> <a href="https://doi.org/10.1007/s12325-022-02041-4" target="_blank" rel="noopener">doi:10.1007/s12325-022-02041-4</a></li><li><span>Coupland CAC, et al. Anticholinergic drug exposure and the risk of dementia. JAMA Intern Med 2019;179:1084-93.</span> <a href="https://doi.org/10.1001/jamainternmed.2019.0677" target="_blank" rel="noopener">doi:10.1001/jamainternmed.2019.0677</a></li><li><span>2023 American Geriatrics Society Beers Criteria Update Expert Panel. J Am Geriatr Soc 2023.</span></li></ol><p class="src">文獻經 PubMed 核對（2026-12-14）。個案為教學示意。自行計算之數字已標註；未查證之健保給付不列。</p></div></section>
+
+<nav class="rail" id="rail" aria-label="簡報導覽">
+ <div class="rtop"><b id="rnum">1</b><span>/<i id="rtot"></i></span></div>
+ <div class="rtrack" id="rtrack"><div class="rline"><div class="rfill" id="rfill"></div></div><div id="rch"></div><div class="rknob" id="rknob"></div></div>
+ <div class="rbtns"><button id="prev" aria-label="上一步" title="上一步（↑）"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button id="nextb" aria-label="下一步" title="下一步（↓）"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button id="nb" aria-pressed="false" aria-label="講稿" title="講稿（N）"><svg viewBox="0 0 24 24"><path d="M6 6h12M6 11h12M6 16h8"/></svg></button><button id="fs" aria-label="全螢幕" title="全螢幕（F）"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+</nav>
+<aside class="notes" id="notes" aria-live="polite"><b id="nh">講者提示</b><div id="nt"></div></aside>
+<script>{
+const $=s=>document.querySelector(s);
+const chapters=[["hero", "開場"], ["case", "個案"], ["old", "舊研究"], ["bias", "漏洞"], ["p1", "①失智"], ["p2", "②護心"], ["dep", "③依賴"], ["end", "結論"], ["clinic", "診間"], ["refs", "文獻"]];const H0=location.hash.slice(1);
+// hero decorations
+(()=>{const st=document.getElementById('stars');if(st){let h='';for(let i=0;i<26;i++){const x=(i*97)%520,y=(i*53)%170+6,r=(i%3)+1;h+=`<circle cx="${x}" cy="${y}" r="${r*0.9}" fill="#cfdaff" style="animation-delay:${(i%7)*.4}s"/>`}st.innerHTML=h}
+const tk=document.getElementById('ticks');if(tk){let h='';for(let i=0;i<12;i++){const a=i*Math.PI/6,r1=i%3?108:100;h+=`<line x1="${Math.sin(a)*r1}" y1="${-Math.cos(a)*r1}" x2="${Math.sin(a)*116}" y2="${-Math.cos(a)*116}" stroke="rgba(238,243,255,.6)" stroke-width="${i%3?2:4}" stroke-linecap="round"/>`}tk.innerHTML=h}
+// clock 3:00 am
+const hh=document.querySelector('.hand.h'),mm=document.querySelector('.hand.m');if(hh){hh.setAttribute('x2','0');hh.setAttribute('y2','-62');hh.style.transform='rotate(90deg)'}
+// people for bias b
+const ppl=(id,col)=>{const g=document.getElementById(id);if(!g)return;let h='';for(let i=0;i<8;i++){const x=30+i*56;h+=`<g transform="translate(${x},60)"><circle cx="20" cy="14" r="12" fill="${col}"/><path d="M2 62c1-18 9-26 18-26s17 8 18 26z" fill="${col}"/></g>`}g.innerHTML=h};
+ppl('pplA','#ff6f61');ppl('pplB','#3fd6c6');
+const cal=(id,n,col)=>{const g=document.getElementById(id);if(!g)return;let h='';for(let i=0;i<12;i++){const x=i*46;const on=i%Math.round(12/n)===0;h+=`<rect x="${x}" y="40" width="38" height="44" rx="8" fill="${on?col:'rgba(255,255,255,.06)'}" stroke="rgba(255,255,255,.15)"/><text x="${x+19}" y="68" text-anchor="middle" style="fill:${on?'#0a1230':'#a4b3da'};font-size:15px;font-weight:700">${i+1}</text>`}g.innerHTML=h};
+cal('calA',12,'#ff6f61');cal('calB',1,'#3fd6c6');
+})();
+
+// wrap + fit-to-screen
+document.querySelectorAll('section.slide').forEach(sec=>{if(!sec.querySelector(':scope>.in')){const d=document.createElement('div');d.className='in';while(sec.firstChild)d.appendChild(sec.firstChild);sec.appendChild(d)}});
+function fit(){document.querySelectorAll('section.slide>.in').forEach(d=>{d.style.zoom='';const sec=d.parentElement,cs=getComputedStyle(sec);const avail=innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const h=d.scrollHeight;d.style.zoom=h>avail?Math.max(.6,avail*.97/h).toFixed(3):''})}
+fit();addEventListener('resize',()=>{fit()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+const steps=[...document.querySelectorAll('[data-step]')];
+const svg=$('#svg'),shows=svg?[...svg.querySelectorAll('[data-sc]')]:[];
+const notes=$('#notes'),nt=$('#nt'),nh=$('#nh'),nb=$('#nb'),rail=$('#rail'),track=$('#rtrack'),rch=$('#rch'),knob=$('#rknob'),rfill=$('#rfill');
+$('#rtot').textContent=steps.length;
+const chOf=[];let cc='hero';steps.forEach(s=>{if(s.dataset.ch)cc=s.dataset.ch;chOf.push(cc)});
+const firstOf=id=>chOf.indexOf(id),name=id=>(chapters.find(x=>x[0]===id)||[,''])[1];
+const N=steps.length-1;
+const pos=i=>(i/N*100).toFixed(2)+'%';
+rch.innerHTML=chapters.map(([id,n])=>`<button data-go="${id}" style="top:${pos(firstOf(id))}" aria-label="跳到 ${n}"><span>${n}</span><i></i></button>`).join('');
+const chipEls=[...rch.querySelectorAll('button')];
+const pill=document.createElement('div');pill.className='pill';document.body.appendChild(pill);
+let pillT=0;
+function paint(sub){if(!svg)return;shows.forEach(e=>e.classList.toggle('vis',e.dataset.sc===sub))}
+let cur=-1;
+function setStep(i){
+  if(i===cur)return;const prev=cur;cur=i;const s=steps[i];
+  if(s.dataset.scene==='bias')paint(s.dataset.sub);
+  steps.forEach((x,j)=>x.classList.toggle('on',j===i));
+  const id=chOf[i];
+  $('#rnum').textContent=i+1;
+  knob.style.top=pos(i);rfill.style.height=pos(i);
+  const ci=chapters.findIndex(c=>c[0]===id);
+  chipEls.forEach((b,k)=>{b.classList.toggle('on',k===ci);b.classList.toggle('done',k<ci)});
+  nh.textContent='講者提示｜'+name(id)+'・第 '+(i+1)+' / '+steps.length+' 步';nt.textContent=s.dataset.note||'';
+  if(prev>=0){const r=track.getBoundingClientRect();pill.textContent=name(id)+'  '+(i+1)+'/'+steps.length;pill.style.top=(r.top+r.height*i/N)+'px';pill.classList.add('on');clearTimeout(pillT);pillT=setTimeout(()=>pill.classList.remove('on'),1200)}
+  try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
+}
+function active(){const t=innerHeight*.45;let a=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<t)a=i});return a}
+let ticking=false;
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;setStep(active())})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+function go(i,smooth=true){
+  i=Math.max(0,Math.min(N,i));
+  const el=steps[i];const y=i===0?0:el.getBoundingClientRect().top+scrollY;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollTo({top:Math.max(0,y),behavior:smooth&&!reduce?'smooth':'auto'});
+  setStep(i);
+}
+// rail drag
+let drag=false;
+const yToStep=y=>{const r=track.getBoundingClientRect();return Math.round(Math.max(0,Math.min(1,(y-r.top)/r.height))*N)};
+track.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-go]');if(b){go(firstOf(b.dataset.go));return}drag=true;track.setPointerCapture(e.pointerId);rail.classList.add('show');go(yToStep(e.clientY),false)});
+track.addEventListener('pointermove',e=>{if(drag)go(yToStep(e.clientY),false)});
+track.addEventListener('pointerup',()=>{drag=false;rail.classList.remove('show')});
+$('#prev').addEventListener('click',()=>go(cur-1));
+$('#nextb').addEventListener('click',()=>go(cur+1));
+const toggleNotes=()=>{const o=notes.classList.toggle('open');nb.setAttribute('aria-pressed',o)};
+nb.addEventListener('click',toggleNotes);
+const fsT=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$('#fs').addEventListener('click',fsT);
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key;
+  if(['ArrowDown','ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}
+  else if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home'){e.preventDefault();go(0)}
+  else if(k==='End'){e.preventDefault();go(N)}
+  else if(k==='n'||k==='N'){toggleNotes()}
+  else if(k==='f'||k==='F'){fsT()}
+  else if(/^[0-9]$/.test(k)){const ix=k==='0'?9:+k-1;if(chapters[ix])go(firstOf(chapters[ix][0]))}
+});
+const fromHash=(h)=>{const id=typeof h==='string'?h:location.hash.slice(1);if(chapters.some(x=>x[0]===id))go(firstOf(id),false)};
+addEventListener('hashchange',fromHash);
+paint('a');setStep(0);
+setTimeout(()=>{fromHash(H0);onScroll()},120);
+}
+</script>
+</body></html>
