@@ -426,9 +426,11 @@ table.q4{font-size:1.08rem}table.q4 td{padding:13px 14px}table.syn{font-size:1.0
 <style>
 .back{position:absolute;left:20px;top:16px;z-index:20;padding:7px 14px;border-radius:999px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--glass);border:1px solid var(--gl);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
 .back:hover,.back:focus-visible{border-color:var(--teal)}
+.topbar{position:absolute;left:20px;top:16px;z-index:20;display:flex;flex-wrap:wrap;gap:10px}.topbar .back{position:static}
+@media print{.topbar{display:none}}
 </style>
 </head><body>
-<a class="back" href="../">← ycjacademy 花園</a>
+<div class="topbar"><a class="back" href="../">← ycjacademy 花園</a><a class="back" href="antihistamine.pdf" download="第一代抗組織胺與失智_EBM報告.pdf">↓ 下載 PDF</a></div>
 <div class="bgglow" aria-hidden="true"></div>
 <section class="hero" id="hero" data-step data-scene="hero" data-ch="hero" data-note="【順序】① 先講：請大家看左邊：同樣是過敏藥，紅色（第一代）穿過血腦障壁，綠色（第二代）大多被擋下來。　② 再講：所以「第一代會害人失智」聽起來很合理。　③ 最後：但合理不等於證實，今天用兩篇互補的研究來檢驗。
 【必提數字】2 篇深讀；1 個問題
@@ -649,22 +651,16 @@ table.q4{font-size:1.08rem}table.q4 td{padding:13px 14px}table.syn{font-size:1.0
 </div></section>
 <section class="band slide " id="comp" data-step data-scene="none" data-note="【順序】① 先講：直覺會覺得，鼻炎跟失智無關，所以比較沒有偏差。　② 再講：其實研究結果不一致，有兩篇顯示有關。剛才的 Su 也只收鼻炎病人，但跟未用藥者比，兩代都上升。　③ 最後：Olbrich 的優點是兩組都有鼻炎，不是鼻炎本身。
 【必提數字】1.28；1.69；0.98
-【轉場】→ 再看反向因果。"><div class="in">
+【轉場】→ lag 能排除短期藥效嗎？"><div class="in">
 <span class="tag">合併解讀・對照組</span><h2>重點不是「鼻炎病人」，而是「跟誰比」</h2><div class="vs2"><div style="--c:var(--coral)"><em>鼻炎用藥者 vs 未用藥者</em><b>Su：兩代都上升</b><ul><li>一代 1.51、二代 1.26（最高劑量）</li><li>差別可能來自鼻炎嚴重度</li></ul></div><div class="mid2">vs</div><div style="--c:var(--teal)"><em>鼻炎用二代 vs 鼻炎用一代</em><b>Olbrich：0.98</b><ul><li>兩組都有鼻炎</li><li>鼻炎本身的影響大致抵銷</li></ul></div></div>
 <div class="tw"><table class="dept"><thead><tr><th>鼻炎、鼻竇炎本身和失智有關嗎？</th><th>結果</th></tr></thead><tbody><tr><td>台灣 2026・過敏性鼻炎 → 阿茲海默症</td><td style="color:var(--coral);font-weight:700">OR 1.28（1.18–1.38）</td></tr><tr><td>UK Biobank・慢性鼻竇炎 → 失智</td><td style="color:var(--coral);font-weight:700">HR 1.69（1.48–1.94）</td></tr><tr><td>韓國 2020、2024・慢性鼻竇炎</td><td style="color:var(--teal);font-weight:700">0.96（0.82–1.13）、1.0（0.8–1.3）</td></tr></tbody></table></div>
 <p class="one">不能假設鼻炎和失智無關；同病相比，才比較公平</p><p class="src">Hung 2026 doi:10.1038/s41598-026-51051-7；Zhou 2027 doi:10.1212/WNL.0000000000218862；Wee 2020 doi:10.1097/MD.0000000000022141；Son 2024 doi:10.3390/jpm14111081（皆依摘要）</p>
 </div></section>
-<section class="band slide " id="rc" data-step data-scene="none" data-note="【順序】① 先講：這兩件事常被混在一起。　② 再講：反向因果是快失智才吃藥，lag 可以減少；當下藥效是診斷時還在吃，lag 沒辦法處理。　③ 最後：所以 lag 再長，也不能證明累積無害。
-【必提數字】1.43→1.25；1.18→1.31
-【轉場】→ 有沒有真的停藥的研究？
-【可能被問】Q：最高劑量 5 年 lag 只剩 1.01，不就代表無害？／A：信賴區間是 0.78 到 1.31，太寬；而且中等劑量的關聯還在。"><div class="in">
-<span class="tag">合併解讀・時間順序</span><h2>兩個不同的問題：反向因果，和當下藥效</h2><div class="vs2"><div style="--c:var(--yel)"><em>反向因果</em><b>快失智，才開始吃藥</b><ul><li>失眠 → diphenhydramine</li><li>焦慮、躁動 → hydroxyzine</li><li>頭暈 → meclizine</li><li><b class="inl">lag 可以減少</b>，但前驅期可達約 10 年</li></ul></div><div class="mid2">≠</div><div style="--c:var(--coral)"><em>當下藥效</em><b>診斷時，還在吃藥</b><ul><li>藥物讓認知變差，被診斷為失智</li><li>lag 只是「不計算」，病人可能還在吃</li><li><b class="inl">lag 不能處理</b>，要停藥後重測</li></ul></div></div>
-<div class="bias2" style="margin-top:20px;grid-template-columns:1fr 1fr"><div style="--c:var(--yel)"><b>抗焦慮藥類（90–364 DDD）</b><span>lag 1 年 → 5 年：1.43 → 1.25，變弱，像有一部分是反向因果</span></div><div style="--c:var(--coral)"><b>抗組織胺類（90–364 DDD）</b><span>1.18 → 1.31，沒變弱；但仍可能混入當下藥效</span></div></div>
-<p class="one">lag 研究不能證明「累積無害」，也不能證明「累積有害」</p><p class="src">Zhu 2025 表 3；前驅症狀可早約 10 年：Coupland 2019 doi:10.1001/jamainternmed.2019.0677。症狀對應藥物為臨床推論，兩篇未直接驗證</p>
-</div></section>
 <section class="band slide " id="wash" data-step data-scene="none" data-ch="wash" data-note="【順序】① 先講：很多人把 lag 當成停藥，這是兩件事。　② 再講：lag 只是不計算，病人可能還在吃；停藥研究才是真的不吃了。　③ 最後：三篇停藥研究都是整體抗膽鹼藥，結果也不一致。針對抗組織胺的，在 PubMed 沒有找到。
 【必提數字】1.65 vs 1.28；87 人、8 週
-【轉場】→ 回到 PICO 下判定。"><div class="in">
+【轉場】→ 回到 PICO 下判定。
+【可能被問】Q：反向因果和當下藥效差在哪？／A：反向因果是快失智才開始吃藥，lag 可以減少；當下藥效是診斷時還在吃藥，lag 處理不了，要停藥後重測。
+【可能被問】Q：最高劑量 5 年 lag 只剩 1.01，不就代表無害？／A：信賴區間是 0.78 到 1.31，太寬；而且中等劑量的關聯還在。"><div class="in">
 <span class="tag">會不會只是短期副作用？</span><h2>lag 不等於停藥；真正的停藥研究都不是針對抗組織胺</h2><div class="grid2"><div><svg viewBox="0 0 620 300" class="fp" role="img" aria-label="lag 與停藥的差別">
 <text x="0" y="24" class="fl" style="font-size:20px;fill:var(--sky)">lag：不計算診斷前幾年的用藥</text><rect x="0" y="44" width="400" height="36" rx="10" fill="var(--sky)"/><rect x="404" y="44" width="150" height="36" rx="10" fill="none" stroke="var(--sky)" stroke-width="2" stroke-dasharray="7 6"/><text x="200" y="68" text-anchor="middle" style="fill:#0a1230;font-size:17px;font-weight:800">計入劑量</text><text x="479" y="68" text-anchor="middle" class="fs">不計入，可能還在吃</text><text x="586" y="70" text-anchor="middle" class="fl" style="fill:var(--coral);font-size:18px">診斷</text>
 <text x="0" y="106" class="fs">防的是「快失智才開始吃藥」</text>
